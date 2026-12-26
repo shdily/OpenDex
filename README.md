@@ -1,8 +1,20 @@
 # OpenDex
 
-**用实时语音指挥 Agent 在独立会话里操作。**
+**用语音指挥 Agent 在独立浏览器里执行任务。**
 
-用户继续用自己的键盘和鼠标。Agent 在另一套输入环境中完成任务，通过可关闭的小窗展示进度。用户随时可以插话、改目标、暂停、接管或停止。多指控制是首个精细输入场景。
+## 0.2.0a1 源码初版
+
+从[使用与接入指南](docs/usage.md)开始。桌面端面向 Windows、macOS 和 Linux，执行器使用独立的无界面浏览器。当前只内置四指操作和示例工单，所有任务都留在本机。预览窗口支持查询、暂停、接管和停止。中文语音按短句识别，默认关闭。
+
+| 需求 | 代码入口 |
+| --- | --- |
+| 小窗后台执行、手动接管 | [工作台](opendex/web/index.html) · [控制器](opendex/control.py) · [执行线程](opendex/runtime.py) |
+| 按住说话、连续对话、插话 | [语音客户端](opendex/web/voice.js) · [离线识别](opendex/offline_voice.py) · [指令词表](opendex/conversation.py) |
+| 让自己的 Agent 与面板操作同一任务 | [Python 管道客户端](opendex/protocol.py) · [共享模式](docs/usage.md#共享会话) |
+| 抬起第三指时保留其他三指 | [动作规划](opendex/motion.py) · [页面回执](opendex/tasks.py) · [游戏调度器](opendex/game.py) |
+| 接入自有 Android 或 iOS 游戏 | [Kotlin 与 Swift 集成指南](mobile/README.md) |
+
+**验证状态**　本版只做源码静态审阅。没有编译、启动、模拟测试或真机验证。旧版的记录只适用于 0.1。尚未接入自由对话模型、原生桌面来宾、第三方客户端、真实网站或手机传输链路。项目未对外发布。
 
 ## 0.2 设计评审
 
@@ -26,4 +38,4 @@
 | 8 | [开发计划](docs/roadmap.md) | 阶段依赖与放行门槛 |
 | 9 | [原型验证记录](docs/validation.md) | 已观察的行为、未通过和未验证项 |
 
-0.2 是目标设计，Markdown 为规格原文。目录内已有的 0.1 探索性原型限于本机内置网页和中文短句。自由对话、第三方 Agent、Windows 独立桌面和真实网站尚未接入。项目未发布。
+评审页保留设计阶段的离线快照。九章规格描述产品目标，当前实现和运行限制以[使用与接入指南](docs/usage.md)为准。
