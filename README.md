@@ -11,7 +11,11 @@ Offline illustration at 1.00s: three contacts remain after one lifts. It is not 
 
 To try the offline illustration, download the repository and open `opendex/web/index.html` in a browser. It does not connect to the service, record audio or generate task receipts.
 
-[Feature guide](docs/features.md) | [Usage](docs/usage.md) | [Contributing](CONTRIBUTING.md) (guides in Chinese)
+The source describes a local control panel and an isolated browser path with a built-in ticket lab. A shared-mode JSON Lines interface is intended for one-round authorization, status and receipts; Kotlin and Swift mobile input sources are included. These are prototype design details, not validated integrations.
+
+In the illustration, drag the timeline from 0.40s to 1.00s to see a contact lift. Switch to half speed to compare when it happens.
+
+[Architecture](docs/architecture.md) | [Feature guide](docs/features.md) | [Usage](docs/usage.md) | [Contributing](CONTRIBUTING.md) (guides in Chinese)
 
 ## 中文介绍
 
