@@ -74,4 +74,4 @@ python -m opendex --frames --speed 0.5 --epoch 8
 - **工程设计**　[系统架构](docs/architecture.md) · [控制协议](docs/control.md) · [多指协作](docs/motion.md)
 - **验证与计划**　[验收矩阵](docs/acceptance.md) · [开发计划](docs/roadmap.md) · [0.1 原型记录](docs/validation.md)
 
-项目正在筹备开源，公开仓库和许可证尚未确定。
+项目已开源，采用 [MIT 许可证](LICENSE)。
