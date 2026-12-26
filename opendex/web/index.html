@@ -2,99 +2,208 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>OpenDex · 后台工作台</title>
-  <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
-  <script src="/voice.js" defer></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>OpenDex · 任务工作台</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="field.js" defer></script>
+  <script src="inspector.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="voice.js" defer></script>
 </head>
 <body>
-<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
-  <symbol id="popup" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="11" y="11" width="8" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M6 8l3 3m0-3v3H6"/></symbol>
-  <symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M9 15.5h6"/></symbol>
-  <symbol id="fingers" viewBox="0 0 24 24"><path d="M7.5 12V5a1.65 1.65 0 0 1 3.3 0v5m0-5V3.5a1.65 1.65 0 0 1 3.3 0V10m0-4.7a1.65 1.65 0 0 1 3.3 0v6m0-3.8a1.65 1.65 0 0 1 3.3 0V15a7 7 0 0 1-7 7c-3 0-4.6-.9-6.2-3L3 13a1.8 1.8 0 0 1 2.6-2.4L7.5 13Z"/></symbol>
-  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M12 17v4m-4 0h8"/></symbol>
-  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
-  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
-  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
-  <symbol id="square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
-  <symbol id="check" viewBox="0 0 24 24"><path stroke-width="2.7" d="m5 13 4 4 10-10"/></symbol>
-  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.5-4.6"/></symbol>
-  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
-</svg>
-<header><div class="wrap bar">
-  <div class="brand"><img alt="" src="/logo.svg">OpenDex<span class="version">0.2 α</span></div>
-  <h1>后台工作台</h1>
-  <div class="link"><i></i><span id="connection">正在连接</span></div>
-  <button id="mini"><svg><use href="#popup"/></svg>打开小窗</button>
-</div></header>
-<main class="wrap">
-  <div class="line">
-    <div class="voice">
-      <button type="button" id="talk" aria-pressed="false" title="按住说话，首次点击授权麦克风"><svg><use href="#mic"/></svg><span id="micLabel">按住说话</span></button>
-      <form id="ask">
-        <input id="utterance" autocomplete="off" maxlength="120" aria-label="输入任务指令" placeholder="试试「开始四指测试」「暂停一下」「现在到哪了」">
-        <button aria-label="发送指令" title="发送指令"><svg><use href="#arrow"/></svg></button>
-      </form>
-      <span id="micState">离线中文</span>
+  <svg class="defs" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="11" y="11" width="8" height="6" rx="1.4" fill="currentColor" stroke="none"/><path d="m6 8 2 2"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M9 15.5h6"/></symbol>
+    <symbol id="i-fingers" viewBox="0 0 24 24"><path d="M7.4 12V5a1.7 1.7 0 0 1 3.4 0v5m0-5V3.5a1.7 1.7 0 0 1 3.4 0V10m0-4.7a1.7 1.7 0 0 1 3.4 0v6m0-3.8a1.7 1.7 0 0 1 3.4 0V15a7 7 0 0 1-7 7h-1.7a7 7 0 0 1-5.6-2.7L2.8 14a2 2 0 0 1 3-2.7l1.6 1.4Z"/></symbol>
+    <symbol id="i-touch" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><circle cx="16" cy="16" r="5"/><path d="M7.5 8h1m7 8h1M15 3a6 6 0 0 1 6 6M3 15a6 6 0 0 0 6 6"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M9 21v-6H3m18 0h-6v6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5a1 1 0 0 1 1.5-.86l12 7a1 1 0 0 1 0 1.72l-12 7A1 1 0 0 1 7 19Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path stroke-width="2.6" d="m5 13 4 4 10-10"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.5-4.6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 4v5h5m-5 0a9 9 0 1 1 .3 7M12 6v6l4 2"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path stroke-width="2.2" d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></symbol>
+    <symbol id="i-rate" viewBox="0 0 24 24"><path d="M4 18a10 10 0 1 1 16 0M12 13l5-5M6 12h1m5-6v1m-4.2.8.7.7"/><circle cx="12" cy="13" r="2"/></symbol>
+    <symbol id="i-prompt" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C7 3 4 4 2 4v15c5-1 7 0 10 1 3-1 5-2 10-1V4c-3 0-6-1-10 2v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12h13q4 0 4-4V4"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M5 18h14"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path d="M4 5v6m0 4v4M12 5v2m0 4v8M20 5v10m0 4v.2"/><circle cx="4" cy="13" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="20" cy="17" r="2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="m2 7 2 2 4-5m-6 12 2 2 4-5M12 7h9M12 16h9"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><path d="M2 18V5m4 2h16M6 12h12m-8 5h12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 8a9 9 0 1 0 .1 8M20 3v5h-5"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap top">
+      <h1><img src="logo.svg" alt="" width="35" height="35">OpenDex<span class="version">0.2 α</span></h1>
+      <nav class="scenes" aria-label="选择内置场景">
+        <button data-scene="touch" aria-pressed="true" disabled><svg aria-hidden="true"><use href="#i-touch"/></svg> 四指协作</button>
+        <button data-scene="desk" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#i-keys"/></svg> 键鼠工单</button>
+      </nav>
+      <div class="window">
+        <span class="network"><i class="dot"></i><span id="connection">正在连接</span></span>
+        <button class="outline" id="mini" disabled><svg aria-hidden="true"><use href="#i-pop"/></svg> 小窗</button>
+        <button class="icon-btn" id="fold" title="收起为状态条" aria-label="收起为状态条"><svg aria-hidden="true"><use href="#i-collapse"/></svg></button>
+      </div>
     </div>
-    <nav aria-label="演示场景">
-      <button data-scene="desk" aria-pressed="false"><svg><use href="#keys"/></svg>键鼠输入</button>
-      <button data-scene="touch" aria-pressed="true"><svg><use href="#fingers"/></svg>四指控制</button>
-    </nav>
+  </header>
+  <div id="strip" class="strip">
+    <img src="logo.svg" width="26" height="26" alt="OpenDex">
+    <div><b id="stripName">任务</b><small id="stripState"></small></div>
+    <button id="stripMic" aria-label="关闭收音" title="关闭收音" hidden><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
+    <button class="danger" id="stripStop" disabled><svg aria-hidden="true"><use href="#i-square"/></svg> 停止</button>
+    <button class="icon-btn" id="unfold" title="展开小窗" aria-label="展开小窗"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
   </div>
-  <div class="preferences">
-    <label><input type="checkbox" id="continuous">连续对话</label>
-    <label><input type="checkbox" id="audible">本地播报</label>
-    <span id="audioStatus">麦克风关闭 · 仅字幕</span>
-    <button id="agentAccess" type="button" hidden disabled>授权 Agent 一轮</button>
-  </div>
-  <div id="conversation" role="status" hidden><span id="heard"></span><span id="answer"></span></div>
-  <div class="layout">
-    <section class="preview" aria-label="隔离浏览器">
-      <div class="paneltop">
-        <svg><use href="#monitor"/></svg><strong>独立浏览器</strong><span id="engine"></span>
-        <span class="status"><i></i><span id="phase">准备中</span></span>
-      </div>
-      <div id="screen">
-        <span id="loading">正在准备独立会话…</span>
-        <img id="frame" hidden alt="当前任务的浏览器画面">
-      </div>
-      <div class="panelbottom">
-        <svg><use href="#eye"/></svg><span id="ownership">只读预览</span><span class="spacer"></span>
-        <span class="resolution">960 × 600</span>
-        <button id="expand" title="全屏预览" aria-label="全屏预览"><svg><use href="#expand"/></svg></button>
-      </div>
-    </section>
-    <section class="task" aria-label="任务控制">
-      <div class="intro">
-        <div class="eyebrow">本地演示任务</div>
-        <h2 id="task">四指协作测试</h2>
-        <p id="description">同时移动与瞄准，只抬起第三指，检查另外三指的接触是否连续。</p>
-      </div>
-      <div class="tracking">
-        <div class="trackline"><b>执行进度</b><span id="percent">0%</span></div>
-        <progress id="progress" max="100" value="0" aria-label="执行进度"></progress>
-        <ol id="steps"></ol>
-      </div>
-      <div class="bottom">
-        <div class="tools">
-          <button id="take" disabled>接管</button>
-          <button id="half" disabled>半速重测</button>
-          <button id="proof" disabled>回执</button>
+  <main class="wrap">
+    <div class="layout">
+      <section id="stage" class="panel stage" aria-label="任务画面">
+        <div class="paneltop">
+          <svg aria-hidden="true"><use href="#i-monitor"/></svg>
+          <strong id="screenTitle">独立浏览器</strong>
+          <span id="engine"></span>
+          <span class="dimension">960 × 600</span>
+          <button id="returnLive" hidden><svg aria-hidden="true"><use href="#i-return"/></svg> 返回实时</button>
+          <span id="fsLive"></span>
+          <div id="owner"><svg aria-hidden="true"><use href="#i-eye"/></svg><span id="ownership">只读预览</span></div>
+          <button id="fsMic" aria-label="关闭本窗口收音" title="关闭本窗口收音" hidden><svg aria-hidden="true"><use href="#i-mic"/></svg><span>关闭收音</span></button>
+          <button id="fsStop" class="danger" disabled><svg aria-hidden="true"><use href="#i-square"/></svg> 停止</button>
+          <button id="expand" class="icon-btn" title="全屏预览" aria-label="全屏预览"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
         </div>
-        <div id="history" hidden></div>
-        <p id="detail" role="status">启动独立浏览器</p>
+        <div id="screen">
+          <img id="frame" draggable="false" hidden alt="当前任务的独立浏览器画面">
+          <canvas id="drawing" width="960" height="600" hidden role="img" aria-label="触点分布图"></canvas>
+          <div id="loading"><img alt="" src="logo.svg"><b id="loadTitle">正在准备独立会话</b><small id="loadInfo">等待本机执行器</small>
+            <button id="retry" hidden><svg aria-hidden="true"><use href="#i-retry"/></svg> 重新连接</button>
+          </div>
+        </div>
+        <div id="detailTrace" hidden>
+          <div class="trace-meta">
+            <span id="traceOrigin"></span>
+            <div id="pointers" aria-label="角色与指针编号"></div>
+            <span id="traceEnd" hidden></span>
+          </div>
+          <div class="trace-actions" role="group" aria-label="逐帧查看">
+            <button id="earlier" aria-label="上一帧" title="上一帧"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button id="locate">定位抬指</button>
+            <button id="later" aria-label="下一帧" title="下一帧"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div id="timeline">
+          <div class="ticks">
+            <div class="tape-label"><svg aria-hidden="true"><use href="#i-time"/></svg><span id="tapeTitle">触控计划</span></div>
+            <div class="timer"><b id="atTime">0.00</b> <span id="maxTime">/ 1.60 s</span></div>
+            <span id="tapeHint">第 1 秒抬起第三指</span>
+          </div>
+          <div class="tracks">
+            <div class="names" aria-hidden="true"><span>F1 移动</span><span>F2 瞄准</span><span>F3 蓄力</span><span>F4 闪避</span></div>
+            <div class="chart">
+              <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div id="unsampled" aria-hidden="true" hidden></div>
+              <div id="cursorLine"></div>
+              <input id="scrub" type="range" min="0" max="40" step="1" value="0" hidden aria-label="按帧查看触点">
+              <div class="axis" aria-hidden="true"><span>0</span><span>0.4</span><span>1.0</span><span>1.4</span><span>1.6 s</span></div>
+            </div>
+          </div>
+        </div>
+        <div id="deskFoot" hidden>
+          <div class="tape-label"><svg aria-hidden="true"><use href="#i-list"/></svg> 核对字段</div>
+          <div class="fields"><span>优先级</span><span>复现记录</span><span>测试组</span></div>
+        </div>
+      </section>
+      <div class="rail">
+        <section class="panel mission" id="mission" aria-labelledby="task">
+          <div class="row">
+            <div class="eyebrow">本地任务</div>
+            <span class="status"><i class="dot"></i><span id="phase" role="status">准备中</span></span>
+          </div>
+          <h2 id="task">四指协作测试</h2>
+          <p id="description">同时移动与瞄准，单独抬起第三指，核对另外三指是否连续。</p>
+          <div class="progress-head"><b id="progressLabel">任务进度</b><span id="speed">1.0×</span><span id="percent">0%</span></div>
+          <progress id="progress" max="100" value="0" aria-label="任务进度"></progress>
+          <ol id="steps"></ol>
+        </section>
+        <section id="drawer" class="panel" aria-labelledby="drawerTitle" hidden>
+          <div class="row">
+            <h2 id="drawerTitle" tabindex="-1">任务回执</h2>
+            <button class="icon-btn" id="closeDrawer" aria-label="关闭面板"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <div id="history" hidden></div>
+          <div id="guide" hidden></div>
+        </section>
+        <section class="panel voice" aria-label="语音和文字">
+          <div class="row voiceTop">
+            <svg aria-hidden="true"><use href="#i-wave"/></svg><h2>语音指挥</h2>
+            <span id="micState">离线中文</span>
+            <button id="guideButton" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-book"/></svg> 指令</button>
+          </div>
+          <div id="conversation" role="status" hidden>
+            <button id="dismiss" class="icon-btn" aria-label="清除本轮对话"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+            <span id="heard"></span><span id="answer"></span>
+          </div>
+          <div id="suggestions"><button data-fill="现在到哪了">现在到哪了</button><button data-fill="左摇杆断了吗">左摇杆断了吗</button></div>
+          <form id="ask">
+            <input id="utterance" autocomplete="off" spellcheck="false" maxlength="120" aria-label="输入任务指令" placeholder="输入指令或追问…">
+            <button class="icon-btn" id="send" type="submit" aria-label="发送指令" title="发送指令" disabled><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+          </form>
+          <div class="voice-controls">
+            <button id="talk" aria-pressed="false" title="首次点击授权，随后按住说话。聚焦按钮后也可以按住空格" disabled><svg aria-hidden="true"><use href="#i-mic"/></svg><span id="micLabel">按住说话</span></button>
+            <div class="options">
+              <label><input type="checkbox" id="continuous">连续对话</label>
+              <label><input type="checkbox" id="audible">本地播报</label>
+            </div>
+          </div>
+          <div class="micLine">
+            <canvas id="meter" width="176" height="32" aria-hidden="true"></canvas>
+            <span id="audioStatus">麦克风关闭 · 仅字幕</span>
+            <button id="endAudio" hidden>关闭</button>
+          </div>
+          <div id="examples" hidden>
+            <button data-phrase="0">左摇杆断了吗？ <svg aria-hidden="true"><use href="#i-right"/></svg></button>
+            <button data-phrase="1">如果我说停止会怎么样？ <svg aria-hidden="true"><use href="#i-right"/></svg></button>
+            <p id="explanation">选择例句，查看指令的含义。图解模式不会收音。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="panel transport" aria-label="任务操作">
+      <div class="readout">
+        <span id="liveTag" hidden>实时</span>
+        <span id="liveName">四指协作</span>
+        <span class="liveProgress"><span id="livePhase">准备中</span><span id="livePercent"></span></span>
+        <p id="detail">正在准备独立浏览器</p>
+      </div>
+      <div id="commands">
+        <button id="proof" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-clock"/></svg> 回执 <span id="count">0</span></button>
+        <button id="half" disabled><svg aria-hidden="true"><use href="#i-rate"/></svg><span>半速重测</span></button>
+        <button id="take" disabled><svg aria-hidden="true"><use href="#i-fingers"/></svg><span>接管</span></button>
         <div class="actions">
-          <button id="primary" disabled><svg><use href="#play"/></svg><span>启动任务</span></button>
-          <button id="stop" disabled><svg><use href="#square"/></svg>停止</button>
+          <button id="primary" disabled><svg aria-hidden="true"><use href="#i-play"/></svg><span>启动任务</span></button>
+          <button id="stop" class="danger" disabled><svg aria-hidden="true"><use href="#i-square"/></svg> 停止</button>
         </div>
       </div>
+      <div id="planActions" hidden>
+        <button id="planSpeed"><svg aria-hidden="true"><use href="#i-rate"/></svg> 切到半速</button>
+        <button id="prev"><svg aria-hidden="true"><use href="#i-left"/></svg> 上一步</button>
+        <button id="next">下一步 <svg aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
     </section>
-  </div>
-  <footer><svg><use href="#shield"/></svg>仅操作内置页面。关闭只读预览后任务继续，关闭接管窗口则暂停。</footer>
+    <div id="agentBar" hidden><svg aria-hidden="true"><use href="#i-prompt"/></svg><span id="agentMessage"></span><button id="agentAccess" disabled>授权 Agent 一轮</button></div>
+    <footer><svg aria-hidden="true"><use href="#i-shield"/></svg><span id="privacy">仅限内置页面。关闭只读窗口后任务继续，关闭接管窗口则暂停。</span><span class="build">OPENDEX　/　0.2.0a1</span></footer>
+  </main>
   <div role="alert" id="error" hidden></div>
-</main>
-</body></html>
+</body>
+</html>

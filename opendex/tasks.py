@@ -1,6 +1,7 @@
 """Two local policies with application-level receipts. No desktop APIs."""
 from .motion import STEP_MS, frames
 from dataclasses import dataclass
+from math import isfinite
 
 STEPS = {
     "desk": ["设置工单优先级", "输入复现记录", "选择输入测试组", "保存并核对结果"],
@@ -17,6 +18,7 @@ class Tick:
     delay: float = .1
     due_ms: int | None = None
     proof: dict | None = None
+    sample: dict | None = None
 
 
 def desk(surface):
@@ -66,6 +68,16 @@ def touch(surface, speed=1.0):
             raise RuntimeError("应用实际触点不匹配")
         if any(previous[k] != current[k] for k in current.keys() & previous.keys()):
             raise RuntimeError("持续触点被替换")
+        # Keep only observed pad positions, never substitute planned coordinates.
+        observed = packet["positions"]
+        if len(observed) != 4 or any((p is not None) != (i in current)
+                                     for i, p in enumerate(observed, 1)):
+            raise RuntimeError("触点位置缺失")
+        for xy in observed:
+            if xy is not None:
+                x, y = xy
+                if not (isfinite(x) and isfinite(y) and 0 <= x < 960 and 0 <= y < 600):
+                    raise RuntimeError("触点位置异常")
         downs, ups = [], []
         for event in packet["events"]:
             if not event["trusted"] or event["at"] < last_time:
@@ -97,7 +109,8 @@ def touch(surface, speed=1.0):
         step = sum(script_ms >= threshold for threshold in (400, 1000, 1400))
         previous = current
         yield Tick(step, min(99, script_ms/16), f"{len(current)} 指按住 · {at} ms",
-                   delay=0, due_ms=at+STEP_MS if points else at, proof=proof)
+                   delay=0, due_ms=at+STEP_MS if points else at, proof=proof,
+                   sample={"ms": at, "positions": observed, "ids": packet["ids"]})
     if previous or not release or packet["maxCount"] != 4 or packet["count"]:
         raise RuntimeError("触点结束证据不足")
     return "第三指释放，其他触点连续。残留 0，未观测游戏速度。"

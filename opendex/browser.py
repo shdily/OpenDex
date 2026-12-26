@@ -40,7 +40,14 @@ class Surface:
             self.context.route("**/*", lambda route: route.abort())
             self.page = self.context.new_page()
             self.page.set_default_timeout(1200)
-            self.page.set_content((SCENES / f"{scene}.html").read_text(encoding="utf-8"))
+            html = (SCENES / f"{scene}.html").read_text(encoding="utf-8")
+            if scene == "touch":
+                # set_content has no file base. Embed only the packaged renderer.
+                # The target keeps its deny-all network policy.
+                field = (SCENES.parent / "web" / "field.js").read_text(encoding="utf-8")
+                html = html.replace('<script src="../web/field.js"></script>',
+                                    "<script>" + field + "</script>")
+            self.page.set_content(html)
             self.hands = Contacts(self.context.new_cdp_session(self.page), WIDTH, HEIGHT)
         except Exception:
             self.context.close()

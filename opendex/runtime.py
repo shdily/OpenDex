@@ -1,6 +1,8 @@
 """One target-owning thread, independent from UI, voice processing and model latency."""
 import base64
+from collections import deque
 from copy import deepcopy
+import math
 import threading
 import time
 
@@ -17,6 +19,8 @@ class Runtime(Control):
         self.step = -1
         self._observed = 0.
         self._image_at = 0.
+        # Bounded, panel-only contact data from the built-in automated touch scene.
+        self._traces = deque(maxlen=4)
         self.thread = threading.Thread(target=self._work, name="opendex-target", daemon=True)
         self.thread.start()
 
@@ -34,12 +38,24 @@ class Runtime(Control):
                          mic="off" if not self._mic else "mine" if self._mic == view else "other",
                          evidence=deepcopy(list(self._evidence)))
             if picture:
+                state["touch_ms"] = self._touch_ms
+                retained = {event["id"] for event in self._evidence}
+                state["traces"] = [t["id"] for t in self._traces if t["id"] in retained]
                 if self._agent_until:
                     state["grant_id"] = self._grant_id
+                    if math.isfinite(self._agent_until):
+                        state["grant_seconds"] = max(0, math.ceil(self._agent_until - now))
                 self._observed = now
                 if after != self.version:
                     state["frame"] = self.frame
             return state
+
+    def trace(self, event_id):
+        """Observing a trace cannot renew input or microphone ownership."""
+        with self.cv:
+            if self.closing or not any(e["id"] == event_id for e in self._evidence):
+                return None
+            return deepcopy(next((t for t in self._traces if t["id"] == event_id), None))
 
     def close(self):
         with self.cv:
@@ -83,6 +99,7 @@ class Runtime(Control):
 
     def _drive(self, surface, epoch, scene, speed):
         steps = desk(surface) if scene == "desk" else touch(surface, speed)
+        samples = []
         start = time.monotonic()
         due = start
         while True:
@@ -113,8 +130,16 @@ class Runtime(Control):
                     return
                 self.step, self.percent = tick.step, int(tick.progress)
                 self.detail = tick.detail
+                if tick.sample is not None:
+                    samples.append(tick.sample)
+                    self._touch_ms = tick.sample["ms"]
                 if tick.proof:
-                    self._record("touch.continuity", **tick.proof)
+                    event_id = self._record("touch.continuity", **tick.proof)
+                    # Further validated samples of this generation may extend the
+                    # trace to all-up. A stop before then leaves a shorter record.
+                    self._traces.append(dict(id=event_id, task=self.task, epoch=epoch,
+                                             speed=speed, release_ms=tick.proof["at_ms"],
+                                             samples=samples))
             if tick.due_ms is not None:
                 due = start + tick.due_ms * .001
             else:

@@ -14,6 +14,8 @@ ASSETS = {
     "/": ("index.html", "text/html"),
     "/styles.css": ("styles.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
+    "/field.js": ("field.js", "text/javascript"),
+    "/inspector.js": ("inspector.js", "text/javascript"),
     "/voice.js": ("voice.js", "text/javascript"),
     "/capture.js": ("capture.js", "text/javascript"),
     "/logo.svg": ("logo.svg", "image/svg+xml"),
@@ -88,6 +90,15 @@ class Handler(BaseHTTPRequestHandler):
                 view = self._view()
                 after = int(parse_qs(url.query, max_num_fields=2).get("after", [-1])[0])
                 return self.reply(200, self.server.runtime.snapshot(after, view=view, picture=True))
+            if url.path == "/api/trace":
+                self._view()
+                query = parse_qs(url.query, strict_parsing=True, max_num_fields=1)
+                if set(query) != {"id"} or not query["id"][0].isdecimal():
+                    raise ValueError
+                trace = self.server.runtime.trace(int(query["id"][0]))
+                if trace is None:
+                    return self.reply(404, {"error": "TRACE_EXPIRED"})
+                return self.reply(200, trace)
             if url.path in ASSETS:
                 name, mime = ASSETS[url.path]
                 return self.reply(200, (WEB / name).read_bytes(), mime)

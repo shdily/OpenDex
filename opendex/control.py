@@ -74,6 +74,7 @@ class Control:
         self._manual_seq = 0
         self._calls = OrderedDict()
         self._evidence = deque(maxlen=16)
+        self._touch_ms = None
         self._event_id = 0
         self._born = time.monotonic()
         self.conversation = Conversation()
@@ -86,9 +87,11 @@ class Control:
         self._evidence.append(dict(id=self._event_id, task=self.task, epoch=self.epoch,
                                    observed_ms=int((time.monotonic()-self._born)*1000),
                                    event=event, speed=self.speed, **values))
+        return self._event_id
 
     def _transition(self, phase, detail, claim=None):
         self.epoch += 1
+        self._touch_ms = None
         if phase in IDLE | {"loading", "transferring", "stopping", "isolated", "pausing"}:
             self._agent_until = 0.
         self.owner = None
@@ -98,6 +101,10 @@ class Control:
             self.frame = ""
             self.version += 1
             self.step, self.percent = -1, 0
+        elif phase in ("stopping", "failed"):
+            # The target is leaving the scene. Never present a held finger as current.
+            self.frame = ""
+            self.version += 1
         self._manual.clear()
         self._manual_seq = 0
         self.phase, self.detail = phase, detail

@@ -1,3 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-<path d="m20 3 17 9-17 9-17-9z" fill="#c4f979"/><path d="m3 20 17 9 17-9M3 28l17 9 17-9" stroke="#c4f979" stroke-width="4" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="deck" x1="6" y1="6" x2="35" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b7ffe6"/><stop offset=".5" stop-color="#54f4d6"/><stop offset="1" stop-color="#34b8ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#deck)">
+    <path fill-rule="evenodd" d="M18 2.2a4.5 4.5 0 0 1 4 0L38 11l-18 9.8L2 11zm2 5.1L13 11l7 3.7 7-3.7z"/>
+    <path d="m2 15 18 9.8L38 15v5.3l-18 9.8-18-9.8z"/>
+    <path d="m2 24.4 18 9.8 18-9.8v5.1L22 38.3a4.5 4.5 0 0 1-4 0L2 29.5z" opacity=".68"/>
+  </g>
 </svg>
