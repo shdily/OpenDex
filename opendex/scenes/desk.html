@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>Relay · 本地工单</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f9;color:#232935;font:18px "Segoe UI","Microsoft YaHei",sans-serif}
+header,footer,.row,.tag,.brand,button,label{display:flex;align-items:center}
+header{height:74px;background:white;border-bottom:1px solid #e3e5eb;padding:0 46px;gap:26px;color:#666f80}
+.brand{font:750 27px "Segoe UI";letter-spacing:-1px;color:#152037;gap:10px}
+.logo{width:30px;height:28px;background:linear-gradient(130deg,#8371ff,#5247d8);border-radius:8px 8px 8px 1px;transform:skew(-10deg);position:relative}
+.logo:after{content:"";position:absolute;inset:8px;border:3px solid white;border-left:0;border-bottom:0}
+.avatar{margin-left:auto;background:#e4defe;color:#594da6;font:bold 16px "Segoe UI";border-radius:50%;padding:10px}
+main{margin:28px 46px 0;background:white;border:1px solid #e3e6ec;border-radius:18px;box-shadow:0 7px 16px #27306306;padding:30px 36px}
+.row{gap:16px;font-size:17px;color:#70788a}
+.tag{margin-left:auto;gap:8px;border-radius:50px;font-weight:600;background:#fff2d9;color:#935403;padding:6px 15px;font-size:16px}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+h1{font-size:30px;margin:10px 0 24px;letter-spacing:-.7px}
+fieldset{display:flex;align-items:center;padding:0;gap:12px;border:none;margin:0 0 20px}
+small{font-size:17px;font-weight:600;display:block;margin-right:12px}
+button,textarea{font:inherit;border:1px solid #d6dbe5;border-radius:9px;background:white;color:#394155}
+button{padding:8px 24px;font-size:17px;gap:8px}
+button.active{background:#eeecff;color:#5746d1;border-color:#b7b2ff;font-weight:600}
+button[data-value="高"].active{background:#fff1ea;color:#bd4525;border-color:#ffb399}
+textarea{display:block;padding:14px;resize:none;width:100%;height:94px;outline:0;margin:10px 0 22px;font-size:20px}
+textarea:focus{border-color:#7364ed;box-shadow:0 0 0 3px #7364ed1a}
+textarea::placeholder{color:#939aa9}
+footer{justify-content:space-between}label{gap:10px;color:#596377;font-size:17px}
+input{accent-color:#6457db;width:20px;height:20px;margin:0}
+#save{border:0;background:#6556df;color:white;font-weight:600;padding:12px 26px}
+#save:disabled{background:#e6e8f1;color:#939aac}
+.done .tag,.done #save{color:#187553;background:#dff7ec}
+#cursor{position:fixed;left:-50px;top:0;filter:drop-shadow(0 3px 3px #1519384d);pointer-events:none}
+</style>
+<header><div class="brand"><i class="logo"></i>Relay</div><span>／</span> 工单中心 <span class="avatar">DX</span></header>
+<main>
+  <div class="row"><b>DX-128</b> / &nbsp;输入设备 <span class="tag" id="state">待分派</span></div>
+  <h1>抬起第三指后，移动摇杆意外归零</h1>
+  <fieldset><small>优先级</small><button data-value="低">低</button><button data-value="中" class="active">中</button><button data-value="高" id="high">高</button></fieldset>
+  <small>复现记录</small><textarea id="note" placeholder="填写复现步骤与预期结果…"></textarea>
+  <footer><label><input type="checkbox" id="check">同步给输入测试组</label><button id="save" disabled>保存工单</button></footer>
+</main>
+<svg id="cursor" width="34" height="40" viewBox="0 0 34 40"><path d="M3 3L29 20L18 22L13 34Z" stroke="white" stroke-width="3" stroke-linejoin="round" fill="#182230"/></svg>
+<script>
+const $=id=>document.getElementById(id);
+const note=$('note'), check=$('check'), save=$('save');
+function update(){save.disabled=!note.value.trim()||!check.checked}
+document.querySelectorAll('fieldset button').forEach(button=>button.onclick=()=>{
+  document.querySelector('.active').classList.remove('active');
+  button.classList.add('active');
+});
+note.oninput=check.onchange=update;
+save.onclick=()=>{
+  window.receipt={priority:document.querySelector('.active').dataset.value,note:note.value,checked:check.checked};
+  document.body.classList.add("done");
+  $('state').textContent='已分派'; save.textContent='✓  已保存'; save.disabled=true;
+};
+addEventListener('mousemove',e=>{
+  $('cursor').style.left=e.clientX-3+'px'; $('cursor').style.top=e.clientY-3+'px';
+});
+</script></html>

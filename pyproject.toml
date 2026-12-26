@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opendex-local"
+version = "0.1.0"
+description = "Independent local browser sessions and multi-contact input for computer-use agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["playwright>=1.50,<2"]
+
+[project.scripts]
+opendex = "opendex.__main__:main"
+
+[tool.setuptools]
+packages = ["opendex"]
+
+[tool.setuptools.package-data]
+opendex = ["web/*", "scenes/*", "speech.ps1"]

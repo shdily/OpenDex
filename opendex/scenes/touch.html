@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>多指输入测试场</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{margin:0;overflow:hidden;background:#0c152d;color:#e5efff;font:18px "Segoe UI","Microsoft YaHei",sans-serif}
+canvas{display:block}
+</style>
+<canvas width="960" height="600"></canvas>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d');
+const pads=[[235,362,124,'移动','#71f7cf'],[725,362,124,'瞄准','#6dbaff'],
+  [235,117,40,'蓄力','#ffba72'],[725,117,40,'闪避','#de95ff']];
+const active=new Map(),trails=pads.map(()=>[]);
+let maxCount=0,cancelled=0,untrusted=0;
+window.probe=()=>({ids:pads.map((_,i)=>[...active].find(([id,s])=>s.pad===i)?.[0]??null),
+    maxCount,cancelled,untrusted,count:active.size});
+function path(x,y,r,fill,stroke,w=1){
+  g.beginPath();g.arc(x,y,r,0,2*Math.PI);
+  if(fill){g.fillStyle=fill;g.fill()}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+}
+function label(s,x,y,color,size=18,face='Consolas'){
+  g.font='600 '+size+'px '+face;g.fillStyle=color;g.textAlign='center';g.fillText(s,x,y)
+}
+function line(x,y,X,Y,color,w=1){
+  g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=color;g.lineWidth=w;g.stroke()
+}
+const bg=g.createRadialGradient(480,315,20,480,315,610);
+bg.addColorStop(0,'#182e54');bg.addColorStop(1,'#0a1023');
+function render(){
+  g.fillStyle=bg;g.fillRect(0,0,960,600);
+  for(let x=0;x<960;x+=24)for(let y=0;y<600;y+=24){
+    g.fillStyle=(x%120||y%120)?'#799ac52b':'#779bc854';g.fillRect(x,y,2,2)
+  }
+  label('TOUCH LAB',480,60,'#819dc7',20);
+  label(active.size+' / 4',480,112,'#fff',38);
+  line(480,160,480,495,'#6e8dbe44');
+  for(const y of [160,495])path(480,y,4,'#6987b1');
+  pads.forEach(([x,y,r,name,color],i)=>{
+    const point=[...active.values()].find(s=>s.pad===i);
+    const on=!!point, accent=on?color:'#879dbc';
+    path(x,y,r+8,null,color+'30');path(x,y,r,on?color+'16':'#1e3452',accent,2);
+    if(i<2){
+      path(x,y,73,null,color+'36');path(x,y,37,null,color+'36');
+      for(let k=0;k<40;k++){
+        let a=k*Math.PI/20,cos=Math.cos(a),sin=Math.sin(a),r2=k%5?114:107;
+        line(x+119*cos,y+119*sin,x+r2*cos,y+r2*sin,color+'80',2)
+      }
+      line(x-103,y,x+103,y,color+'45');line(x,y-103,x,y+103,color+'45')
+      label('0'+(i+1),x-35,540,accent,20);label(name,x+17,540,'#dce8ff',21,'Microsoft YaHei')
+    }else{
+      label('0'+(i+1),x+(i===2?-81:81),y+7,accent,20);
+      label(name,x,y+90,'#dce8ff',20,'Microsoft YaHei')
+    }
+    if(on){
+      const t=trails[i];
+      for(let j=1;j<t.length;j++){
+        g.globalAlpha=j/t.length*0.72;line(...t[j-1],...t[j],color,4)
+      }
+      g.globalAlpha=1;line(x,y,point.x,point.y,color,3);
+      g.shadowBlur=24;g.shadowColor=color;
+      path(point.x,point.y,26,color+'60',color,2);path(point.x,point.y,13,color,'#ffffff',2);
+      g.shadowBlur=0;
+    }else path(x,y,i<2?24:14,'#58759488',accent,2)
+  });
+}
+for(const event of ['pointerdown','pointermove','pointerup','pointercancel']){
+  c.addEventListener(event,e=>{
+    if(e.pointerType!=='touch')return;
+    if(!e.isTrusted)untrusted++;
+    const x=e.clientX,y=e.clientY,id=e.pointerId;
+    if(event==='pointerdown'){
+      const pad=pads.findIndex(([a,b,r])=>Math.hypot(a-x,b-y)<r);
+      if(pad<0)return;
+      active.set(id,{pad,x,y});trails[pad]=[];c.setPointerCapture(id);
+      maxCount=Math.max(maxCount,active.size);
+    }else if(event==='pointermove' && active.has(id)){
+      const point=active.get(id);point.x=x;point.y=y;
+      const t=trails[point.pad];t.push([x,y]);if(t.length>28)t.shift();
+    }else{
+      if(event==='pointercancel')cancelled++;
+      active.delete(id);
+    }
+    render()
+  });
+}
+render()
+</script></html>

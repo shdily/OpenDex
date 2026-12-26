@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenDex · 后台工作台</title>
+  <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/voice.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="popup" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="11" y="11" width="8" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M6 8l3 3m0-3v3H6"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M6 12h.2m3.8 0h.2m3.8 0h.2m3.8 0h.2M9 15.5h6"/></symbol>
+  <symbol id="fingers" viewBox="0 0 24 24"><path d="M7.5 12V5a1.65 1.65 0 0 1 3.3 0v5m0-5V3.5a1.65 1.65 0 0 1 3.3 0V10m0-4.7a1.65 1.65 0 0 1 3.3 0v6m0-3.8a1.65 1.65 0 0 1 3.3 0V15a7 7 0 0 1-7 7c-3 0-4.6-.9-6.2-3L3 13a1.8 1.8 0 0 1 2.6-2.4L7.5 13Z"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M12 17v4m-4 0h8"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
+  <symbol id="square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path stroke-width="2.7" d="m5 13 4 4 10-10"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.5-4.6"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><img alt="" src="/logo.svg">OpenDex<span class="version">v0.1</span></div>
+  <h1>后台工作台</h1>
+  <div class="link"><i></i><span id="connection">正在连接</span></div>
+  <button id="mini"><svg><use href="#popup"/></svg>打开小窗</button>
+</div></header>
+<main class="wrap">
+  <div class="line">
+    <div class="voice">
+      <button type="button" id="talk" aria-pressed="false" title="点击启用本机中文语音，再次点击关闭"><svg><use href="#mic"/></svg><span id="micLabel">语音指挥</span></button>
+      <form id="ask">
+        <input id="utterance" autocomplete="off" maxlength="120" aria-label="输入任务指令" placeholder="试试「开始四指测试」「暂停一下」「现在到哪了」">
+        <button aria-label="发送指令" title="发送指令"><svg><use href="#arrow"/></svg></button>
+      </form>
+      <span id="micState">离线中文</span>
+    </div>
+    <nav aria-label="演示场景">
+      <button data-scene="desk" aria-pressed="true"><svg><use href="#keys"/></svg>键鼠输入</button>
+      <button data-scene="touch" aria-pressed="false"><svg><use href="#fingers"/></svg>四指控制</button>
+    </nav>
+  </div>
+  <div id="conversation" role="status" hidden><span id="heard"></span><span id="answer"></span></div>
+  <div class="layout">
+    <section class="preview" aria-label="隔离浏览器">
+      <div class="paneltop">
+        <svg><use href="#monitor"/></svg><strong>独立浏览器</strong><span id="engine"></span>
+        <span class="status"><i></i><span id="phase">准备中</span></span>
+      </div>
+      <div id="screen">
+        <span id="loading">正在准备独立会话…</span>
+        <img id="frame" hidden alt="当前任务的浏览器画面">
+      </div>
+      <div class="panelbottom">
+        <svg><use href="#eye"/></svg>只读预览<span class="spacer"></span>
+        <span class="resolution">960 × 600</span>
+        <button id="expand" title="全屏预览" aria-label="全屏预览"><svg><use href="#expand"/></svg></button>
+      </div>
+    </section>
+    <section class="task" aria-label="任务控制">
+      <div class="intro">
+        <div class="eyebrow">本地演示任务</div>
+        <h2 id="task">分派测试工单</h2>
+        <p id="description">在示例工单中填写复现记录、选择测试组，再检查保存结果。</p>
+      </div>
+      <div class="tracking">
+        <div class="trackline"><b>执行进度</b><span id="percent">0%</span></div>
+        <progress id="progress" max="100" value="0" aria-label="执行进度"></progress>
+        <ol id="steps"></ol>
+      </div>
+      <div class="bottom">
+        <p id="detail" role="status">启动独立浏览器</p>
+        <div class="actions">
+          <button id="primary" disabled><svg><use href="#play"/></svg><span>启动任务</span></button>
+          <button id="stop" disabled><svg><use href="#square"/></svg>停止</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer><svg><use href="#shield"/></svg>键鼠只作用于独立浏览器。关闭预览后，任务继续在本机运行。</footer>
+  <div role="alert" id="error" hidden></div>
+</main>
+</body></html>
