@@ -5,165 +5,482 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="OpenDex 首批共建者邀请函。给 Agent 一个独立的操作环境，把鼠标留在你手里。">
+<meta name="description" content="一起开发 OpenDex。给 Agent 一个独立浏览器，把鼠标留在你手里。">
 <title>OpenDex · 你用你的鼠标，Agent 用它的。</title>
 <style>
 *{box-sizing:border-box}
-:root{--paper:#f4f6ef;--ink:#112921;--moss:#52665b;--lime:#c4f979;--line:#ccd6ca;--night:#102820}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+:root{
+  color-scheme:dark;--bg:#080d14;--ink:#f0f6fd;--soft:#a4b6cb;--line:#243140;--mint:#69f6d4;
+  --blue:#7cb4ff;--amber:#ffc175;--iris:#cc9cff;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  font:16px/1.8 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--bg);scroll-padding-top:32px;-webkit-font-smoothing:antialiased;
+}
+body{margin:0;background:radial-gradient(ellipse 45% 640px at 78% 218px,#112b42aa,transparent),radial-gradient(ellipse 47% 450px at 4% 14px,#17473e35,transparent)}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid #db8721;outline-offset:5px}
-h1,h2,h3,p,figure,ul{margin:0}
-h1,h2,h3{line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
-.wrap{width:min(1120px,89%);margin:auto}
-.mono,.index,.tag,.time,.key{font-family:"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
-.mast,.brand,.cta,.row,.tag,.key,.end{display:flex;align-items:center}
-.mast,.row,.end{justify-content:space-between}
-.mast{height:84px;border-bottom:1px solid var(--line);gap:12px}
-.brand{font-weight:760;font-size:25px;letter-spacing:-1px;line-height:1;gap:9px}
-.brand svg{width:32px;height:32px}
-.mast>a{font-size:14px;font-weight:650;border-bottom:1px solid var(--ink)}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center;padding:76px 0 84px}
-.tag{color:#346148;font-size:12px;letter-spacing:.07em;gap:10px;flex-wrap:wrap}
-.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#357c52}
-h1{font-size:clamp(42px,4.65vw,65px);font-weight:780;line-height:1.23;margin:25px 0 22px}
-h1 em{font-style:normal;background:linear-gradient(transparent 72%,#c4f979 72%,#c4f979 96%,transparent 96%)}
-.lead{font-size:18px;line-height:1.88;color:#425d50;max-width:26em;text-wrap:pretty}
-.cta{gap:20px;margin-top:30px;flex-wrap:wrap;font-size:14px;font-weight:640}
-.cta a:first-child{color:var(--lime);background:var(--night);padding:11px 20px;border-radius:8px}
-.cta a:last-child{border-bottom:1px solid var(--ink)}
-.cta a:hover,.mast>a:hover{opacity:.78}
-.lab{--mint:#86edcf;--blue:#91beff;--orange:#ffbd77;--purple:#d7a7ff;background:#122522;color:#f5fbf3;padding:clamp(20px,2.4vw,34px);border-radius:22px;box-shadow:0 20px 42px -23px #12252270;min-width:0}
-.lab .row{font-size:13px;gap:8px;color:#bdd0c8}
-.lab .mono{letter-spacing:.04em;font-size:12px;color:var(--lime)}
-.lab h2{margin:24px 0 0;font-size:clamp(21px,2vw,29px);line-height:1.45}
-.lab .explain{font-size:14px;color:#aec6bc;margin-top:8px}
-.plot{margin:26px 0 20px;display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;row-gap:17px;position:relative}
-.grid{position:absolute;inset:0 0 35px 76px;border-right:1px solid #fff2;background:linear-gradient(to right,#fff2 1px,transparent 1px) 0 0/25% 100%}
-.grid:before{content:"";position:absolute;top:-3px;bottom:-6px;left:62.5%;border-left:1px dashed var(--orange)}
-.key{gap:8px;font-size:13px;white-space:nowrap;line-height:22px}
-.key b{font-size:14px}
-.key span{color:#eef7f2}
-.track{height:6px;border-radius:8px;background:#ffffff0b;position:relative}
-.track:before{content:"";position:absolute;inset:0 var(--end,0) 0 var(--start,0);border-radius:8px;background:currentColor}
-.release:after{content:"";position:absolute;background:var(--orange);border-radius:50%;width:10px;height:10px;border:2px solid #142722;box-shadow:0 0 0 1px var(--orange);top:50%;left:62.5%;transform:translate(-50%,-50%)}
-.c1{color:var(--mint)}.c2{color:var(--blue)}.c3{color:var(--orange)}.c4{color:var(--purple)}
-.time{grid-column:2;position:relative;height:21px;font-size:12px;color:#b0c4bc}
-.time span{position:absolute;top:0}
-.time span:nth-child(2){left:25%;transform:translateX(-50%)}
-.time span:nth-child(3){left:62.5%;transform:translateX(-50%);color:var(--orange);font-weight:bold}
-.time span:last-child{right:0}
-figcaption{border-top:1px solid #ffffff26;padding-top:17px;font-size:14px;color:#c7dad2}
-figcaption strong{color:#fff}
-.section{border-top:1px solid var(--line);padding:56px 0 68px}
-.index{font-size:12px;letter-spacing:.1em;color:var(--moss);margin-bottom:13px}
-.section h2,.join h2{font-size:clamp(29px,3.4vw,42px)}
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:35px}
-.columns article{border-top:2px solid #86a491;padding-top:20px}
-h3{font-size:20px;margin-bottom:11px}
-.columns p,.intro{color:var(--moss);font-size:15.5px}
-.intro{margin:14px 0 0;max-width:47em}
-.roles{list-style:none;padding:0;margin-top:30px}
-.roles li{display:grid;grid-template-columns:minmax(155px,1fr) 2.8fr;gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
-.roles li:last-child{border-bottom:1px solid var(--line)}
-.roles strong{font-size:17px}.roles span{color:#3f584b}
-.join{padding:44px clamp(24px,5vw,66px);background:var(--night);color:#fff;border-radius:22px}
-.join .index{color:var(--lime)}
-.join p{color:#d0e0d5;margin:14px 0}
-.join blockquote{margin:23px 0 18px;padding:16px 19px;color:#ebf7df;border-left:3px solid var(--lime);background:#ffffff0b;font-size:17px;user-select:all}
-.join small{color:#a8c0b5;font-size:13px}
-.end{gap:28px;margin:32px 0 45px;font-size:13px;line-height:1.8;color:var(--moss)}
-.end .mono{flex-shrink:0}
-@media(max-width:900px){
-.hero{grid-template-columns:1fr;gap:34px;padding:49px 0 56px}
-.lead{max-width:36em}.lab{padding:30px}.lab h2{font-size:25px}
-.columns{grid-template-columns:1fr;gap:24px}.columns article{padding-top:15px}
-.section{padding:42px 0 50px}.end{display:block}.end p{margin-top:10px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{line-height:1.23;letter-spacing:-.035em;text-wrap:balance}
+.shell{width:min(88%,1216px);margin:auto}
+.eyebrow,.stat,.timeline,.labels,.clock,.mark,.ticks,.role-no,.flag{font-family:var(--mono)}
+header,.wordmark,nav,.actions,.btn,.topline,.switch,.channel,.join,footer{display:flex;align-items:center}
+header,.topline,.join,footer{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line)}
+.wordmark{font:bold 26px/1 "Segoe UI",sans-serif;letter-spacing:-1.1px;gap:10px}
+.wordmark svg{width:37px;height:37px}
+nav{gap:36px}
+nav a{font-weight:500;font-size:14px;color:#c0cfe0;transition:color .2s}
+nav a:hover,details[open] summary,summary:hover{color:var(--mint)}
+.btn{border:1px solid #364755;border-radius:11px;padding:11px 22px;gap:17px;font-size:15px;font-weight:600;justify-content:center;line-height:1.65;white-space:nowrap;transition:background .18s,box-shadow .18s}
+.btn:hover{background:#15212e}
+.btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.main{border-color:transparent;color:#06241f;background:linear-gradient(105deg,#8efada,#55ebdd)}
+.btn.main:hover{box-shadow:0 4px 22px #5ef4d82d}
+header .btn{padding:7px 15px;font-size:14px}
+.hero{position:relative;display:grid;grid-template-columns:47% 53%;align-items:center;isolation:isolate;padding-block:clamp(40px,5vw,72px)}
+.hero:before{content:"";position:absolute;inset:0 -5%;z-index:-1;background:linear-gradient(#85cdff09 1px,transparent 1px),linear-gradient(90deg,#85cdff09 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse 58% 65% at 77% 46%,#000,transparent)}
+.eyebrow{font-size:13px;color:var(--mint);line-height:1.6;display:flex;align-items:center;gap:14px;letter-spacing:.07em}
+.eyebrow:before{content:"";display:inline-block;width:32px;height:2px;background:var(--mint)}
+.flag{color:#99afc1}
+h1{font-size:clamp(38px,5.35vw,74px);line-height:1.2;letter-spacing:-.055em;margin:26px 0 22px;font-weight:740}
+h1 span{color:var(--mint);background:linear-gradient(90deg,#9cffe2,#46ede3);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pitch p{font-size:clamp(16px,1.3vw,19px);color:#acbed0;max-width:26em;line-height:1.9;text-wrap:pretty}
+.actions{gap:14px;margin:33px 0 0;flex-wrap:wrap}
+.instrument{position:relative;min-width:0}
+.instrument>svg{width:109%;margin-inline:-4.5%;display:block}
+.instrument figcaption{text-align:center;color:#91a8bd;font-size:13px;line-height:1.4;margin-top:-10px}
+.instrument figcaption b{color:#d6e9f9;font-weight:600}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;border-block:1px solid var(--line);padding:28px 0}
+.facts article{padding-left:24px;border-left:1px solid var(--line)}
+.facts article:first-child{padding-left:0;border:0}
+.facts small{display:block;color:var(--soft);font-size:14px}
+.facts b{font-family:var(--mono);font-weight:550;letter-spacing:-.03em;font-size:clamp(15px,1.48vw,20px)}
+.features,.roles,.motion{padding:clamp(56px,7vw,94px) 0}
+h2{font-size:clamp(31px,3.2vw,46px);font-weight:660;margin-top:18px}
+h3{font-size:21px;font-weight:600}
+.intro{color:var(--soft);max-width:38em;margin:17px 0 0;font-size:16px}
+.features,.roles{display:grid;grid-template-columns:40% minmax(0,1fr);gap:9%}
+.list article{display:grid;align-items:start;grid-template-columns:48px 1fr;gap:20px;border-top:1px solid var(--line);padding:25px 0}
+.list article:first-child{border:0;padding-top:0}
+.list article:last-child{padding-bottom:0}
+.list svg{background:#11282a;color:var(--mint);padding:11px;width:48px;height:48px;border-radius:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.list article:nth-child(2) svg{color:var(--blue);background:#132339}
+.list article:nth-child(3) svg{color:var(--iris);background:#241e32}
+.list p,details p{font-size:15px;color:var(--soft);line-height:1.8;margin-top:8px}
+.motion{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.motion .topline{gap:28px;align-items:end;flex-wrap:wrap;margin-bottom:35px}
+.switch{position:relative;background:#0a111a;border-radius:11px;padding:4px;border:1px solid #324150;gap:3px}
+.switch input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.switch label{border:1px solid transparent;cursor:pointer;font-size:14px;color:var(--soft);padding:7px 16px;border-radius:8px;user-select:none}
+.switch input:checked+label{color:var(--mint);border-color:#34645d;background:#153533}
+.switch input:focus-visible+label{outline:2px solid var(--mint)}
+.motion{--position:62.5%}
+.motion:has(#before:checked){--position:25%}
+.motion:has(#after:checked){--position:87.5%}
+.scope{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:42px;align-items:center;border-radius:20px;border:1px solid #2f4053;padding:clamp(24px,3.4vw,48px);background:linear-gradient(122deg,#101e2c,#101621)}
+.timeline{--offset:100px;position:relative;padding:28px 0 32px;isolation:isolate}
+.timeline:before{content:"";position:absolute;inset:0 0 24px var(--offset);z-index:-1;background:repeating-linear-gradient(to right,#334354 0 1px,transparent 1px 12.5%);border-right:1px solid #334354}
+.channel{--tone:var(--mint);color:var(--tone);min-height:48px}
+.channel:nth-child(2){--tone:var(--blue)}
+.channel:nth-child(3){--tone:var(--amber)}
+.channel:nth-child(4){--tone:var(--iris)}
+.channel span{width:var(--offset);font-size:15px;white-space:nowrap}
+.channel i{height:8px;background:#243242;border-radius:6px;position:relative;flex:1}
+.channel i:before{content:"";position:absolute;inset:0;border-radius:5px;background:var(--tone)}
+.channel:nth-child(3) i:before{left:25%;right:37.5%}
+.channel:nth-child(4) i:before{left:25%;right:12.5%}
+.clock{position:absolute;inset:auto 0 0 var(--offset);color:var(--soft);height:20px;font-size:12px;line-height:1.4}
+.clock span{position:absolute}
+.clock span:nth-child(2){left:25%;transform:translateX(-50%)}
+.clock span:nth-child(3){left:62.5%;transform:translateX(-50%)}
+.clock span:last-child{right:0}
+.pivot{position:absolute;inset:0 0 24px var(--offset);pointer-events:none}
+.pivot:before{content:"";position:absolute;left:var(--position);height:100%;border-left:1px dashed #f4faff;transition:left .22s}
+.pivot:after{content:"";position:absolute;left:var(--position);top:0;transform:translateX(-50%);border:6px solid transparent;border-top-color:white;transition:left .22s}
+.interpret{border-left:1px solid #324252;padding-left:36px}
+.note{display:none}
+.note.release{display:block}
+.motion:has(#before:checked) .note.release,.motion:has(#after:checked) .note.release{display:none}
+.motion:has(#before:checked) .note.before,.motion:has(#after:checked) .note.after{display:block}
+.mark{font-size:13px;color:var(--mint)}
+.stat{font-size:50px;line-height:1.4;font-weight:500;letter-spacing:-.08em}
+.stat span{font-size:26px;color:var(--soft);letter-spacing:-.04em}
+.note p{color:#b8ccdb;font-size:15px;max-width:26em;margin-top:9px}
+summary{display:flex;align-items:center;gap:16px;cursor:pointer;padding:20px 0;font-size:17px;font-weight:600;line-height:1.55}
+summary::-webkit-details-marker{display:none}
+.role-no{font-size:13px;color:var(--mint);font-weight:500}
+summary:after{margin-left:auto;content:"+";color:var(--soft);font:20px var(--mono)}
+details[open] summary:after{content:"−"}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+details p{margin:-2px 27px 21px 32px}
+.join{gap:40px;padding:clamp(30px,4vw,62px);background:radial-gradient(ellipse 100% 150% at 0 0,#123f3e,#101e25 76%);border-radius:22px;border:1px solid #284744}
+.join>div{flex:1}
+.join h2{font-size:clamp(28px,2.7vw,40px)}
+.join blockquote{background:#0a151e96;border:1px solid #365058;padding:24px 28px;flex:.9;user-select:all;color:#d4e5ec;border-radius:12px;line-height:2}
+.join blockquote small{font-size:13px;display:block;color:var(--mint);margin-bottom:7px}
+footer{gap:44px;font-size:13px;color:#94aabd;line-height:1.8;padding-block:32px 44px}
+footer p{max-width:66em}footer a{white-space:nowrap;color:var(--soft)}
+@media(max-width:980px){
+  .shell{width:91%}nav{gap:20px}
+  .hero{grid-template-columns:46% 54%}.pitch p{font-size:16px}.btn{padding:10px 14px;gap:9px}
+  .facts{gap:12px}.facts article{padding-left:14px}
+  .features,.roles{gap:6%;grid-template-columns:38% 1fr}
+  .timeline{--offset:78px}.scope{gap:23px}.interpret{padding-left:22px}
+  .join{gap:22px}
 }
-@media(max-width:570px){
-.mast{height:67px}.brand{font-size:22px}.brand svg{width:28px;height:28px}
-.hero{padding:38px 0 44px}h1{font-size:clamp(31px,9.6vw,47px);margin:19px 0}
-.lead{font-size:16px}.lab,.join{border-radius:16px}.lab{padding:22px 18px}
-.lab h2{font-size:22px;margin-top:18px}.lab .row,.lab .mono{font-size:11px}
-.plot{grid-template-columns:66px minmax(0,1fr)}.grid{left:66px}.key{font-size:12px;gap:6px}.time{font-size:11px}
-.roles li{grid-template-columns:1fr;gap:4px}.roles span{font-size:15px}
-.join{padding:28px 22px}.join blockquote{font-size:15px;padding:12px}
+@media(max-width:780px){
+  header{height:68px}.wordmark{font-size:22px;gap:7px}.wordmark svg{width:30px;height:30px}nav{display:none}
+  .hero,.features,.roles,.scope{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero{padding:50px 0 32px;gap:8px}.pitch{position:relative;z-index:1}
+  h1{font-size:clamp(38px,9.5vw,60px);margin:18px 0}
+  .actions{margin-top:22px}.instrument{width:min(100%,530px);margin:auto}.instrument figcaption{font-size:12px;margin-top:-21px}
+  .facts{grid-template-columns:1fr;gap:14px;padding:21px 0}
+  .facts article,.facts article:first-child{display:flex;flex-wrap:wrap;gap:6px 13px;justify-content:space-between;align-items:center;border:none;padding:0}
+  .facts small{font-size:13px}.facts b{font-size:14px}
+  .scope{padding:20px 18px;gap:22px}
+  .interpret{border-top:1px solid var(--line);padding:22px 0 0;border-left:0}
+  .note p{max-width:none}.stat{font-size:38px}.timeline{padding-top:12px}
+  .channel{min-height:37px}.channel span{font-size:13px}.channel i{height:6px}
+  .join,footer{flex-direction:column;align-items:stretch;gap:18px}
+  .list article{gap:15px;grid-template-columns:40px 1fr}.list svg{width:40px;height:40px;padding:8px}
+  .join blockquote{padding:15px 18px}summary{font-size:16px}
 }
+@media(max-width:450px){
+  .shell{width:calc(100% - 36px)}.flag{font-size:11px}.eyebrow{font-size:12px;gap:10px}
+  .actions{gap:9px}.btn{padding:11px 13px;font-size:14px}
+  .timeline{--offset:62px}.scope{padding:18px 13px}.clock{font-size:11px}
+  header .btn{padding:7px 11px}.instrument figcaption{margin-top:-7px}
+  .switch{width:100%}.switch label{flex:1;text-align:center;padding:7px 2px}
+  .features,.motion,.roles{padding-block:44px}.join{padding:25px 21px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
-@page{margin:16mm}
-body{background:white;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.wrap{width:100%}.mast{height:50px}.mast>a,.cta{display:none}
-.hero{display:block;padding:28px 0}.lab{margin-top:24px;box-shadow:none}
-h1{font-size:33pt}h1 br{display:none}.lead{max-width:none}
-.section{padding:25px 0}.columns{gap:18px}.section h2,.join h2{font-size:23pt}
-article,.roles li,.lab,.join{break-inside:avoid}.join{padding:25px}
-h2,h3,.index{break-after:avoid}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .shell{width:100%}header nav,.btn,.switch,footer a{display:none}
+  .features,.roles,.motion{padding:24px 0}article,.join,details,.scope{break-inside:avoid}
+  .note,.note.release{display:block!important;margin-bottom:12px}
+  .hero{padding:30px 0}
 }
 </style>
 </head>
-<body>
-<div class="wrap">
-<header class="mast">
-  <div class="brand">
-    <svg viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="m20 3 17 9-17 9-17-9z" fill="currentColor"/><path d="m3 20 17 9 17-9M3 28l17 9 17-9" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>
-    OpenDex
-  </div>
-  <a href="#join">我想加入 ↘</a>
+<body id="top">
+<div class="shell">
+<header>
+  <a href="#top" class="wordmark"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="deck" x1="6" y1="6" x2="35" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b7ffe6"/><stop offset=".5" stop-color="#54f4d6"/><stop offset="1" stop-color="#34b8ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#deck)">
+    <path fill-rule="evenodd" d="M18 2.2a4.5 4.5 0 0 1 4 0L38 11l-18 9.8L2 11zm2 5.1L13 11l7 3.7 7-3.7z"/>
+    <path d="m2 15 18 9.8L38 15v5.3l-18 9.8-18-9.8z"/>
+    <path d="m2 24.4 18 9.8 18-9.8v5.1L22 38.3a4.5 4.5 0 0 1-4 0L2 29.5z" opacity=".68"/>
+  </g>
+</svg>OpenDex</a>
+  <nav aria-label="页内导航"><a href="#features">工作方式</a><a href="#motion">四指协作</a><a href="#roles">参与方向</a></nav>
+  <a class="btn" href="#join">加入项目 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </header>
 <main>
   <section class="hero">
-    <div>
-      <div class="tag">0.2 ALPHA　/　首批共建者邀请函</div>
-      <h1>你用你的<em>鼠标</em>，<br>Agent 用它的。</h1>
-      <p class="lead">你在编辑器里写代码，Agent 在自己的浏览器里填工单。进度留在小窗里，想知道结果就开口问，想接手就自己来。</p>
-      <div class="cta"><a href="#roles">挑一个问题一起做 ↓</a><a href="#features">了解功能</a></div>
-    </div>
-    <figure class="lab">
-      <div class="row"><span>四指操作 · 计划示意</span><span class="mono">1.0× / 1.6 SEC</span></div>
-      <h2>松开第三指的一瞬间，<br>左摇杆断过吗？</h2>
-      <p class="explain">每条线表示一根手指应该保持接触的时间。</p>
-      <div class="plot" role="img" aria-label="移动与瞄准从零持续到一点六秒，蓄力与闪避从零点四秒加入，分别在第一秒和一点四秒松开。">
-        <div class="grid"></div>
-        <div class="key c1"><b>01</b><span>移动</span></div><div class="track c1"></div>
-        <div class="key c2"><b>02</b><span>瞄准</span></div><div class="track c2"></div>
-        <div class="key c3"><b>03</b><span>蓄力</span></div><div class="track c3 release" style="--start:25%;--end:37.5%"></div>
-        <div class="key c4"><b>04</b><span>闪避</span></div><div class="track c4" style="--start:25%;--end:12.5%"></div>
-        <div class="time"><span>0</span><span>0.4</span><span>1.0</span><span>1.6 s</span></div>
+    <div class="pitch">
+      <div class="eyebrow">首批共建者招募 <span class="flag">/　0.2 ALPHA</span></div>
+      <h1>你用你的鼠标，<br><span>Agent 用它的。</span></h1>
+      <p>你在编辑器里写代码，Agent 在自己的浏览器里填工单。把进度留在小窗里，想知道结果就开口问，想接手就自己来。</p>
+      <div class="actions">
+        <a class="btn main" href="#roles">一起开发 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        <a class="btn" href="#motion">看四指协作 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
       </div>
-      <figcaption><strong>截图可能漏掉一次断触。</strong> OpenDex 逐条核对页面收到的指针事件。要知道角色有没有跟着停步，还需要游戏引擎给出那一帧的速度。</figcaption>
+    </div>
+    <figure class="instrument">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 586" role="img" aria-label="独立输入层概念图。三层透明面板上，四个接触点分别对应移动、瞄准、蓄力和闪避。" fill="none">
+  <defs>
+    <linearGradient id="od-edge" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#9ad5ff"/><stop offset=".23" stop-color="#1d7983"/><stop offset=".47" stop-color="#91fff1"/>
+      <stop offset=".66" stop-color="#6db6fe"/><stop offset=".8" stop-color="#3272a8"/><stop offset="1" stop-color="#89c6fa"/>
+    </linearGradient>
+    <linearGradient id="od-slate" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1c586a"/><stop offset=".32" stop-color="#142639"/>
+      <stop offset=".63" stop-color="#0e2539"/><stop offset="1" stop-color="#1d3358"/>
+    </linearGradient>
+    <linearGradient id="od-glass" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#3cfdeb" stop-opacity=".3"/><stop offset=".21" stop-color="#13e4c8" stop-opacity=".12"/>
+      <stop offset=".52" stop-color="#94d2ff" stop-opacity=".1"/><stop offset=".525" stop-color="#83c6f6" stop-opacity=".22"/>
+      <stop offset=".78" stop-color="#9c87ff" stop-opacity=".1"/><stop offset="1" stop-color="#7d93fd" stop-opacity=".25"/>
+    </linearGradient>
+    <radialGradient id="od-radial"><stop stop-color="#28475a"/><stop offset=".96" stop-color="#0b1927"/></radialGradient>
+    <radialGradient id="od-ambience"><stop stop-color="#369fbb" stop-opacity=".24"/><stop offset=".76" stop-color="#0e7191" stop-opacity=".09"/><stop offset="1" stop-color="#1f4d74" stop-opacity="0"/></radialGradient>
+    <filter id="od-haze" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="od-ray" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4"/></filter>
+    <pattern id="od-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" stroke="#9fdef9" stroke-opacity=".22"/>
+      <circle r="1.1" fill="#a7fbff" opacity=".7"/>
+    </pattern>
+    <pattern id="od-strip" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M1 0V7" stroke="#78c2f7" stroke-opacity=".47" stroke-width="2"/>
+    </pattern>
+    <g id="od-plate">
+      <rect x="-191" y="-148" width="382" height="296" rx="27"/>
+    </g>
+    <g id="od-tracks" stroke="currentColor" stroke-width="1.5">
+      <path d="M-153-119h87l24 24v22l25 25v40M-163-109h91l18 18v23l27 27v21M-142-48h43l31 31v36h37M-151-38h43l29 29v37h47"/>
+      <path d="M-15-111h15v50l40 40M-155 78h32l24-24h21l24-24h12M-12 47v35l-22 22h-63"/>
+      <g fill="currentColor" stroke="none"><circle cx="-153" cy="-119" r="3"/><circle cx="-142" cy="-48" r="3"/><circle cx="-15" cy="-111" r="3"/><circle cx="-97" cy="104" r="3"/><circle cx="-155" cy="78" r="3"/></g>
+    </g>
+    <g id="od-screw"><circle r="5" fill="#062132" stroke="#9ed0e0"/><path d="M-2-2 2 2" stroke="#7da5b7" stroke-width="2"/></g>
+  </defs>
+  <ellipse cx="350" cy="288" rx="350" ry="286" fill="url(#od-ambience)"/>
+  <g stroke="#6694b8" stroke-width="1" opacity=".33" stroke-dasharray="3 7">
+    <path d="M40 232v182m317-337v425m292-246v165M24 396l310 143 332-184M21 301l350-200 311 144"/>
+    <path d="M302 40 665 207M34 191 301 37M76 449l203 94M446 524l194-110"/>
+  </g>
+  <g transform="matrix(.9 .415 -.80 .46 350 394)">
+    <use href="#od-plate" fill="#04101b" stroke="#243c58" stroke-width="2"/>
+    <use href="#od-plate" y="-9" x="-8" fill="url(#od-slate)" stroke="url(#od-edge)" stroke-width="1.4"/>
+    <rect x="-163" y="-126" width="318" height="242" rx="10" fill="#081825" stroke="#5688ad"/>
+    <use href="#od-tracks" color="#508ab7"/><use href="#od-tracks" transform="rotate(180)" color="#456c98"/>
+    <rect x="-56" y="-57" width="112" height="112" rx="14" fill="#122941" stroke="#4da0d3"/>
+    <rect x="-42" y="-43" width="84" height="84" rx="8" fill="#0e1827" stroke="#93eaff"/>
+    <path d="M-25-9 0-22 25-9 0 4zM-25 0 0 13 25 0m-50 9L0 22 25 9" stroke="#88f1ef" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <g transform="matrix(.9 .415 -.80 .46 350 333)">
+    <use href="#od-plate" stroke="#359aea" stroke-opacity=".44" stroke-width="4" filter="url(#od-ray)"/>
+    <use href="#od-plate" stroke="#6aa3de" stroke-width="1.9" fill="url(#od-glass)"/>
+    <use href="#od-plate" fill="url(#od-grid)" opacity=".65"/>
+    <use href="#od-tracks" color="#61d5e6"/><use href="#od-tracks" transform="rotate(180)" color="#6bb6ff"/>
+    <rect x="-166" y="-125" width="332" height="250" rx="15" stroke="#5ac2f5" stroke-dasharray="2 6" stroke-width="3"/>
+  </g>
+  <g stroke="#64f7e8" opacity=".6" stroke-dasharray="4 6" stroke-width="1.2">
+    <path d="M302 119v133m292 2v137M106 236v133m292 2v137"/>
+  </g>
+  <g transform="matrix(.9 .415 -.80 .46 350 245)">
+    <use href="#od-plate" x="6" y="7" stroke="#437ba9" stroke-width="2" fill="#0b273c"/>
+    <use href="#od-plate" x="3" y="3.5" stroke="url(#od-edge)" stroke-width="1.2" fill="#1b4055"/>
+    <use href="#od-plate" fill="url(#od-slate)" fill-opacity=".9"/>
+    <use href="#od-plate" fill="url(#od-grid)"/>
+    <use href="#od-plate" fill="url(#od-glass)" stroke="url(#od-edge)" stroke-width="2.4"/>
+    <rect x="-181" y="-138" width="362" height="276" rx="21" fill="none" stroke="#a6dafa" stroke-opacity=".45"/>
+    <use href="#od-screw" x="-162" y="-122"/><use href="#od-screw" x="162" y="-122"/>
+    <use href="#od-screw" x="-162" y="122"/><use href="#od-screw" x="162" y="122"/>
+    <path d="M0-108V106M-159-17h315" stroke="#9dd8f8" stroke-dasharray="3 7" opacity=".5"/>
+    <rect x="-30" y="100" width="60" height="11" fill="url(#od-strip)"/>
+    <g class="contact f1" transform="translate(-89 51)" color="#64f8d8">
+      <circle r="75" fill="currentColor" opacity=".08" filter="url(#od-haze)"/>
+      <circle r="70" fill="#071422" stroke="currentColor" stroke-opacity=".27"/>
+      <circle r="64" fill="url(#od-radial)" stroke="currentColor" stroke-width="1.8" stroke-opacity=".8"/>
+      <circle r="59" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="4" stroke-dasharray="1 6" opacity=".75"/>
+      <g fill="none" stroke="currentColor" stroke-opacity=".4">
+        <circle r="50"/><path d="M-53 0H53M0-53V53"/>
+      </g>
+      <g class="od-depressed">
+        <circle r="21" stroke="currentColor" fill="currentColor" fill-opacity=".17" stroke-width="2"/>
+        <circle cx="24" cy="-18" r="25" fill="#071722" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="24" cy="-18" r="19" fill="currentColor"/>
+        <circle cx="24" cy="-18" r="8" fill="#eeffff"/>
+      </g>
+    </g>
+    <g class="contact f2" transform="translate(89 51)" color="#72abff">
+      <circle r="75" fill="currentColor" opacity=".08" filter="url(#od-haze)"/>
+      <circle r="70" fill="#071422" stroke="currentColor" stroke-opacity=".27"/>
+      <circle r="64" fill="url(#od-radial)" stroke="currentColor" stroke-width="1.8" stroke-opacity=".8"/>
+      <circle r="59" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="4" stroke-dasharray="1 6" opacity=".75"/>
+      <g fill="none" stroke="currentColor" stroke-opacity=".4">
+        <circle r="50"/><path d="M-53 0H53M0-53V53"/>
+      </g>
+      <g class="od-depressed">
+        <circle r="21" stroke="currentColor" fill="currentColor" fill-opacity=".17" stroke-width="2"/>
+        <circle cx="-18" cy="-18" r="25" fill="#071722" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="-18" cy="-18" r="19" fill="currentColor"/>
+        <circle cx="-18" cy="-18" r="8" fill="#eeffff"/>
+      </g>
+    </g>
+    <g class="contact f3" transform="translate(-89 -77)" color="#ffc174">
+      <circle r="50" fill="currentColor" opacity=".08" filter="url(#od-haze)"/>
+      <circle r="45" fill="#071422" stroke="currentColor" stroke-opacity=".27"/>
+      <circle r="39" fill="url(#od-radial)" stroke="currentColor" stroke-width="1.8" stroke-opacity=".8"/>
+      <circle r="34" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="4" stroke-dasharray="1 6" opacity=".75"/>
+      <g fill="none" stroke="currentColor" stroke-opacity=".4">
+        <circle r="25"/><path d="M-28 0H28M0-28V28"/>
+      </g>
+      <g class="od-depressed">
+        <circle r="21" stroke="currentColor" fill="currentColor" fill-opacity=".17" stroke-width="2"/>
+        <path d="M2-16-11 2H0L-3 16 12-3H1Z" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g class="contact f4" transform="translate(89 -77)" color="#d1a1ff">
+      <circle r="50" fill="currentColor" opacity=".08" filter="url(#od-haze)"/>
+      <circle r="45" fill="#071422" stroke="currentColor" stroke-opacity=".27"/>
+      <circle r="39" fill="url(#od-radial)" stroke="currentColor" stroke-width="1.8" stroke-opacity=".8"/>
+      <circle r="34" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="4" stroke-dasharray="1 6" opacity=".75"/>
+      <g fill="none" stroke="currentColor" stroke-opacity=".4">
+        <circle r="25"/><path d="M-28 0H28M0-28V28"/>
+      </g>
+      <g class="od-depressed">
+        <circle r="21" stroke="currentColor" fill="currentColor" fill-opacity=".17" stroke-width="2"/>
+        <path d="M-13-12-1 0-13 12M1-12 13 0 1 12" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+  <g color="#64f8d8" class="pin f1">
+    <path d="M265 233v-58" stroke="currentColor" stroke-dasharray="2 5" opacity=".75"/>
+    <g class="beam">
+      <path d="M255 233l7-58h6l7 58z" fill="currentColor" opacity=".38" filter="url(#od-ray)"/>
+      <ellipse cx="265" cy="233" rx="21" ry="10" fill="currentColor" opacity=".6" filter="url(#od-ray)"/>
+      <ellipse cx="265" cy="233" rx="9" ry="4.5" fill="#dffff9"/>
+    </g>
+    <g transform="translate(265 175)">
+      <circle r="18" opacity=".4" fill="currentColor" filter="url(#od-haze)"/>
+      <circle r="14" fill="#0a1824" stroke="currentColor" stroke-width="1.2"/>
+      <circle r="9" fill="currentColor" fill-opacity=".32" stroke="currentColor"/>
+      <circle class="orb" r="5.5" fill="currentColor"/>
+    </g>
+    <path d="M248 175 H195L125 160h-21" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+    <circle cx="103" cy="160" r="2.3" fill="currentColor"/>
+    <text x="95" y="164.5" text-anchor="end" font-family="Consolas,monospace" fill="currentColor" font-size="14" letter-spacing="1">F1 MOVE</text>
+  </g>
+  <g color="#72abff" class="pin f2">
+    <path d="M388 290v-58" stroke="currentColor" stroke-dasharray="2 5" opacity=".75"/>
+    <g class="beam">
+      <path d="M378 290l7-58h6l7 58z" fill="currentColor" opacity=".38" filter="url(#od-ray)"/>
+      <ellipse cx="388" cy="290" rx="21" ry="10" fill="currentColor" opacity=".6" filter="url(#od-ray)"/>
+      <ellipse cx="388" cy="290" rx="9" ry="4.5" fill="#dffff9"/>
+    </g>
+    <g transform="translate(388 232)">
+      <circle r="18" opacity=".4" fill="currentColor" filter="url(#od-haze)"/>
+      <circle r="14" fill="#0a1824" stroke="currentColor" stroke-width="1.2"/>
+      <circle r="9" fill="currentColor" fill-opacity=".32" stroke="currentColor"/>
+      <circle class="orb" r="5.5" fill="currentColor"/>
+    </g>
+    <path d="M405 232 H470L552 190h21" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+    <circle cx="574" cy="190" r="2.3" fill="currentColor"/>
+    <text x="582" y="194.5" text-anchor="start" font-family="Consolas,monospace" fill="currentColor" font-size="14" letter-spacing="1">F2 AIM</text>
+  </g>
+  <g color="#ffc174" class="pin f3">
+    <path d="M332 173v-74" stroke="currentColor" stroke-dasharray="2 5" opacity=".75"/>
+    <g class="beam">
+      <path d="M322 173l7-74h6l7 74z" fill="currentColor" opacity=".38" filter="url(#od-ray)"/>
+      <ellipse cx="332" cy="173" rx="21" ry="10" fill="currentColor" opacity=".6" filter="url(#od-ray)"/>
+      <ellipse cx="332" cy="173" rx="9" ry="4.5" fill="#dffff9"/>
+    </g>
+    <g transform="translate(332 99)">
+      <circle r="18" opacity=".4" fill="currentColor" filter="url(#od-haze)"/>
+      <circle r="14" fill="#0a1824" stroke="currentColor" stroke-width="1.2"/>
+      <circle r="9" fill="currentColor" fill-opacity=".32" stroke="currentColor"/>
+      <circle class="orb" r="5.5" fill="currentColor"/>
+    </g>
+    <path d="M315 99 H288L244 62h-21" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+    <circle cx="222" cy="62" r="2.3" fill="currentColor"/>
+    <text x="214" y="66.5" text-anchor="end" font-family="Consolas,monospace" fill="currentColor" font-size="14" letter-spacing="1">F3 HOLD</text>
+  </g>
+  <g color="#d1a1ff" class="pin f4">
+    <path d="M492 247v-74" stroke="currentColor" stroke-dasharray="2 5" opacity=".75"/>
+    <g class="beam">
+      <path d="M482 247l7-74h6l7 74z" fill="currentColor" opacity=".38" filter="url(#od-ray)"/>
+      <ellipse cx="492" cy="247" rx="21" ry="10" fill="currentColor" opacity=".6" filter="url(#od-ray)"/>
+      <ellipse cx="492" cy="247" rx="9" ry="4.5" fill="#dffff9"/>
+    </g>
+    <g transform="translate(492 173)">
+      <circle r="18" opacity=".4" fill="currentColor" filter="url(#od-haze)"/>
+      <circle r="14" fill="#0a1824" stroke="currentColor" stroke-width="1.2"/>
+      <circle r="9" fill="currentColor" fill-opacity=".32" stroke="currentColor"/>
+      <circle class="orb" r="5.5" fill="currentColor"/>
+    </g>
+    <path d="M509 173 H530L567 124h21" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+    <circle cx="589" cy="124" r="2.3" fill="currentColor"/>
+    <text x="597" y="128.5" text-anchor="start" font-family="Consolas,monospace" fill="currentColor" font-size="14" letter-spacing="1">F4 DASH</text>
+  </g>
+  <path d="M95 389v-9h9m500 34h9v-9M92 91v-9h9m500 0h9v9" stroke="#84b9db" opacity=".48"/>
+</svg>
+      <figcaption><b>独立输入层</b>　/　四指协作概念图</figcaption>
     </figure>
   </section>
-  <section class="section" id="features">
-    <div class="index">01　/　已经写进源码</div>
-    <h2>把一轮操作交给 Agent。</h2>
-    <div class="columns">
-      <article><h3>给它一个独立页面</h3><p>任务在独立浏览器中执行。示例工单点完保存，还要读回优先级、复现记录和测试组，才能报告完成。</p></article>
-      <article><h3>随时可以插话</h3><p>用文字或离线中文短句追问「现在到哪了」。打断播报时任务继续，明确说「暂停任务」才会请求释放输入。</p></article>
-      <article><h3>由你决定谁来操作</h3><p>在面板上选一个场景，给接入的 Agent 授权一轮。你可以在小窗里接管，交还后任务保持暂停。</p></article>
+  <div class="facts">
+    <article><small>桌面适配目标</small><b>Windows · macOS · Linux</b></article>
+    <article><small>Agent 接口</small><b>Python · JSON Lines</b></article>
+    <article><small>游戏内输入库</small><b>Android · iOS</b></article>
+  </div>
+  <section class="features" id="features">
+    <div>
+      <div class="eyebrow">01　/　工作方式</div>
+      <h2>把一轮操作<br>交给 Agent。</h2>
+      <p class="intro">当你和 Agent 都准备按下「保存」，谁该先松手？OpenDex 给自动任务单独的页面和输入通道。第一版从一张本地工单和一段四指操作开始。</p>
+    </div>
+    <div class="list">
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M12 17v4m-5 0h10"/></svg><div><h3>看得见它保存了什么</h3><p>示例工单保存在独立页面里。Agent 点击保存后还要读回优先级、复现记录和测试组。三个字段都对，任务才能算完成。</p></div></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2.2" d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg><div><h3>插一句话，问问进度</h3><p>「现在到哪了」可以打断播报，让任务继续。「暂停任务」则会请求释放输入。支持中文短句与文字指令，收音默认关闭。</p></div></article>
+      <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 12V5a1.7 1.7 0 0 1 3.4 0v5m0-5V3.5a1.7 1.7 0 0 1 3.4 0V10m0-4.7a1.7 1.7 0 0 1 3.4 0v6m0-3.8a1.7 1.7 0 0 1 3.4 0V15a7 7 0 0 1-7 7h-1.7a7 7 0 0 1-5.6-2.7L2.8 14a2 2 0 0 1 3-2.7l1.6 1.4Z"/></svg><div><h3>想接手时，由你来</h3><p>在共享模式里，你可以授权自己的 Agent 运行一个场景。小窗接管时先清理自动输入。交还之后保持暂停，等你决定下一步。</p></div></article>
     </div>
   </section>
-  <section class="section" id="roles">
-    <div class="index">02　/　寻找搭档</div>
-    <h2>你最想先解决哪一个问题？</h2>
-    <p class="intro">选一个你碰到过的细节就好。三句口语、一张小窗草图或一份事件说明，都可以帮我们把第一版做得更好。</p>
-    <ul class="roles">
-      <li><strong>语音与交互</strong><span>「停一下」「先别停」「停了还能继续吗」分别该怎么处理？带来三句你平时真的会说的话。</span></li>
-      <li><strong>Agent 工具</strong><span>用户刚刚接管，上一条指令却迟到了。给你熟悉的框架写一个能在这里停下来的接入示例。</span></li>
-      <li><strong>游戏与移动端</strong><span>触点没断，角色却停了一帧。用你熟悉的引擎说明怎么把手指、摇杆值和角色速度对齐。</span></li>
-      <li><strong>桌面与体验设计</strong><span>正在用中文输入法选词时，小窗能不能安静地更新？描述你希望它保留的光标、焦点和输入状态。</span></li>
-    </ul>
+  <section class="motion" id="motion">
+    <div class="eyebrow">02　/　触控计划图解</div>
+    <div class="topline">
+      <div>
+        <h2>松开一指，另外三指还在吗？</h2>
+        <p class="intro">一个只有 1.6 秒的问题。两张截图可能恰好错过一次断触。选一个时刻，看看这时应该保留哪些手指。</p>
+      </div>
+      <div class="switch" role="radiogroup" aria-label="切换计划时刻">
+        <input type="radio" name="moment" id="before"><label for="before">0.4 秒</label>
+        <input type="radio" name="moment" id="release" checked><label for="release">1.0 秒</label>
+        <input type="radio" name="moment" id="after"><label for="after">1.4 秒</label>
+      </div>
+    </div>
+    <div class="scope">
+      <div class="timeline" role="img" aria-label="移动和瞄准从零持续到一点六秒。蓄力和闪避从零点四秒加入，分别在一秒和一点四秒松开。">
+        <div class="channel"><span>F1 移动</span><i></i></div>
+        <div class="channel"><span>F2 瞄准</span><i></i></div>
+        <div class="channel"><span>F3 蓄力</span><i></i></div>
+        <div class="channel"><span>F4 闪避</span><i></i></div>
+        <div class="pivot"></div>
+        <div class="clock"><span>0</span><span>0.4</span><span>1.0</span><span>1.6 s</span></div>
+      </div>
+      <div class="interpret" aria-live="polite">
+        <div class="note before">
+          <div class="mark">400 ms　/　计划按住</div>
+          <div class="stat">04 <span>/ 04</span></div>
+          <h3>两根食指加入</h3>
+          <p>两个拇指保持移动和瞄准，两根食指同时按下蓄力和闪避。接下来要追踪四个不同的指针。</p>
+        </div>
+        <div class="note release">
+          <div class="mark">1,000 ms　/　计划按住</div>
+          <div class="stat">03 <span>/ 04</span></div>
+          <h3>只松开蓄力</h3>
+          <p>F1、F2 和 F4 应该各自保持原来的指针编号。只要中途多了一次松开再按下，就值得查一查。</p>
+        </div>
+        <div class="note after">
+          <div class="mark">1,400 ms　/　计划按住</div>
+          <div class="stat">02 <span>/ 04</span></div>
+          <h3>松开闪避</h3>
+          <p>只留下两个摇杆。前 400 毫秒里应该还能找到它们的移动事件。最后 200 毫秒结束时，两指一起松开。</p>
+        </div>
+      </div>
+    </div>
+    <p class="intro">内置页面核对每次按下、移动和抬起。即使触控事件连续，角色也有可能停了一帧。要看懂那一帧发生了什么，我们想邀请做游戏的你一起读出引擎里的速度。</p>
+  </section>
+  <section class="roles" id="roles">
+    <div>
+      <div class="eyebrow">03　/　参与方向</div>
+      <h2>先认领一个<br>你遇到过的问题。</h2>
+      <p class="intro">一组说法、一张草图、一份字段说明，都能成为你的第一份贡献。展开一个方向，看看可以从哪里动手。</p>
+    </div>
+    <div class="choices">
+      <details open><summary><span class="role-no">01</span>语音与交互</summary><p>「停一下」「先别停」「停了还能继续吗」分别应该怎么处理？带来三句你平时真的会说的话，写下你希望系统做什么。</p></details>
+      <details><summary><span class="role-no">02</span>Agent 框架与开发工具</summary><p>用户刚刚接管，上一条命令却迟到了。为你熟悉的框架写一个最小接入示例，展示任务发生变化时如何停止派发旧指令。</p></details>
+      <details><summary><span class="role-no">03</span>游戏引擎与移动端</summary><p>使用 Kotlin、Swift 或你熟悉的引擎，画出手指编号、摇杆数值、逻辑帧与角色速度的对应关系。用一帧数据说明为什么触点连续，移动却可能中断。</p></details>
+      <details><summary><span class="role-no">04</span>桌面与跨平台体验</summary><p>在中文输入法选词时，小窗能否安静地更新？描述你期待保留的光标、焦点和输入状态。也欢迎画出哪怕只有一行高，仍然能看到收音状态和停止按钮的小窗。</p></details>
+    </div>
   </section>
   <section class="join" id="join">
-    <div class="index">03　/　加入 OpenDex</div>
-    <h2>从你拿回鼠标的那一刻讲起。</h2>
-    <p>直接回复把这份邀请发给你的人。可以选中下面这句话，换成你自己的经历。</p>
-    <blockquote>我平时用 ____。上次 Agent 在 ____ 时打断了我。我希望它能 ____，我愿意一起做 ____。</blockquote>
-    <small>只讲场景就够了。请隐去私有链接、账号、录音和真实业务数据。</small>
+    <div>
+      <div class="eyebrow">04　/　加入 OpenDex</div>
+      <h2>从你拿回鼠标的<br>那一刻讲起。</h2>
+      <p class="intro">直接回复把这份邀请发给你的人。只讲场景就够了，请隐去私有链接、账号、录音和真实业务数据。</p>
+    </div>
+    <blockquote><small>选中这段话，换成自己的经历</small>我平时用 ____。上次 Agent 在 ____ 时打断了我。我希望它能 ____，我愿意一起做 ____。</blockquote>
   </section>
 </main>
-<footer class="end">
-  <span class="mono">OpenDex　/　0.2.0a1</span>
-  <p>项目正在筹备开源。当前源码包括两个内置页面、中文短句、Python 接口和 Android、iOS 应用内输入库。此版尚未编译或实测，未接入任意桌面软件或手机远程控制。</p>
+<footer>
+  <p>OpenDex 0.2.0a1 正在筹备开源。当前源码包括两个内置页面、中文短句、Python 接口和 Android、iOS 应用内输入库。此版尚未编译或实测，未接入任意桌面软件或手机远程控制。</p>
+  <a href="#top">回到顶部 ↑</a>
 </footer>
 </div>
 </body>

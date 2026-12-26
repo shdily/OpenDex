@@ -1,20 +1,20 @@
-# OpenDex
+[![OpenDex · 你用你的鼠标，Agent 用它的。四个独立触点分别负责移动、瞄准、蓄力和闪避。](docs/cover.svg)](docs/invitation.html)
 
-**你用你的鼠标，Agent 用它的。**
+# OpenDex
 
 你正准备在编辑器里点「重命名」，Agent 也正准备点表单上的「保存」。如果你们共用一个光标，谁该先松手？
 
 OpenDex 是一套给 Computer Use Agent 用的本地输入工具。它把任务放进独立浏览器，让 Agent 在自己的页面里点击、打字、同时按住多个触点。你可以把进度留在小窗里，用一句话追问结果，或者接过这一轮操作。
 
-[看功能详解](docs/features.md) · [接入自己的 Agent](docs/usage.md#共享会话) · [加入项目](CONTRIBUTING.md) · [单页邀请函](docs/invitation.html)
+[离线工作台图解](opendex/web/index.html) · [功能详解](docs/features.md) · [接入自己的 Agent](docs/usage.md#共享会话) · [加入项目](CONTRIBUTING.md) · [单页邀请函](docs/invitation.html)
 
 > **0.2.0a1 · 招募首批共建者**
 >
 > 当前提供两个内置场景、中文短句控制和移动端输入库源码。此版仅做静态审阅，尚未编译或运行验证。
 
-![OpenDex 工作台设计稿。左边是四指轨迹和抬指时间线，右边是一次关于停止任务的语音追问。](docs/voice-preview.png)
+**先看第 1 秒。** 下载仓库，直接用浏览器打开 [opendex/web/index.html](opendex/web/index.html)。把时间线从 0.40 秒拖到 1.00 秒，看看哪个触点消失了。再切到半速，找出同一个动作的新时刻。
 
-*上图是交互设计稿。下载仓库后，可在浏览器打开[离线评审页](docs/review.html)，切换五种交互情境。评审页不收音，也不执行任务。*
+这里展示五个计划节点。切到「键鼠工单」，可以逐步查看 Agent 要填哪些字段。离线图解无需安装依赖，不连接服务、不收音，也不生成任务回执。实际操作需要[本机面板的私有链接](docs/usage.md#桌面准备)。
 
 ## 我们为什么从四根手指做起
 
@@ -32,7 +32,7 @@ OpenDex 的四指场景会读取页面收到的按下、移动、抬起和取消
 | 「刚才第三指抬起来的时候，左摇杆断了吗？」 | 找出对应的触控回执，检查其他触点是否连续、两个摇杆之后是否还有移动事件 |
 | 「慢一半，只重测第三指」 | 重建完整的四指配合，把第三指的释放时刻从第 1 秒移到第 2 秒，再查同一个问题 |
 
-页面能回答触点有没有断。要判断角色有没有停，还得读取游戏引擎记录的那一帧速度。**我们正在找愿意一起补上这段证据的游戏开发者。**
+在本机面板的「回执」里选「查看触点轨迹」，画面会定位到第三指抬起的那一刻。用方向键来回看，比较另外三个指针的编号。这里重绘的是页面收到的触点，想知道角色有没有停，还得读取游戏引擎记录的那一帧速度。**我们正在找愿意一起补上这段证据的游戏开发者。**
 
 ## 你还可以怎样用 OpenDex
 
@@ -69,6 +69,7 @@ python -m opendex --frames --speed 0.5 --epoch 8
 
 以下文档记录目标设计和历史工作。当前实现范围以[功能详解](docs/features.md)和[使用指南](docs/usage.md)为准。
 
+- **离线阅读**　[切换五个情境，阅读九章规格](docs/review.html) · [早期语音设计稿](docs/voice-preview.png)
 - **产品与交互**　[产品定义](docs/design.md) · [界面规格](docs/interaction.md) · [语音设计](docs/voice.md)
 - **工程设计**　[系统架构](docs/architecture.md) · [控制协议](docs/control.md) · [多指协作](docs/motion.md)
 - **验证与计划**　[验收矩阵](docs/acceptance.md) · [开发计划](docs/roadmap.md) · [0.1 原型记录](docs/validation.md)

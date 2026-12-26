@@ -1,77 +1,77 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>OpenDex · 语音与后台操作设计评审</title>
-<style>*{box-sizing:border-box} :root{--ink:#13231e;--low:#53665e;--mint:#c1fb79;--green:#176747;--line:#d7e0d9;--bg:#f2f5f1;--paper:#fcfdfa;--dim:#abbab9;--f1:#72e9cc;--f2:#91b8ff;--f3:#ffbf76;--f4:#daabff}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>OpenDex · 语音与后台操作设计评审</title>
+<style>*{box-sizing:border-box} :root{--ink:#f1f6fc;--low:#a1b2c7;--mint:#65f3d4;--green:#65f3d4;--line:#26313f;--bg:#080c12;--paper:#111821;--dim:#a7b9cd;--f1:#65f3d4;--f2:#78afff;--f3:#ffc175;--f4:#cc9aff}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'Segoe UI','Microsoft YaHei',sans-serif}
 h1,h2,h3,p,figure{margin:0}a{color:var(--green);text-underline-offset:4px}a:hover{text-decoration:underline}b,strong{font-weight:650}
 .page{width:min(1210px,92%);margin:auto}
-.nav{height:66px;border-bottom:1px solid var(--line);background:#fafcf9f5;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.nav{height:66px;border-bottom:1px solid var(--line);background:#080c12e6;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
 .row,.nav .page,.logo,nav,.action,.chip,.sh,.status,.tools,.legend,.panelTitle,.foot,.steps,.owner,.tip,.entry,.branch,.pick,.evidence,.live{display:flex;align-items:center}
 .nav .page{height:100%;justify-content:space-between}
 .logo{gap:9px;font:bold 24px 'Segoe UI';letter-spacing:-1px}
-.logo svg{width:31px;height:31px}.label{font:500 13px 'Microsoft YaHei';letter-spacing:0;color:var(--low);border-left:1px solid #d0d9d2;padding-left:16px;margin-left:8px}
+.logo svg{width:31px;height:31px}.label{font:500 13px 'Microsoft YaHei';letter-spacing:0;color:var(--low);border-left:1px solid #2d3947;padding-left:16px;margin-left:8px}
 nav{gap:27px}nav a{text-decoration:none;font-weight:600;font-size:14px;color:var(--ink)}
-.ver{font:600 13px Consolas;letter-spacing:.4px;padding:5px 9px;background:#e5eee6;color:var(--green);border-radius:7px}
+.ver{font:600 13px Consolas;letter-spacing:.4px;padding:5px 9px;background:#102628;color:var(--green);border-radius:7px}
 .lead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:32px 0 22px}
 h1{font-size:32px;line-height:1.28;font-weight:670;letter-spacing:-1px}
 .lead p,.section-label p,.caption,.meta{color:var(--low);font-size:14px;margin-top:7px}
-.switch{display:flex;gap:6px;flex-wrap:wrap;background:#e4ebe5;padding:5px;border-radius:12px}
-.switch label{font-size:14px;padding:8px 15px;border-radius:8px;user-select:none;cursor:pointer;font-weight:600;color:#465b51}
-.switch label:hover{background:#edf3ed}
+.switch{display:flex;gap:6px;flex-wrap:wrap;background:#101721;padding:5px;border-radius:12px}
+.switch label{font-size:14px;padding:8px 15px;border-radius:8px;user-select:none;cursor:pointer;font-weight:600;color:#afbfd1}
+.switch label:hover{background:#172433}
 .r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#s1:checked~.lead [for=s1],#s2:checked~.lead [for=s2],#s3:checked~.lead [for=s3],#s4:checked~.lead [for=s4]{background:#fff;color:var(--ink);box-shadow:0 2px 4px #0c261518}
+#s1:checked~.lead [for=s1],#s2:checked~.lead [for=s2],#s3:checked~.lead [for=s3],#s4:checked~.lead [for=s4]{background:var(--mint);color:#06201e;box-shadow:0 3px 14px #65f3d418}
 .r:focus-visible~.lead .switch{outline:3px solid var(--green)}
 .branch{display:none}
 #s1:checked~* .a,#s2:checked~* .b,#s3:checked~* .c,#s4:checked~* .d{display:flex}
-.board,.mini{background:#171d20;color:#eef4f3;border-radius:20px;overflow:hidden;box-shadow:0 18px 48px -20px #0d211d52;border:1px solid #2c383d;--edge:#333d41}
+.board,.mini{background:#111821;color:#f1f6fc;border-radius:20px;overflow:hidden;box-shadow:0 18px 48px -20px #00000052;border:1px solid #2c3a4c;--edge:#26313f}
 .sh,.foot{padding:15px 23px;gap:15px}
-.sh{border-bottom:1px solid var(--edge);background:#1c2427}
+.sh{border-bottom:1px solid var(--edge);background:#151e2b}
 .sh strong{font-size:17px}.icon{height:19px;width:19px;vertical-align:middle;flex-shrink:0}
 .sp{flex:1}.metaD{color:var(--dim);font-size:13px}.mono{font-family:Consolas,monospace}
 .status,.chip,.live{font-size:13px;gap:7px;font-weight:600}
-.status{color:var(--mint);border-radius:6px;background:#c1fb7910;padding:4px 9px}
+.status{color:var(--mint);border-radius:6px;background:#65f3d414;padding:4px 9px}
 .status:before,.live:before,.pip{content:"";background:currentColor;width:7px;height:7px;border-radius:50%;display:inline-block}
 .warn{color:#ffd091!important}.danger{color:#ffaaa5!important}.mint{color:var(--mint)!important}
 .tools{gap:8px;color:#dde5e4;font-size:13px}
 .desk{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(355px,1fr)}
-.visual{background:#10171b;padding:18px 22px;min-width:0}
+.visual{background:#0a1018;padding:18px 22px;min-width:0}
 .panelTitle{justify-content:space-between;gap:10px;font-size:13px;color:#d9e1e2;margin-bottom:12px}
 .panelTitle .metaD{font-family:Consolas}
-.scene{border-radius:12px;overflow:hidden;border:1px solid #374651;background:#111e2b;position:relative}
+.scene{border-radius:12px;overflow:hidden;border:1px solid #374651;background:#0b1420;position:relative}
 .field{display:block;width:100%;height:auto}
-.mask{position:absolute;inset:0;background:#10171bcc;align-items:center;justify-content:center}
+.mask{position:absolute;inset:0;background:#08111dcc;align-items:center;justify-content:center}
 .mask strong{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 28px;text-align:center;font-size:17px}
 .mask span{font-weight:400;font-size:14px;color:#d5dce0}
 .mask .icon{height:32px;width:32px}
 .timeline{display:block;width:100%;margin-top:8px;font-family:Consolas}
 .rail{display:flex;flex-direction:column;padding:22px 25px;border-left:1px solid var(--edge);gap:18px}
 .rail .panelTitle{font-size:15px;margin:0;font-weight:600}
-.prompt{align-self:flex-end;padding:10px 15px;background:#303a40;color:#fff;border-radius:12px 12px 2px 12px;max-width:94%;font-size:14px}
+.prompt{align-self:flex-end;padding:10px 15px;background:#172c47;color:#fff;border-radius:12px 12px 2px 12px;max-width:94%;font-size:14px}
 .answer{display:flex;flex-direction:column;gap:9px}
 .answer .owner{font:bold 14px 'Segoe UI';color:var(--mint);gap:7px}.owner svg{width:20px;height:20px}
 .answer .branch{align-items:start;flex-direction:column;line-height:1.72;font-size:15px;color:#e1e7e8}
-.evidence{border:1px solid #3a474c;background:#1d262b;padding:13px 15px;border-radius:11px;gap:8px;flex-direction:column;align-items:stretch}
+.evidence{border:1px solid #26374a;background:#131f2e;padding:13px 15px;border-radius:11px;gap:8px;flex-direction:column;align-items:stretch}
 .evidence strong{display:flex;align-items:center;gap:8px;color:#b6c6ce;font-size:13px;margin-bottom:2px}
 .evidence .row{font-size:13px;justify-content:space-between;color:#c2cecf}
 .evidence .row b{color:#edf4f4;font-family:'Segoe UI','Microsoft YaHei'}
-.entry{border:1px solid #414f52;border-radius:10px;gap:9px;min-height:46px;justify-content:space-between;font-size:13px;color:#b4c3c4;padding:5px 8px 5px 13px;margin-top:auto}
-.entry b{background:#303c37;color:#d2fa9e;display:flex;align-items:center;padding:6px 8px;gap:5px;border-radius:6px}
+.entry{border:1px solid #324255;border-radius:10px;gap:9px;min-height:46px;justify-content:space-between;font-size:13px;color:#b4c3c4;padding:5px 8px 5px 13px;margin-top:auto}
+.entry b{background:#163430;color:#65f3d4;display:flex;align-items:center;padding:6px 8px;gap:5px;border-radius:6px}
 .entry .icon{width:16px}
 .foot{border-top:1px solid var(--edge);padding-top:13px;padding-bottom:13px}
-.action{font-size:14px;font-weight:600;gap:7px;border-radius:9px;padding:9px 16px;min-height:41px;line-height:1.4;border:1px solid #445054;justify-content:center}
-.primary{background:var(--mint);color:#132016;border-color:transparent}
-.stop{color:#ffaba0;background:#311f21;border-color:#65413f}
+.action{font-size:14px;font-weight:600;gap:7px;border-radius:9px;padding:9px 16px;min-height:41px;line-height:1.4;border:1px solid #364457;justify-content:center}
+.primary{background:var(--mint);color:#061a18;border-color:transparent}
+.stop{color:#ffaba0;background:#321f28;border-color:#63333c}
 .action .icon{width:16px}
 .foot .branch{gap:10px;flex-wrap:wrap}
 .foot .room{font-size:13px;color:var(--dim);gap:7px}
 .caption{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0}
 .caption b{color:var(--green);white-space:nowrap}
-.section-label{border-top:1px solid #cfdad1;padding:28px 0 20px;margin-top:48px}
+.section-label{border-top:1px solid #26313f;padding:28px 0 20px;margin-top:48px}
 .section-label h2{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:650;letter-spacing:-.6px}
-.num{font:600 16px Consolas;color:#267153;letter-spacing:0}
+.num{font:600 16px Consolas;color:#65f3d4;letter-spacing:0}
 .windows{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-.mock{display:flex;flex-direction:column;gap:15px;padding:20px 18px;background:#e4ebe5;border-radius:16px}
-.mock>p{font-size:14px;color:#475b51}.mock>strong{font-size:17px}
+.mock{display:flex;flex-direction:column;gap:15px;padding:20px 18px;background:#101721;border-radius:16px}
+.mock>p{font-size:14px;color:#a1b2c7}.mock>strong{font-size:17px}
 .mini{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 7px 19px -10px #0d211d60}
 .mini .row{gap:9px;font-size:14px}.mini .action{min-height:39px;padding:8px 11px;font-size:13px}
 .mini .scene{border-radius:7px}.mini .chip{color:var(--mint)}
@@ -79,36 +79,36 @@ h1{font-size:32px;line-height:1.28;font-weight:670;letter-spacing:-1px}
 .mini .thin{height:4px;background:linear-gradient(to right,var(--mint) 50%,#3d494d 50%);border-radius:5px}
 .mini .line{height:1px;background:#394145}.mini .sub{font-size:13px;color:#b7c4c7}
 .micro{margin-top:auto}.micro svg{width:16px}
-.arch{background:#fafcf9;border:1px solid #d6dfd7;border-radius:16px;padding:28px}
+.arch{background:#0b111b;border:1px solid #26313f;border-radius:16px;padding:28px}
 .archrow,.decision,.plane{display:grid;gap:14px}
 .archrow{grid-template-columns:1fr 1fr 1fr}
-.node{padding:16px 18px;border-radius:10px;border:1px solid #d9e3dc;background:#fff}
+.node{padding:16px 18px;border-radius:10px;border:1px solid #2d3d50;background:#131d2b}
 .node>span{display:block;font-size:14px;color:var(--low);margin-top:4px}
-.conn{text-align:center;font-size:14px;color:#356148;font-weight:600;padding:12px 0}
-.core{background:#172721;color:white;border:0;display:flex;align-items:center;gap:28px;padding:19px 24px}
-.core span{color:#c4d5ca;margin:0}.core b{color:var(--mint);white-space:nowrap}
+.conn{text-align:center;font-size:14px;color:#84bfff;font-weight:600;padding:12px 0}
+.core{background:#102e30;color:white;border:0;display:flex;align-items:center;gap:28px;padding:19px 24px}
+.core span{color:#c6d1de;margin:0}.core b{color:var(--mint);white-space:nowrap}
 .plane{grid-template-columns:1fr 1fr 1fr;align-items:start;margin-top:20px;gap:22px}
 .plane h3{font-size:16px;line-height:2}.plane p{font-size:14px;color:var(--low)}
-.positive{background:#e7f5de;border-color:#c4e1b2}
+.positive{background:#102827;border-color:#284d4c}
 .chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
-.chapters a{display:flex;align-items:center;gap:13px;border-top:1px solid #d7ded8;padding:16px 2px;text-decoration:none;color:var(--ink)}
-.chapters a:hover{color:var(--green);background:#e8efe8}
+.chapters a{display:flex;align-items:center;gap:13px;border-top:1px solid #283647;padding:16px 2px;text-decoration:none;color:var(--ink)}
+.chapters a:hover{color:var(--green);background:#13242d}
 .chapters small{display:block;color:var(--low);font-size:13px}
-.detail{display:none}.detail:target{display:block;max-width:1000px;margin:36px auto;padding:32px 44px;border-radius:16px;border:1px solid #d7ded8;background:white;overflow-wrap:anywhere}
+.detail{display:none}.detail:target{display:block;max-width:1000px;margin:36px auto;padding:32px 44px;border-radius:16px;border:1px solid #283647;background:var(--paper);overflow-wrap:anywhere}
 .detail h1{font-size:27px}.detail h2{font-size:21px;margin:31px 0 13px;border-top:1px solid var(--line);padding-top:20px}
 .detail h3{font-size:17px;margin:24px 0 10px}.detail p,.detail li{margin:11px 0}
 .detail>p{line-height:1.85}.detail ol,.detail ul{padding-left:1.6em}
 .scroll{overflow:auto}
-table{border-collapse:collapse;font-size:14px;text-align:left;width:100%;margin:12px 0}th{background:#eaf2ed;color:#173f30}
-th,td{border:1px solid #d9e1da;padding:10px 13px;vertical-align:top;min-width:105px}
-tr:nth-child(even){background:#f8faf7}
-pre{background:#182123;border-radius:12px;overflow:auto;padding:17px;color:#e6eeee;font-size:13px;line-height:1.65}
-code{font-family:Consolas,'Microsoft YaHei',monospace}p code,li code,td code{background:#ecf1eb;padding:1px 4px;border-radius:4px;font-size:.92em}
+table{border-collapse:collapse;font-size:14px;text-align:left;width:100%;margin:12px 0}th{background:#1d2d42;color:#c7e0ff}
+th,td{border:1px solid #2b394b;padding:10px 13px;vertical-align:top;min-width:105px}
+tr:nth-child(even){background:#131d2a}
+pre{background:#0b111b;border-radius:12px;overflow:auto;padding:17px;color:#e6eeee;font-size:13px;line-height:1.65}
+code{font-family:Consolas,'Microsoft YaHei',monospace}p code,li code,td code{background:#1c2a3e;padding:1px 4px;border-radius:4px;font-size:.92em}
 .back{font-size:14px;display:inline-block;margin-bottom:14px}
 details summary{color:var(--green);cursor:pointer}details{margin:14px 0}
 footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--low);font-size:13px;margin-top:28px}
 @media(max-width:1080px){
-.lead{align-items:flex-start;flex-direction:column}.visual{align-self:center}.desk{background:#10171b}.rail{background:#171d20;padding:19px;gap:14px}
+.lead{align-items:flex-start;flex-direction:column}.visual{align-self:center}.desk{background:#0a1018}.rail{background:#111821;padding:19px;gap:14px}
 .windows{grid-template-columns:1fr 1fr}.mock:last-child{grid-column:1/-1}.micro{margin-top:0}.mock:last-child .mini{max-width:420px}.sh .metaD{display:none}}
 @media(max-width:840px){
 .page{width:94%}.desk,.windows,.archrow,.plane,.chapters{grid-template-columns:1fr}
@@ -121,21 +121,112 @@ nav{gap:10px}nav a{font-size:13px}h1{font-size:25px}.switch{display:grid;grid-te
 }
 @media(max-width:490px){.nav nav a:first-child{display:none}.switch label{font-size:13px}.sh strong{font-size:15px}.sh .icon{display:none}.foot .sp{display:none}.visual{padding:10px}.panelTitle .metaD{font-size:11px}.panelTitle{gap:5px}.caption{font-size:13px}.rail{padding:14px}.mini .action{padding:8px}.detail h1{font-size:21px}.foot .action{font-size:13px;padding:9px}.foot .branch{max-width:100%}.entry{font-size:12px}.panelTitle .mono{display:none}.action .icon{width:13px}.nav{position:static}}
 @media print{.nav{position:static}.nav nav,.switch,.back{display:none}body{background:white}*{print-color-adjust:exact}.detail{display:block;break-before:page}.detail:target{padding:0;border:none}.mock,.arch,.board,tr{break-inside:avoid}.windows{grid-template-columns:1fr 1fr 1fr}.detail table{font-size:12px}th,td{min-width:0}pre{white-space:pre-wrap}}
- .ev,.ev .evidence{width:100%}.overview{min-width:0}.ev .evidence{display:flex} .foot .room{display:flex}.micro{margin-top:0} .detail:target{scroll-margin-top:10px}.detail a{overflow-wrap:anywhere}#s5:checked~.lead [for=s5]{background:#fff;color:var(--ink);box-shadow:0 2px 4px #0c261518}
+ .ev,.ev .evidence{width:100%}.overview{min-width:0}.ev .evidence{display:flex} .foot .room{display:flex}.micro{margin-top:0} .detail:target{scroll-margin-top:10px}.detail a{overflow-wrap:anywhere}#s5:checked~.lead [for=s5]{background:var(--mint);color:#06201e;box-shadow:0 3px 14px #65f3d418}
 .branch.e{display:none}#s5:checked~* .e{display:flex}#s5:checked~* .off{display:none}
 #s5:checked~* .rail{gap:14px}#s5:checked~* .e.entry{width:100%;align-items:center}
 @media(max-width:840px){.switch label:last-child{grid-column:1/-1}}
 @media(min-width:1081px) and (max-height:830px){.page{width:min(1140px,94%)}.lead{margin:15px 0 14px}.nav{height:52px}.visual{padding:13px 18px}.sh{padding:11px 20px}.foot{padding:11px 20px}.rail{gap:14px;padding:16px 19px}.lead h1{font-size:27px}}
 @media(max-width:490px){.timeline{min-height:60px}.switch label{padding:6px 8px}}
+
+/* Reading and navigation */
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse 55% 520px at 13% 60px,#13535738,transparent),radial-gradient(ellipse 72% 520px at 95% 110px,#20447233,transparent),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+::selection{background:#305582;color:white}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.nav{background:#080c12e6}
+.logo{font-family:inherit;letter-spacing:-.7px}.logo svg{width:29px}
+nav a{color:#aabbd1}nav a:hover{color:var(--mint);text-decoration:none}
+.ver,.kicker,.num{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:.06em}
+.ver{border:1px solid #284842;font-size:12px}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--mint);font-size:11px;letter-spacing:.16em;font-weight:600;margin-bottom:10px}
+.kicker:before{content:"";width:22px;height:2px;background:var(--mint)}
+.lead h1{font-size:clamp(27px,2.8vw,38px);font-weight:700;letter-spacing:-.04em}
+.switch{align-items:center;gap:3px;border:1px solid var(--line);background:#0c131e}
+.switch label{color:var(--low);padding:9px 13px;transition:color .15s,background .15s}
+.switch label:hover{color:var(--ink);background:#1b2737}
+:is(#s1,#s2,#s3,#s4,#s5):focus-visible~.lead .switch{outline-offset:3px;outline-width:2px}
+.board{box-shadow:inset 0 1px #ffffff08,0 18px 60px -25px #000c}
+.sh>.icon,.chip>.icon,.tools>.icon{color:var(--mint)}
+.status,.chip,.tools{letter-spacing:.015em}
+.status:before,.live:before,.pip{box-shadow:0 0 9px currentColor}
+.scene{border-color:#2d4656}.mask{backdrop-filter:blur(3px)}
+.prompt{border:1px solid #2b4565}
+.rail,.foot{background:linear-gradient(120deg,#141d29,#101722)}
+.entry{background:#0a1018}
+.caption b{font-weight:550}
+.section-label{margin-top:52px;padding:33px 0 22px}.num{font-size:13px;padding:4px 8px;border-radius:7px;border:1px solid #294847;background:#0d2226}
+.mock{border:1px solid var(--line);background:linear-gradient(155deg,#111c29,#0a1019);gap:17px}
+.mock>strong{font-weight:610}.mock>p:last-child{margin-top:auto}
+.mini{box-shadow:0 10px 25px #0004}
+.arch{background:radial-gradient(#41658747 .8px,transparent .9px) 0 0/17px 17px,#0a1018}
+.archrow>.node{box-shadow:0 5px 16px #0002}
+.node b{font-size:16px}
+.core{background:linear-gradient(115deg,#123435,#142b41);border:1px solid #31716b}
+.core b{font-size:18px}
+.positive{background:#112728}
+.conn{color:#91ccdd}
+.plane>div{border-left:2px solid #33465c;padding-left:15px}
+.plane>div:last-child{border-left-color:#f8a672}
+.chapters{gap:10px 14px}
+.chapters a{border:1px solid var(--line);border-radius:12px;background:#101721;padding:15px 18px;transition:border-color .18s,background .18s}
+.chapters a:hover,.chapnav a:hover{border-color:#366562;background:#12242d}
+.chapters a .num{color:var(--low);border:none;background:transparent;padding:0 6px 0 0}
+.detail:target{color:#d2ddeb;background:#101721;box-shadow:0 14px 50px -20px #0008}
+.detail h1,.detail h2,.detail h3,.detail strong{color:var(--ink)}
+.detail h1{font-weight:700;letter-spacing:-.02em}
+.detail h2{border-top:1px solid #273443;margin-top:38px;padding-top:26px}
+.detail p,.detail li{line-height:1.88}
+.detail a{color:var(--mint)}
+.detail :is(p,li,td) code{color:#b9d7ff}
+pre,.scroll{scrollbar-color:#344e63 #0c131d}
+pre{border:1px solid #26384b}
+th{font-weight:600}tbody tr:hover{background:#182434}
+.chapnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.chapnav a{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:500}
+.chapnav a:only-child{margin:auto}
+@media (max-width:840px){
+  .section-label{margin-top:36px;padding-top:22px}
+  .lead p{font-size:13px}.kicker{margin-bottom:8px}
+  .plane{grid-template-columns:1fr}.plane h3{line-height:1.6;margin-bottom:4px}
+  .chapters a{padding:14px}
+  .chapnav a{font-size:13px}.chapnav{gap:6px}
+}
+@media (max-width:490px){
+  .lead{gap:13px}.section-label h2{gap:10px;font-size:21px}
+  .switch label{padding:8px 2px}.mini .row{flex-wrap:wrap}
+  .chapnav{flex-direction:column;align-items:stretch;text-align:center}
+}
+@media (min-width:1081px) and (max-height:830px){
+  .lead h1{font-size:27px}.lead .kicker{margin-bottom:5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  :root{color-scheme:light;--ink:#142238;--low:#344457;--green:#0d674f;--line:#c2d0db}
+  .chapnav,.kicker{display:none}
+  body,.nav,.mock,.arch,.chapters a,.detail:target,.node,.core,.num,pre,tr:nth-child(even),th{color:var(--ink);background:white;box-shadow:none}
+  .mock>p,.core b,.core span,.conn,.num,.detail a,.detail :is(p,li,td) code{color:var(--green);background:none}
+  .detail th,.detail td{border-color:var(--line)}
+}
 </style></head><body>
 <header class="nav"><div class="page">
-<div class="logo"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m20 2 17 9-17 9-17-9Z" fill="#214f39"/><path d="m3 20 17 9 17-9M3 28l17 9 17-9" stroke="#214f39" stroke-width="4" stroke-linejoin="round"/></svg>OpenDex<span class="label">设计评审</span></div>
+<div class="logo"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="deck" x1="6" y1="6" x2="35" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b7ffe6"/><stop offset=".5" stop-color="#54f4d6"/><stop offset="1" stop-color="#34b8ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#deck)">
+    <path fill-rule="evenodd" d="M18 2.2a4.5 4.5 0 0 1 4 0L38 11l-18 9.8L2 11zm2 5.1L13 11l7 3.7 7-3.7z"/>
+    <path d="m2 15 18 9.8L38 15v5.3l-18 9.8-18-9.8z"/>
+    <path d="m2 24.4 18 9.8 18-9.8v5.1L22 38.3a4.5 4.5 0 0 1-4 0L2 29.5z" opacity=".68"/>
+  </g>
+</svg>OpenDex<span class="label">设计评审</span></div>
 <nav><a href="#overview">工作台</a><a href="#views">小窗</a><a href="#diagram">架构</a><a href="#spec">详细规格</a><span class="ver">v0.2</span></nav>
 </div></header>
 <main class="page">
-<section id="overview" aria-label="四种设计状态">
+<section id="overview" aria-label="五种设计状态">
 <input class="r" aria-label="追问结果" type="radio" name="state" id="s1" checked><input class="r" aria-label="半速重测" type="radio" name="state" id="s2" ><input class="r" aria-label="人工接管" type="radio" name="state" id="s3" ><input class="r" aria-label="停止未确认" type="radio" name="state" id="s4" >
-<input class="r" aria-label="插话纠正" type="radio" name="state" id="s5"><div class="lead"><div><h1>用语音指挥后台任务</h1><p>选择情境查看设计稿。页面不收音，不执行实际任务。</p></div>
+<input class="r" aria-label="插话纠正" type="radio" name="state" id="s5"><div class="lead"><div><div class="kicker" aria-hidden="true">01 &nbsp; / &nbsp; WORKBENCH</div><h1>用语音指挥后台任务</h1><p>切换情境，查看同一任务的五种对话。离线设计稿，无收音或执行权限。</p></div>
 <div class="switch"><label for="s1">追问结果</label><label for="s2">半速重测</label><label for="s3">人工接管</label><label for="s4">停止未确认</label><label for="s5">插话纠正</label></div>
 </div>
 <div class="board">
@@ -146,26 +237,26 @@ nav{gap:10px}nav a{font-size:13px}h1{font-size:25px}.switch{display:grid;grid-te
 <div class="visual">
 <div class="panelTitle"><span class="chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg>事件重绘 · 第 8 代</span><span class="metaD">E317 &nbsp; / &nbsp; 1.0× &nbsp; +1,000 ms</span></div>
 <div class="scene"><svg role="img" aria-label="第三指已抬起，其他三个触点保持" class="field" viewBox="0 0 720 350" text-anchor="middle" font-family='Segoe UI,Microsoft YaHei,sans-serif'>
-<defs><radialGradient id="wbg"><stop stop-color="#1b3b50"/><stop offset="1" stop-color="#101d29"/></radialGradient><pattern id="wdots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".85" fill="#85adc5" opacity=".27"/></pattern></defs>
+<defs><radialGradient id="wbg"><stop stop-color="#153547"/><stop offset="1" stop-color="#080e17"/></radialGradient><pattern id="wdots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".85" fill="#85adc5" opacity=".27"/></pattern></defs>
 <rect width="720" height="350" fill="url(#wbg)"/><rect width="720" height="350" fill="url(#wdots)"/>
-<g transform="translate(176 56)"><circle r="27" fill="none" stroke="#ffbf76" stroke-width="2" stroke-dasharray="5 5"/><path d="M0 12V-11m-9 9 9-9 9 9" stroke="#ffbf76" stroke-width="2.5" stroke-linecap="round" fill="none"/><text x="0" y="51" fill="#ffcc92" font-size="15" font-weight="600">F3　已抬起</text></g>
-<g transform="translate(544 56)"><circle r="27" fill="#daabff" fill-opacity=".15" stroke="#daabff"/><circle r="20" fill="#daabff" opacity=".25"/><circle r="11" fill="#daabff" stroke="#ffeaff" stroke-width="2"/><text y="51" fill="#dfb8ff" font-size="15" font-weight="600">F4　闪避</text></g>
+<g transform="translate(176 56)"><circle r="27" fill="none" stroke="#ffc175" stroke-width="2" stroke-dasharray="5 5"/><path d="M0 12V-11m-9 9 9-9 9 9" stroke="#ffc175" stroke-width="2.5" stroke-linecap="round" fill="none"/><text x="0" y="51" fill="#ffcc92" font-size="15" font-weight="600">F3　已抬起</text></g>
+<g transform="translate(544 56)"><circle r="27" fill="#cc9aff" fill-opacity=".15" stroke="#cc9aff"/><circle r="20" fill="#cc9aff" opacity=".25"/><circle r="11" fill="#cc9aff" stroke="#ffeaff" stroke-width="2"/><text y="51" fill="#dfb8ff" font-size="15" font-weight="600">F4　闪避</text></g>
 <text x="360" y="162" fill="#b5c7d4" font-size="15" letter-spacing="2">活动触点</text><text x="360" y="219" letter-spacing="1" fill="#f5f9fb" font-size="44" font-weight="600">3<tspan fill="#8ba3b6" font-size="27"> / 4</tspan></text>
 <path d="M360 40V130M360 248V319" stroke="#6898ac" opacity=".36"/><circle cx="360" cy="40" r="3.2" fill="#6c94a4"/><circle cx="360" cy="319" r="3.2" fill="#6c94a4"/>
-<g transform="translate(176 206)"><circle r="92" fill="#72e9cc" opacity=".04"/><circle r="91" fill="none" stroke="#72e9cc" stroke-opacity=".36"/><circle r="85" fill="none" stroke="#72e9cc" stroke-opacity=".42" stroke-dasharray="1 7.345" stroke-width="5"/><circle r="53" fill="none" stroke="#72e9cc" stroke-opacity=".23"/><path d="M-76 0H76M0 -76V76" stroke="#72e9cc" stroke-opacity=".16"/><circle r="7" fill="#72e9cc" opacity=".55"/><path d="M-49 31 C-85 -20 -8 -83 34 -44 L48 -26" fill="none" stroke="#72e9cc" stroke-dasharray="3 4" stroke-opacity=".7" stroke-width="2.5"/><g transform="rotate(-28)"><path d="M0 0H56" stroke="#72e9cc" stroke-width="3"/><circle cx="56" r="31" fill="#72e9cc" opacity=".11"/><circle cx="56" r="22" fill="#72e9cc" opacity=".18"/><circle cx="56" r="21" fill="none" stroke="#72e9cc" stroke-width="1.6"/><circle cx="56" r="11" fill="#72e9cc" stroke="#fff" stroke-width="1.8"/></g><text y="121" fill="#72e9cc" font-size="16" font-weight="600">F1　移动</text></g><g transform="translate(544 206)"><circle r="92" fill="#91b8ff" opacity=".04"/><circle r="91" fill="none" stroke="#91b8ff" stroke-opacity=".36"/><circle r="85" fill="none" stroke="#91b8ff" stroke-opacity=".42" stroke-dasharray="1 7.345" stroke-width="5"/><circle r="53" fill="none" stroke="#91b8ff" stroke-opacity=".23"/><path d="M-76 0H76M0 -76V76" stroke="#91b8ff" stroke-opacity=".16"/><circle r="7" fill="#91b8ff" opacity=".55"/><path d="M-54 -37 Q-16 -61 18 -3 L48 32" fill="none" stroke="#91b8ff" stroke-dasharray="3 4" stroke-opacity=".7" stroke-width="2.5"/><g transform="rotate(34)"><path d="M0 0H56" stroke="#91b8ff" stroke-width="3"/><circle cx="56" r="31" fill="#91b8ff" opacity=".11"/><circle cx="56" r="22" fill="#91b8ff" opacity=".18"/><circle cx="56" r="21" fill="none" stroke="#91b8ff" stroke-width="1.6"/><circle cx="56" r="11" fill="#91b8ff" stroke="#fff" stroke-width="1.8"/></g><text y="121" fill="#91b8ff" font-size="16" font-weight="600">F2　瞄准</text></g>
+<g transform="translate(176 206)"><circle r="92" fill="#65f3d4" opacity=".04"/><circle r="91" fill="none" stroke="#65f3d4" stroke-opacity=".36"/><circle r="85" fill="none" stroke="#65f3d4" stroke-opacity=".42" stroke-dasharray="1 7.345" stroke-width="5"/><circle r="53" fill="none" stroke="#65f3d4" stroke-opacity=".23"/><path d="M-76 0H76M0 -76V76" stroke="#65f3d4" stroke-opacity=".16"/><circle r="7" fill="#65f3d4" opacity=".55"/><path d="M-49 31 C-85 -20 -8 -83 34 -44 L48 -26" fill="none" stroke="#65f3d4" stroke-dasharray="3 4" stroke-opacity=".7" stroke-width="2.5"/><g transform="rotate(-28)"><path d="M0 0H56" stroke="#65f3d4" stroke-width="3"/><circle cx="56" r="31" fill="#65f3d4" opacity=".11"/><circle cx="56" r="22" fill="#65f3d4" opacity=".18"/><circle cx="56" r="21" fill="none" stroke="#65f3d4" stroke-width="1.6"/><circle cx="56" r="11" fill="#65f3d4" stroke="#fff" stroke-width="1.8"/></g><text y="121" fill="#65f3d4" font-size="16" font-weight="600">F1　移动</text></g><g transform="translate(544 206)"><circle r="92" fill="#78afff" opacity=".04"/><circle r="91" fill="none" stroke="#78afff" stroke-opacity=".36"/><circle r="85" fill="none" stroke="#78afff" stroke-opacity=".42" stroke-dasharray="1 7.345" stroke-width="5"/><circle r="53" fill="none" stroke="#78afff" stroke-opacity=".23"/><path d="M-76 0H76M0 -76V76" stroke="#78afff" stroke-opacity=".16"/><circle r="7" fill="#78afff" opacity=".55"/><path d="M-54 -37 Q-16 -61 18 -3 L48 32" fill="none" stroke="#78afff" stroke-dasharray="3 4" stroke-opacity=".7" stroke-width="2.5"/><g transform="rotate(34)"><path d="M0 0H56" stroke="#78afff" stroke-width="3"/><circle cx="56" r="31" fill="#78afff" opacity=".11"/><circle cx="56" r="22" fill="#78afff" opacity=".18"/><circle cx="56" r="21" fill="none" stroke="#78afff" stroke-width="1.6"/><circle cx="56" r="11" fill="#78afff" stroke="#fff" stroke-width="1.8"/></g><text y="121" fill="#78afff" font-size="16" font-weight="600">F2　瞄准</text></g>
 </svg>
 <div class="mask branch b"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg>下一轮按 0.5× 重测<span>先清空原触点，再重建四指按压</span></strong></div>
 <div class="mask branch c"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M7 12V5a1.5 1.5 0 0 1 3 0v6m0-6V3a1.5 1.5 0 0 1 3 0v8m0-6a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-12 5l-5-7a2 2 0 0 1 3-2l2 2"/></svg>正在交给小窗<span>等待目标确认释放 3 个触点</span></strong></div>
 <div class="mask branch d"><strong class="danger"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2 21H22ZM12 10v4m0 3v.2"/></svg>未收到清理回执<span>上一次记录的画面 · 当前输入状态未知</span></strong></div>
-</div><svg role="img" aria-label="常速手势时间轴。第 1000 毫秒只抬起第三指。" class="timeline" viewBox="0 0 720 106"><g transform="translate(0 14)"><text x="2" y="4" font-size="14" fill="#72e9cc">F1</text><path d="M42 0H690" stroke="#2a383f" stroke-width="5" stroke-linecap="round"/><path d="M42 0H690" stroke="#72e9cc" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(0 33)"><text x="2" y="4" font-size="14" fill="#91b8ff">F2</text><path d="M42 0H690" stroke="#2a383f" stroke-width="5" stroke-linecap="round"/><path d="M42 0H690" stroke="#91b8ff" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(0 52)"><text x="2" y="4" font-size="14" fill="#ffbf76">F3</text><path d="M42 0H690" stroke="#2a383f" stroke-width="5" stroke-linecap="round"/><path d="M204 0H447" stroke="#ffbf76" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(0 71)"><text x="2" y="4" font-size="14" fill="#daabff">F4</text><path d="M42 0H690" stroke="#2a383f" stroke-width="5" stroke-linecap="round"/><path d="M204 0H609" stroke="#daabff" stroke-width="6" stroke-linecap="round"/></g><path d="M447 3V79" stroke="#fff" stroke-width="1.4"/><circle cx="447" cy="52" r="5" stroke="#fff" stroke-width="1.8" fill="#ffbf76"/><text text-anchor="middle" x="42" y="99" font-size="14" fill="#adbec6">0</text><text text-anchor="middle" x="204" y="99" font-size="14" fill="#adbec6">400</text><text text-anchor="middle" x="447" y="99" font-size="14" fill="#fbca90">1,000 ms</text><text text-anchor="middle" x="609" y="99" font-size="14" fill="#adbec6">1400</text><text text-anchor="middle" x="690" y="99" font-size="14" fill="#adbec6">1600</text></svg></div>
+</div><svg role="img" aria-label="常速手势时间轴。第 1000 毫秒只抬起第三指。" class="timeline" viewBox="0 0 720 106"><g transform="translate(0 14)"><text x="2" y="4" font-size="14" fill="#65f3d4">F1</text><path d="M42 0H690" stroke="#273446" stroke-width="5" stroke-linecap="round"/><path d="M42 0H690" stroke="#65f3d4" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(0 33)"><text x="2" y="4" font-size="14" fill="#78afff">F2</text><path d="M42 0H690" stroke="#273446" stroke-width="5" stroke-linecap="round"/><path d="M42 0H690" stroke="#78afff" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(0 52)"><text x="2" y="4" font-size="14" fill="#ffc175">F3</text><path d="M42 0H690" stroke="#273446" stroke-width="5" stroke-linecap="round"/><path d="M204 0H447" stroke="#ffc175" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(0 71)"><text x="2" y="4" font-size="14" fill="#cc9aff">F4</text><path d="M42 0H690" stroke="#273446" stroke-width="5" stroke-linecap="round"/><path d="M204 0H609" stroke="#cc9aff" stroke-width="6" stroke-linecap="round"/></g><path d="M447 3V79" stroke="#fff" stroke-width="1.4"/><circle cx="447" cy="52" r="5" stroke="#fff" stroke-width="1.8" fill="#ffc175"/><text text-anchor="middle" x="42" y="99" font-size="14" fill="#adbec6">0</text><text text-anchor="middle" x="204" y="99" font-size="14" fill="#adbec6">400</text><text text-anchor="middle" x="447" y="99" font-size="14" fill="#fbca90">1,000 ms</text><text text-anchor="middle" x="609" y="99" font-size="14" fill="#adbec6">1400</text><text text-anchor="middle" x="690" y="99" font-size="14" fill="#adbec6">1600</text></svg></div>
 <aside class="rail">
 <div class="panelTitle">任务对话<span class="chip metaD"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg><span class="off">麦克风关闭</span><span class="branch e mint">主窗口正在听</span></span></div>
 <div class="prompt"><span class="branch e">停止以后……还能恢复吗？</span><span class="branch a">松开第三指时，左摇杆断了吗？</span><span class="branch b">慢一半，只重测刚才那一步。</span><span class="branch c">我想自己试一下。</span><span class="branch d">停止任务。</span></div>
-<div class="answer"><span class="owner"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m20 2 17 9-17 9-17-9Z" fill="#c1fb79"/><path d="m3 20 17 9 17-9M3 28l17 9 17-9" stroke="#c1fb79" stroke-width="4" stroke-linejoin="round"/></svg>OpenDex</span>
+<div class="answer"><span class="owner"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m20 2 17 9-17 9-17-9Z" fill="#65f3d4"/><path d="m3 20 17 9 17-9M3 28l17 9 17-9" stroke="#65f3d4" stroke-width="4" stroke-linejoin="round"/></svg>OpenDex</span>
 <span class="branch e">停止会结束本轮。要保留进度可以暂停。刚才只中断了播报，测试还在继续。</span><span class="branch a">左摇杆的触点一直在。游戏没有回传角色速度，还无法判断角色有没有停下。</span><span class="branch b">我会重新按住四个控件，把动作放慢一半，只检查松开蓄力这一步。结果仍留在本机。</span><span class="branch c">已收到小窗的接管请求。等原有输入都释放、画面刷新后，你就能在小窗操作。</span><span class="branch d">已禁止后续操作。还不能确认原来的触点是否全部释放，核对前无法继续或接管。</span>
 </div>
 <div class="branch ev a"><div class="evidence"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg>E317　应用事件</strong><div class="row"><span>第三指 · 指针 23</span><b class="">已抬起</b></div><div class="row"><span>左摇杆 · 指针 21</span><b class="mint">接触连续</b></div><div class="row"><span>摇杆值 / 角色速度</span><b class="warn">未观测</b></div></div></div><div class="branch ev b"><div class="evidence"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg>变更预览</strong><div class="row"><span>动作速度</span><b class="mint">1.0× → 0.5×</b></div><div class="row"><span>第三指抬起</span><b class="">1,000 → 2,000 ms</b></div><div class="row"><span>允许外发</span><b class="">否</b></div></div></div><div class="branch ev c"><div class="evidence"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg>控制权交接</strong><div class="row"><span>原许可</span><b class="mint">已撤销</b></div><div class="row"><span>当前写入者</span><b class="">无</b></div><div class="row"><span>小窗输入</span><b class="warn">等待清理回执</b></div></div></div><div class="branch ev d"><div class="evidence"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg>目标已隔离</strong><div class="row"><span>清理等待</span><b class="danger">超过 1.5 秒</b></div><div class="row"><span>残留触点</span><b class="warn">未知</b></div><div class="row"><span>新操作</span><b class="">已阻止</b></div></div></div>
-<div class="branch e ev"><div class="evidence"><strong class="mint"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg>连续对话 · 已打断播报</strong><svg width="100%" height="42" viewBox="0 0 288 42" role="img" aria-label="示例语音波形"><path d="M1 19.5v3" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M6 6.527508299957573v28.944983400084855" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M11 4.0569178784792825v33.886164243041435" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M16 12.997833430317993v16.004333139364014" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M21 14.493414927178094v13.013170145643812" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M26 9.949844420412337v22.100311159175327" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M31 13.753751312839126v14.492497374321747" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M36 19.28448346131672v3.431033077366558" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M41 18.859087608159765v4.28182478368047" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M46 17.169823684301807v7.660352631396384" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M51 16.746428133544534v8.507143732910933" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M56 16.487307709722238v9.025384580555526" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M61 8.975795860242433v24.048408279515133" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M66 8.327758370865428v25.344483258269143" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M71 17.900399132543928v6.199201734912146" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M76 8.00699915585384v25.98600168829232" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M81 2.6769958412850627v36.646008317429875" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M86 10.248845403518134v21.502309192963732" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M91 14.481999345970031v13.036001308059937" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M96 5.350823228858049v31.298353542283902" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M101 7.8392082975266035v26.321583404946793" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M106 17.714184828029225v6.571630343941546" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M111 13.742671543443432v14.514656913113134" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M116 13.799480692788908v14.401038614422182" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M121 17.977260456435967v6.045479087128067" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M126 19.336374344958937v3.327251310082127" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M131 16.000381499458452v9.999237001083095" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M136 13.34673123005161v15.30653753989678" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M141 17.450794143004135v7.09841171399173" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M146 11.875611179990901v18.248777640018197" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M151 5.309971447327387v31.380057105345227" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M156 9.573373012793423v22.853253974413153" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M161 16.099689825743063v9.800620348513876" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M166 4.384350244871314v33.23129951025737" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M171 4.184693494844513v33.630613010310974" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M176 15.329556320582753v11.340887358834491" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M181 11.06670764951413v19.86658470097174" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M186 7.044506072991311v27.910987854017378" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M191 12.728339459298915v16.54332108140217" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M196 18.390871277474485v5.2182574450510275" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M201 15.810958782595753v10.378082434808494" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M206 18.483377289482476v5.033245421035044" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M211 18.82968406282679v4.34063187434642" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M216 16.644992227238465v8.710015545523069" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M221 11.309844523363477v19.380310953273046" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M226 11.75185763331244v18.49628473337512" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M231 18.194672777442282v5.610654445115434" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M236 6.997783692875593v28.004432614248813" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M241 4.049045688106197v33.901908623787605" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M246 13.356833369418988v15.286333261162024" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M251 11.11074039404398v19.77851921191204" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M256 3.31212330667994v35.37575338664012" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M261 8.090653099031616v25.818693801936767" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M266 18.873933562336617v4.252132875326769" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M271 10.31424494323683v21.37151011352634" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M276 10.964501005208628v20.070997989582743" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M281 17.05720654996654v7.885586900066917" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/><path d="M286 18.24476384737988v5.510472305240242" stroke="#c1fb79" stroke-width="2.5" stroke-linecap="round"/></svg><div class="row"><span>临时识别</span><b class="warn">停止…</b></div><div class="row"><span>终稿意图</span><b>询问停止的后果</b></div><div class="row"><span>实际操作</span><b class="mint">未更改任务</b></div></div></div>
+<div class="branch e ev"><div class="evidence"><strong class="mint"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg>连续对话 · 已打断播报</strong><svg width="100%" height="42" viewBox="0 0 288 42" role="img" aria-label="示例语音波形"><path d="M1 19.5v3" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M6 6.527508299957573v28.944983400084855" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M11 4.0569178784792825v33.886164243041435" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M16 12.997833430317993v16.004333139364014" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M21 14.493414927178094v13.013170145643812" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M26 9.949844420412337v22.100311159175327" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M31 13.753751312839126v14.492497374321747" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M36 19.28448346131672v3.431033077366558" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M41 18.859087608159765v4.28182478368047" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M46 17.169823684301807v7.660352631396384" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M51 16.746428133544534v8.507143732910933" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M56 16.487307709722238v9.025384580555526" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M61 8.975795860242433v24.048408279515133" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M66 8.327758370865428v25.344483258269143" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M71 17.900399132543928v6.199201734912146" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M76 8.00699915585384v25.98600168829232" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M81 2.6769958412850627v36.646008317429875" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M86 10.248845403518134v21.502309192963732" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M91 14.481999345970031v13.036001308059937" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M96 5.350823228858049v31.298353542283902" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M101 7.8392082975266035v26.321583404946793" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M106 17.714184828029225v6.571630343941546" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M111 13.742671543443432v14.514656913113134" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M116 13.799480692788908v14.401038614422182" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M121 17.977260456435967v6.045479087128067" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M126 19.336374344958937v3.327251310082127" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M131 16.000381499458452v9.999237001083095" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M136 13.34673123005161v15.30653753989678" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M141 17.450794143004135v7.09841171399173" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M146 11.875611179990901v18.248777640018197" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M151 5.309971447327387v31.380057105345227" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M156 9.573373012793423v22.853253974413153" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M161 16.099689825743063v9.800620348513876" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M166 4.384350244871314v33.23129951025737" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M171 4.184693494844513v33.630613010310974" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M176 15.329556320582753v11.340887358834491" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M181 11.06670764951413v19.86658470097174" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M186 7.044506072991311v27.910987854017378" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M191 12.728339459298915v16.54332108140217" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M196 18.390871277474485v5.2182574450510275" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M201 15.810958782595753v10.378082434808494" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M206 18.483377289482476v5.033245421035044" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M211 18.82968406282679v4.34063187434642" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M216 16.644992227238465v8.710015545523069" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M221 11.309844523363477v19.380310953273046" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M226 11.75185763331244v18.49628473337512" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M231 18.194672777442282v5.610654445115434" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M236 6.997783692875593v28.004432614248813" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M241 4.049045688106197v33.901908623787605" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M246 13.356833369418988v15.286333261162024" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M251 11.11074039404398v19.77851921191204" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M256 3.31212330667994v35.37575338664012" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M261 8.090653099031616v25.818693801936767" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M266 18.873933562336617v4.252132875326769" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M271 10.31424494323683v21.37151011352634" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M276 10.964501005208628v20.070997989582743" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M281 17.05720654996654v7.885586900066917" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/><path d="M286 18.24476384737988v5.510472305240242" stroke="#65f3d4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="row"><span>临时识别</span><b class="warn">停止…</b></div><div class="row"><span>终稿意图</span><b>询问停止的后果</b></div><div class="row"><span>实际操作</span><b class="mint">未更改任务</b></div></div></div>
 <div class="branch e entry"><span>正在听下一句…</span><b><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg>关闭语音</b></div>
 <div class="entry off"><span>输入指令或追问…</span><b><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg>按住说话</b></div>
 </aside>
@@ -179,13 +270,13 @@ nav{gap:10px}nav a{font-size:13px}h1{font-size:25px}.switch{display:grid;grid-te
 <div class="mock"><strong>独立小窗</strong><div class="mini">
 <div class="row"><b>四指测试</b><span class="sp"></span><span class="chip"><i class="pip"></i>运行中</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
 <div class="scene"><svg role="img" aria-label="第三指已抬起，其他三个触点保持" class="field" viewBox="0 0 720 350" text-anchor="middle" font-family='Segoe UI,Microsoft YaHei,sans-serif'>
-<defs><radialGradient id="mbg"><stop stop-color="#1b3b50"/><stop offset="1" stop-color="#101d29"/></radialGradient><pattern id="mdots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".85" fill="#85adc5" opacity=".27"/></pattern></defs>
+<defs><radialGradient id="mbg"><stop stop-color="#153547"/><stop offset="1" stop-color="#080e17"/></radialGradient><pattern id="mdots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".85" fill="#85adc5" opacity=".27"/></pattern></defs>
 <rect width="720" height="350" fill="url(#mbg)"/><rect width="720" height="350" fill="url(#mdots)"/>
-<g transform="translate(176 56)"><circle r="27" fill="none" stroke="#ffbf76" stroke-width="2" stroke-dasharray="5 5"/><path d="M0 12V-11m-9 9 9-9 9 9" stroke="#ffbf76" stroke-width="2.5" stroke-linecap="round" fill="none"/><text x="0" y="51" fill="#ffcc92" font-size="15" font-weight="600">F3　已抬起</text></g>
-<g transform="translate(544 56)"><circle r="27" fill="#daabff" fill-opacity=".15" stroke="#daabff"/><circle r="20" fill="#daabff" opacity=".25"/><circle r="11" fill="#daabff" stroke="#ffeaff" stroke-width="2"/><text y="51" fill="#dfb8ff" font-size="15" font-weight="600">F4　闪避</text></g>
+<g transform="translate(176 56)"><circle r="27" fill="none" stroke="#ffc175" stroke-width="2" stroke-dasharray="5 5"/><path d="M0 12V-11m-9 9 9-9 9 9" stroke="#ffc175" stroke-width="2.5" stroke-linecap="round" fill="none"/><text x="0" y="51" fill="#ffcc92" font-size="15" font-weight="600">F3　已抬起</text></g>
+<g transform="translate(544 56)"><circle r="27" fill="#cc9aff" fill-opacity=".15" stroke="#cc9aff"/><circle r="20" fill="#cc9aff" opacity=".25"/><circle r="11" fill="#cc9aff" stroke="#ffeaff" stroke-width="2"/><text y="51" fill="#dfb8ff" font-size="15" font-weight="600">F4　闪避</text></g>
 <text x="360" y="162" fill="#b5c7d4" font-size="15" letter-spacing="2">活动触点</text><text x="360" y="219" letter-spacing="1" fill="#f5f9fb" font-size="44" font-weight="600">3<tspan fill="#8ba3b6" font-size="27"> / 4</tspan></text>
 <path d="M360 40V130M360 248V319" stroke="#6898ac" opacity=".36"/><circle cx="360" cy="40" r="3.2" fill="#6c94a4"/><circle cx="360" cy="319" r="3.2" fill="#6c94a4"/>
-<g transform="translate(176 206)"><circle r="92" fill="#72e9cc" opacity=".04"/><circle r="91" fill="none" stroke="#72e9cc" stroke-opacity=".36"/><circle r="85" fill="none" stroke="#72e9cc" stroke-opacity=".42" stroke-dasharray="1 7.345" stroke-width="5"/><circle r="53" fill="none" stroke="#72e9cc" stroke-opacity=".23"/><path d="M-76 0H76M0 -76V76" stroke="#72e9cc" stroke-opacity=".16"/><circle r="7" fill="#72e9cc" opacity=".55"/><path d="M-49 31 C-85 -20 -8 -83 34 -44 L48 -26" fill="none" stroke="#72e9cc" stroke-dasharray="3 4" stroke-opacity=".7" stroke-width="2.5"/><g transform="rotate(-28)"><path d="M0 0H56" stroke="#72e9cc" stroke-width="3"/><circle cx="56" r="31" fill="#72e9cc" opacity=".11"/><circle cx="56" r="22" fill="#72e9cc" opacity=".18"/><circle cx="56" r="21" fill="none" stroke="#72e9cc" stroke-width="1.6"/><circle cx="56" r="11" fill="#72e9cc" stroke="#fff" stroke-width="1.8"/></g><text y="121" fill="#72e9cc" font-size="16" font-weight="600">F1　移动</text></g><g transform="translate(544 206)"><circle r="92" fill="#91b8ff" opacity=".04"/><circle r="91" fill="none" stroke="#91b8ff" stroke-opacity=".36"/><circle r="85" fill="none" stroke="#91b8ff" stroke-opacity=".42" stroke-dasharray="1 7.345" stroke-width="5"/><circle r="53" fill="none" stroke="#91b8ff" stroke-opacity=".23"/><path d="M-76 0H76M0 -76V76" stroke="#91b8ff" stroke-opacity=".16"/><circle r="7" fill="#91b8ff" opacity=".55"/><path d="M-54 -37 Q-16 -61 18 -3 L48 32" fill="none" stroke="#91b8ff" stroke-dasharray="3 4" stroke-opacity=".7" stroke-width="2.5"/><g transform="rotate(34)"><path d="M0 0H56" stroke="#91b8ff" stroke-width="3"/><circle cx="56" r="31" fill="#91b8ff" opacity=".11"/><circle cx="56" r="22" fill="#91b8ff" opacity=".18"/><circle cx="56" r="21" fill="none" stroke="#91b8ff" stroke-width="1.6"/><circle cx="56" r="11" fill="#91b8ff" stroke="#fff" stroke-width="1.8"/></g><text y="121" fill="#91b8ff" font-size="16" font-weight="600">F2　瞄准</text></g>
+<g transform="translate(176 206)"><circle r="92" fill="#65f3d4" opacity=".04"/><circle r="91" fill="none" stroke="#65f3d4" stroke-opacity=".36"/><circle r="85" fill="none" stroke="#65f3d4" stroke-opacity=".42" stroke-dasharray="1 7.345" stroke-width="5"/><circle r="53" fill="none" stroke="#65f3d4" stroke-opacity=".23"/><path d="M-76 0H76M0 -76V76" stroke="#65f3d4" stroke-opacity=".16"/><circle r="7" fill="#65f3d4" opacity=".55"/><path d="M-49 31 C-85 -20 -8 -83 34 -44 L48 -26" fill="none" stroke="#65f3d4" stroke-dasharray="3 4" stroke-opacity=".7" stroke-width="2.5"/><g transform="rotate(-28)"><path d="M0 0H56" stroke="#65f3d4" stroke-width="3"/><circle cx="56" r="31" fill="#65f3d4" opacity=".11"/><circle cx="56" r="22" fill="#65f3d4" opacity=".18"/><circle cx="56" r="21" fill="none" stroke="#65f3d4" stroke-width="1.6"/><circle cx="56" r="11" fill="#65f3d4" stroke="#fff" stroke-width="1.8"/></g><text y="121" fill="#65f3d4" font-size="16" font-weight="600">F1　移动</text></g><g transform="translate(544 206)"><circle r="92" fill="#78afff" opacity=".04"/><circle r="91" fill="none" stroke="#78afff" stroke-opacity=".36"/><circle r="85" fill="none" stroke="#78afff" stroke-opacity=".42" stroke-dasharray="1 7.345" stroke-width="5"/><circle r="53" fill="none" stroke="#78afff" stroke-opacity=".23"/><path d="M-76 0H76M0 -76V76" stroke="#78afff" stroke-opacity=".16"/><circle r="7" fill="#78afff" opacity=".55"/><path d="M-54 -37 Q-16 -61 18 -3 L48 32" fill="none" stroke="#78afff" stroke-dasharray="3 4" stroke-opacity=".7" stroke-width="2.5"/><g transform="rotate(34)"><path d="M0 0H56" stroke="#78afff" stroke-width="3"/><circle cx="56" r="31" fill="#78afff" opacity=".11"/><circle cx="56" r="22" fill="#78afff" opacity=".18"/><circle cx="56" r="21" fill="none" stroke="#78afff" stroke-width="1.6"/><circle cx="56" r="11" fill="#78afff" stroke="#fff" stroke-width="1.8"/></g><text y="121" fill="#78afff" font-size="16" font-weight="600">F2　瞄准</text></g>
 </svg></div><div class="row sub">检查第三指释放<span class="sp"></span>已确认 2 / 4 步</div><div class="thin"></div>
 <div class="row sub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg>主窗口正在听<span class="sp"></span>在此对话</div>
 <div class="row"><span class="action primary sp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>暂停</span><span class="action stop"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 5H19V19H5Z"/></svg>停止任务</span></div></div>
@@ -225,7 +316,7 @@ nav{gap:10px}nav a{font-size:13px}h1{font-size:25px}.switch{display:grid;grid-te
 <div><h3>语音断开</h3><p>不再接收这轮的旧指令。授权过的任务可继续，文字与按钮仍能控制。</p></div>
 <div><h3>观察者离开</h3><p>释放预览资源。执行端继续核验，遇到需要用户批准的步骤就等待。</p></div>
 <div><h3>执行端失联</h3><p>停发并清理。未获证实就隔离，报告残留状态未知，不能把环境交给另一个人。</p></div>
-</div></section><section id="spec"><div class="section-label"><h2><span class="num">04</span>设计规格与验收</h2><p>选择条目在本页阅读全文。示例事件与延迟目标用于评审，原型验证结果单独列出。</p></div><div class="chapters"><a href="#design"><span class="num">01</span><span><b>产品定义</b><small>用户、范围与一次完整任务</small></span><span class="sp"></span>↗</a><a href="#interaction"><span class="num">02</span><span><b>交互规格</b><small>布局、收音、接管与断联文案</small></span><span class="sp"></span>↗</a><a href="#architecture"><span class="num">03</span><span><b>系统架构</b><small>部署、线程边界与数据保留</small></span><span class="sp"></span>↗</a><a href="#voice"><span class="num">04</span><span><b>实时语音</b><small>打断、改口与跨窗口交接</small></span><span class="sp"></span>↗</a><a href="#control"><span class="num">05</span><span><b>控制协议</b><small>单写入者、代次、幂等与故障恢复</small></span><span class="sp"></span>↗</a><a href="#motion"><span class="num">06</span><span><b>多指协作</b><small>触点身份、坐标和半速复现</small></span><span class="sp"></span>↗</a><a href="#acceptance"><span class="num">07</span><span><b>验收矩阵</b><small>语音、竞态、触点与宿主隔离</small></span><span class="sp"></span>↗</a><a href="#roadmap"><span class="num">08</span><span><b>开发路线</b><small>按风险排序的阶段和放行条件</small></span><span class="sp"></span>↗</a><a href="#validation"><span class="num">09</span><span><b>原型验证记录</b><small>已观察行为、未通过与未验证事项</small></span><span class="sp"></span>↗</a></div></section>
+</div></section><section id="spec"><div class="section-label"><h2><span class="num">04</span>设计规格与验收</h2><p>九章规格可在本页连续阅读。事件与延迟为设计示例，末章单列 0.1 原型的历史记录。</p></div><div class="chapters"><a href="#design"><span class="num">01</span><span><b>产品定义</b><small>用户、范围与一次完整任务</small></span><span class="sp"></span>→</a><a href="#interaction"><span class="num">02</span><span><b>交互规格</b><small>布局、收音、接管与断联文案</small></span><span class="sp"></span>→</a><a href="#architecture"><span class="num">03</span><span><b>系统架构</b><small>部署、线程边界与数据保留</small></span><span class="sp"></span>→</a><a href="#voice"><span class="num">04</span><span><b>实时语音</b><small>打断、改口与跨窗口交接</small></span><span class="sp"></span>→</a><a href="#control"><span class="num">05</span><span><b>控制协议</b><small>单写入者、代次、幂等与故障恢复</small></span><span class="sp"></span>→</a><a href="#motion"><span class="num">06</span><span><b>多指协作</b><small>触点身份、坐标和半速复现</small></span><span class="sp"></span>→</a><a href="#acceptance"><span class="num">07</span><span><b>验收矩阵</b><small>语音、竞态、触点与宿主隔离</small></span><span class="sp"></span>→</a><a href="#roadmap"><span class="num">08</span><span><b>开发路线</b><small>按风险排序的阶段和放行条件</small></span><span class="sp"></span>→</a><a href="#validation"><span class="num">09</span><span><b>原型验证记录</b><small>已观察行为、未通过与未验证事项</small></span><span class="sp"></span>→</a></div></section>
 <!-- CHAPTERS --><article class="detail" id="design"><a class="back" href="#spec">↑ 返回规格目录</a><h1>OpenDex · 产品与总体架构设计</h1>
 <p><strong>0.2 设计评审稿</strong>　先看<a href="#overview">离线设计评审页</a>，再按场景核对<a href="#interaction">交互规格</a>、<a href="#architecture">系统架构</a>与<a href="#acceptance">验收矩阵</a>。以下描述目标体验，现有原型的范围单独记录在<a href="#validation">验证记录</a>。</p>
 <h2>1. 用户要完成的事</h2>
@@ -575,7 +666,8 @@ nav{gap:10px}nav a{font-size:13px}h1{font-size:25px}.switch{display:grid;grid-te
 </tr>
 </tbody>
 </table></div>
-<p>早期技术目标为起声到停止播报 P95 小于 200 ms、短句结束到受理 P95 小于 1.5 秒。输入延迟与预览帧率分别测量。目标值尚未在真实办公室、真实麦克风或独立 Windows 来宾上验收。</p><a class="back" href="#spec">↑ 返回规格目录</a></article>
+<p>早期技术目标为起声到停止播报 P95 小于 200 ms、短句结束到受理 P95 小于 1.5 秒。输入延迟与预览帧率分别测量。目标值尚未在真实办公室、真实麦克风或独立 Windows 来宾上验收。</p>
+<nav class="chapnav" aria-label="章节导航"><a href="#spec">↑ 规格目录</a><a href="#interaction">02　交互规格 →</a></nav></article>
 <article class="detail" id="interaction"><a class="back" href="#spec">↑ 返回规格目录</a><h1>从开口到接管 · 界面交互规格</h1>
 <p><strong>0.2 评审稿</strong>　配合<a href="#overview">离线设计页</a>走查。界面展示的是同一个任务的不同分支。画面由示例事件绘制，不是一次真实运行的截图。</p>
 <h2>1. 用户一眼需要知道的四件事</h2>
@@ -752,7 +844,8 @@ nav{gap:10px}nav a{font-size:13px}h1{font-size:25px}.switch{display:grid;grid-te
 <li>焦点顺序为任务、对话、证据、输入权、暂停和停止。弹层可用键盘关闭并返回触发点。按住说话允许有焦点时按空格，失焦丢弃残句。无全局快捷键截获。</li>
 <li>辅助技术只播报任务状态变化与明确结果，临时转写和逐帧更新不重复播报。减少动态效果模式关闭波形与过渡。所有声音通知有等价字幕。</li>
 <li>真正的实时输入只在明确接管后启用。密码输入和敏感画面应暂停预览分发并提示原因，不能仅在观察端覆盖遮罩。</li>
-</ul><a class="back" href="#spec">↑ 返回规格目录</a></article>
+</ul>
+<nav class="chapnav" aria-label="章节导航"><a href="#design">← 01　产品定义</a><a href="#spec">↑ 规格目录</a><a href="#architecture">03　系统架构 →</a></nav></article>
 <article class="detail" id="architecture"><a class="back" href="#spec">↑ 返回规格目录</a><h1>OpenDex 系统架构与部署边界</h1>
 <p>0.2 设计评审稿 ｜ 0.1 原型行为在第 3、4、6 节单列。目标架构见第 7 至 11 节。</p>
 <p>本篇聚焦执行层。语音优先的完整设计见<a href="#design">产品与总体架构</a>，对话与打断见<a href="#voice">语音设计</a>。文中的首版行为仅适用于本地样例，不能直接推断原生桌面与真实游戏的行为。</p>
@@ -1130,7 +1223,8 @@ ready / completed / stopped / failed → loading （新任务或切换场景）
 <td>有按应用和版本可复现的无焦点验证结果时</td>
 </tr>
 </tbody>
-</table></div><a class="back" href="#spec">↑ 返回规格目录</a></article>
+</table></div>
+<nav class="chapnav" aria-label="章节导航"><a href="#interaction">← 02　交互规格</a><a href="#spec">↑ 规格目录</a><a href="#voice">04　实时语音 →</a></nav></article>
 <article class="detail" id="voice"><a class="back" href="#spec">↑ 返回规格目录</a><h1>实时语音指挥设计</h1>
 <p><strong>v0.2 评审草案</strong>　用户可以在工作时随时询问、纠正、暂停和接管任务。系统要明确显示哪个窗口在收音、任务是否仍在运行、上一步是否生效。文末单列 v0.1 的实际能力与限制。</p>
 <h2>1. 在办公室如何使用</h2>
@@ -1404,7 +1498,8 @@ ready / completed / stopped / failed → loading （新任务或切换场景）
 <li><strong>本机识别与合成</strong>　复用一个 Windows <a href="https://learn.microsoft.com/en-us/dotnet/api/system.speech.recognition.speechrecognitionengine.setinputtoaudiostream">System.Speech 音频流</a> 子进程。识别器处理内存 PCM，服务只将短语表中置信度至少 0.70 的词句返回页面。可说「开始四指测试」「现在到哪了」「暂停一下」「继续吧」「停止任务」「再来一次」。语音和文字共用解析器，本机合成 WAV 回放。当前阈值不能直接外推到其他识别器。</li>
 <li><strong>交接与限制</strong>　同源窗口使用 Web Locks 互斥，需手动在原窗口关闭语音才能换窗口。起声会打断旧播报，旧轮返回值可被丢弃，已经受理的动作继续。关闭语音会清理音轨和播放。当前暂停保留触点，不能据此推断真实游戏已暂停。原始音频不写入项目文件。</li>
 <li><strong>验证范围</strong>　现有测试使用合成中文及模拟音轨，未用真实麦克风。真人语音、办公室回声、口音和上述延迟目标均未验收，见<a href="#validation">原型验证记录</a>。</li>
-</ul><a class="back" href="#spec">↑ 返回规格目录</a></article>
+</ul>
+<nav class="chapnav" aria-label="章节导航"><a href="#architecture">← 03　系统架构</a><a href="#spec">↑ 规格目录</a><a href="#control">05　控制协议 →</a></nav></article>
 <article class="detail" id="control"><a class="back" href="#spec">↑ 返回规格目录</a><h1>会话控制与故障恢复</h1>
 <p><strong>v0.2 规范草案 · 待评审</strong>　本文约定目标行为。示例编号、消息与时间预算用于设计走查，尚未在原型中实现或实测。原型边界见<a href="#validation">验证记录</a>。</p>
 <h2>1. 哪个窗口能动，谁能叫停</h2>
@@ -1781,7 +1876,8 @@ ready / completed / stopped / failed → loading （新任务或切换场景）
 </tr>
 </tbody>
 </table></div>
-<p>验证记录应同时包含发起视图、控制状态变更、执行器接收次序和目标回执。日志只记必要编号、状态和相对时间，不附租约凭据、原始语音、用户键入内容或完整页面。</p><a class="back" href="#spec">↑ 返回规格目录</a></article>
+<p>验证记录应同时包含发起视图、控制状态变更、执行器接收次序和目标回执。日志只记必要编号、状态和相对时间，不附租约凭据、原始语音、用户键入内容或完整页面。</p>
+<nav class="chapnav" aria-label="章节导航"><a href="#voice">← 04　实时语音</a><a href="#spec">↑ 规格目录</a><a href="#motion">06　多指协作 →</a></nav></article>
 <article class="detail" id="motion"><a class="back" href="#spec">↑ 返回规格目录</a><h1>四指协作与后台输入后端</h1>
 <p><strong>v0.2 设计草案 · 待验证。</strong> 下文的时刻、指针编号和回执是同一个假设案例，供设计评审与复现实验使用。已有原型只覆盖内置网页，实测范围见<a href="#validation">验证记录</a>。执行环境见<a href="#architecture">独立会话架构</a>，控制权与撤销见<a href="#control">控制协议</a>。</p>
 <h2>1. 先明确要证明什么</h2>
@@ -1977,7 +2073,8 @@ ready / completed / stopped / failed → loading （新任务或切换场景）
 </tr>
 </tbody>
 </table></div>
-<p><strong>复现实验。</strong> 固定布局与起始条件，分别跑常速和半速。再依次注入三种异常，每轮只改一个条件。第一轮在 F3 抬起时让 F1 短暂抬起再按下，应判定为断触。第二轮仅令游戏内摇杆值归零一帧，应得到「触点通过、控件失败」。第三轮丢弃释放回执并断开状态查询，应隔离且不启动下一轮。每轮保留目标版本、倍率、代次、时间偏差、事件覆盖、分层判定和残留触点数。缺少清理证据时残留数写「未知」，不能填 0。批量回归见<a href="#acceptance">验收计划</a>。</p><a class="back" href="#spec">↑ 返回规格目录</a></article>
+<p><strong>复现实验。</strong> 固定布局与起始条件，分别跑常速和半速。再依次注入三种异常，每轮只改一个条件。第一轮在 F3 抬起时让 F1 短暂抬起再按下，应判定为断触。第二轮仅令游戏内摇杆值归零一帧，应得到「触点通过、控件失败」。第三轮丢弃释放回执并断开状态查询，应隔离且不启动下一轮。每轮保留目标版本、倍率、代次、时间偏差、事件覆盖、分层判定和残留触点数。缺少清理证据时残留数写「未知」，不能填 0。批量回归见<a href="#acceptance">验收计划</a>。</p>
+<nav class="chapnav" aria-label="章节导航"><a href="#control">← 05　控制协议</a><a href="#spec">↑ 规格目录</a><a href="#acceptance">07　验收矩阵 →</a></nav></article>
 <article class="detail" id="acceptance"><a class="back" href="#spec">↑ 返回规格目录</a><h1>设计验收矩阵</h1>
 <p><strong>用途</strong>　这是 0.2 目标的测试设计，所有条目均待实测。已有探索性实验单列在<a href="#validation">验证记录</a>。下文数字是推荐的第一轮放行门槛，不代表已经达到。</p>
 <h2>1. 共同场景与记录</h2>
@@ -2199,7 +2296,8 @@ ready / completed / stopped / failed → loading （新任务或切换场景）
 </tr>
 </tbody>
 </table></div>
-<p>报告标注通过、失败、证据不足或未验证。允许没有接入某后端，但不能把该后端记为通过。0.1 的 HTTP 连接中止需先独立复现、定位和回归；这次文档评审不改变其状态。</p><a class="back" href="#spec">↑ 返回规格目录</a></article>
+<p>报告标注通过、失败、证据不足或未验证。允许没有接入某后端，但不能把该后端记为通过。0.1 的 HTTP 连接中止需先独立复现、定位和回归；这次文档评审不改变其状态。</p>
+<nav class="chapnav" aria-label="章节导航"><a href="#motion">← 06　多指协作</a><a href="#spec">↑ 规格目录</a><a href="#roadmap">08　开发路线 →</a></nav></article>
 <article class="detail" id="roadmap"><a class="back" href="#spec">↑ 返回规格目录</a><h1>开发方案与验收</h1>
 <h2>目标与优先级</h2>
 <p>首要目标是用户通过实时对话指挥 Agent，自己可以同时正常使用主桌面的键鼠。第二个目标是同一执行层能保留多个独立触点。首先用两个本地应用把控制链路跑通，避免把模型正确率、桌面兼容性和手势正确性混在一起测。里程碑优先级以<a href="#design">总体设计</a>为准。</p>
@@ -2309,7 +2407,8 @@ ready / completed / stopped / failed → loading （新任务或切换场景）
 <li>人工并行验证时，在自己的文本编辑器连续打字，同时运行工单任务。切到小窗后暂停、继续，再关掉所有预览。重新打开控制台检查任务结果，检查编辑器有无串字。用四指任务验证暂停、停止和重跑。</li>
 <li>验收记录要区分浏览器级输入隔离、Windows 前台焦点测试、独立 Windows 来宾和第三方客户端集成。一个层次的通过不能推断另一个层次通过。</li>
 <li>发布前决定开源许可证、核对名称冲突、完成可重复安装与三平台 CI。仓库初始化不代表已对外发布或授权。</li>
-</ul><a class="back" href="#spec">↑ 返回规格目录</a></article>
+</ul>
+<nav class="chapnav" aria-label="章节导航"><a href="#acceptance">← 07　验收矩阵</a><a href="#spec">↑ 规格目录</a><a href="#validation">09　原型验证记录 →</a></nav></article>
 <article class="detail" id="validation"><a class="back" href="#spec">↑ 返回规格目录</a><h1>原型验证记录</h1>
 <p>本机环境为 Windows 11 专业版、Python 3.11、Playwright 1.64 和无界面 Microsoft Edge 159。结果仅覆盖内置测试页。以下是转入架构评审前已运行的探索性验证，不代表发布验收。</p>
 <div class="scroll"><table>
@@ -2343,5 +2442,6 @@ ready / completed / stopped / failed → loading （新任务或切换场景）
 </tbody>
 </table></div>
 <p>尚未验证真人语音、真实扬声器回声、口音与噪声、开放域模型、长时间运行、系统级前台焦点、原生 Windows 来宾和第三方客户端。原型暂停时保留触点，不能直接把此行为用于不会暂停的真实应用。后者需先按能力选择安全暂停、释放并恢复，或终止。</p>
-<p>恢复开发后，先复现 HTTP 错误并逐条核对来源校验和异常响应，再进行真实语音与 Windows 会话验证。暂未修改系统输入策略、安装常驻服务、启用远程桌面或发布项目。</p><a class="back" href="#spec">↑ 返回规格目录</a></article>
+<p>恢复开发后，先复现 HTTP 错误并逐条核对来源校验和异常响应，再进行真实语音与 Windows 会话验证。暂未修改系统输入策略、安装常驻服务、启用远程桌面或发布项目。</p>
+<nav class="chapnav" aria-label="章节导航"><a href="#roadmap">← 08　开发路线</a><a href="#spec">↑ 规格目录</a><a href="#overview">返回工作台 ↑</a></nav></article>
 <footer>OpenDex　/　设计评审稿 0.2　·　在本地阅读　·　示例数据　·　无脚本，无收音</footer></main></body></html>

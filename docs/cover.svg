@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="500" viewBox="0 0 1260 500" fill="none" role="img" aria-label="OpenDex · 你用你的鼠标，Agent 用它的。">
+  <defs>
+    <linearGradient id="background" x1=".17" y1="0" x2=".9" y2="1">
+      <stop stop-color="#0c141d"/><stop offset=".64" stop-color="#09121d"/><stop offset="1" stop-color="#101d32"/>
+    </linearGradient>
+    <pattern id="graph" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48V0H48" stroke="#83c5fc" opacity=".09"/><circle r="1" fill="#71dad7" opacity=".45"/></pattern>
+  </defs>
+  <rect width="1260" height="500" rx="26" fill="url(#background)"/>
+  <rect x="1" y="1" width="1258" height="498" rx="25" fill="url(#graph)" stroke="#25394c" stroke-width="2"/>
+  <svg xmlns="http://www.w3.org/2000/svg" x="76" y="62" width="48" height="48" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="deck" x1="6" y1="6" x2="35" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b7ffe6"/><stop offset=".5" stop-color="#54f4d6"/><stop offset="1" stop-color="#34b8ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#deck)">
+    <path fill-rule="evenodd" d="M18 2.2a4.5 4.5 0 0 1 4 0L38 11l-18 9.8L2 11zm2 5.1L13 11l7 3.7 7-3.7z"/>
+    <path d="m2 15 18 9.8L38 15v5.3l-18 9.8-18-9.8z"/>
+    <path d="m2 24.4 18 9.8 18-9.8v5.1L22 38.3a4.5 4.5 0 0 1-4 0L2 29.5z" opacity=".68"/>
+  </g>
+</svg>
+  <g font-family="Inter,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
+    <text x="137" y="98" font-size="36" font-weight="700" letter-spacing="-1.3" fill="#f1f8ff">OpenDex</text>
+    <text x="77" y="227" font-size="67" font-weight="700" letter-spacing="-2" fill="#f4f9ff">你用你的鼠标，</text>
+    <text x="77" y="318" font-size="67" font-weight="700" letter-spacing="-2" fill="#71f5d6">Agent 用它的。</text>
+    <path d="M81 411h45" stroke="#60f0da" stroke-width="3"/>
+    <text x="145" y="418" font-size="21" font-weight="500" letter-spacing="1" fill="#aec4d8">独立浏览器　/　语音指挥　/　多指协作</text>
+  </g>
+  <svg xmlns="http://www.w3.org/2000/svg" x="580" y="-20" width="650" height="544" viewBox="0 0 700 586" role="img" aria-label="独立输入层概念图。三层透明面板上，四个接触点分别对应移动、瞄准、蓄力和闪避。" fill="none">
+  <defs>
+    <linearGradient id="od-edge" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#9ad5ff"/><stop offset=".23" stop-color="#1d7983"/><stop offset=".47" stop-color="#91fff1"/>
+      <stop offset=".66" stop-color="#6db6fe"/><stop offset=".8" stop-color="#3272a8"/><stop offset="1" stop-color="#89c6fa"/>
+    </linearGradient>
+    <linearGradient id="od-slate" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1c586a"/><stop offset=".32" stop-color="#142639"/>
+      <stop offset=".63" stop-color="#0e2539"/><stop offset="1" stop-color="#1d3358"/>
+    </linearGradient>
+    <linearGradient id="od-glass" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#3cfdeb" stop-opacity=".3"/><stop offset=".21" stop-color="#13e4c8" stop-opacity=".12"/>
+      <stop offset=".52" stop-color="#94d2ff" stop-opacity=".1"/><stop offset=".525" stop-color="#83c6f6" stop-opacity=".22"/>
+      <stop offset=".78" stop-color="#9c87ff" stop-opacity=".1"/><stop offset="1" stop-color="#7d93fd" stop-opacity=".25"/>
+    </linearGradient>
+    <radialGradient id="od-radial"><stop stop-color="#28475a"/><stop offset=".96" stop-color="#0b1927"/></radialGradient>
+    <radialGradient id="od-ambience"><stop stop-color="#369fbb" stop-opacity=".24"/><stop offset=".76" stop-color="#0e7191" stop-opacity=".09"/><stop offset="1" stop-color="#1f4d74" stop-opacity="0"/></radialGradient>
+    <filter id="od-haze" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="od-ray" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4"/></filter>
+    <pattern id="od-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" stroke="#9fdef9" stroke-opacity=".22"/>
+      <circle r="1.1" fill="#a7fbff" opacity=".7"/>
+    </pattern>
+    <pattern id="od-strip" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M1 0V7" stroke="#78c2f7" stroke-opacity=".47" stroke-width="2"/>
+    </pattern>
+    <g id="od-plate">
+      <rect x="-191" y="-148" width="382" height="296" rx="27"/>
+    </g>
+    <g id="od-tracks" stroke="currentColor" stroke-width="1.5">
+      <path d="M-153-119h87l24 24v22l25 25v40M-163-109h91l18 18v23l27 27v21M-142-48h43l31 31v36h37M-151-38h43l29 29v37h47"/>
+      <path d="M-15-111h15v50l40 40M-155 78h32l24-24h21l24-24h12M-12 47v35l-22 22h-63"/>
+      <g fill="currentColor" stroke="none"><circle cx="-153" cy="-119" r="3"/><circle cx="-142" cy="-48" r="3"/><circle cx="-15" cy="-111" r="3"/><circle cx="-97" cy="104" r="3"/><circle cx="-155" cy="78" r="3"/></g>
+    </g>
+    <g id="od-screw"><circle r="5" fill="#062132" stroke="#9ed0e0"/><path d="M-2-2 2 2" stroke="#7da5b7" stroke-width="2"/></g>
+  </defs>
+  <ellipse cx="350" cy="288" rx="350" ry="286" fill="url(#od-ambience)"/>
+  <g stroke="#6694b8" stroke-width="1" opacity=".33" stroke-dasharray="3 7">
+    <path d="M40 232v182m317-337v425m292-246v165M24 396l310 143 332-184M21 301l350-200 311 144"/>
+    <path d="M302 40 665 207M34 191 301 37M76 449l203 94M446 524l194-110"/>
+  </g>
+  <g transform="matrix(.9 .415 -.80 .46 350 394)">
+    <use href="#od-plate" fill="#04101b" stroke="#243c58" stroke-width="2"/>
+    <use href="#od-plate" y="-9" x="-8" fill="url(#od-slate)" stroke="url(#od-edge)" stroke-width="1.4"/>
+    <rect x="-163" y="-126" width="318" height="242" rx="10" fill="#081825" stroke="#5688ad"/>
+    <use href="#od-tracks" color="#508ab7"/><use href="#od-tracks" transform="rotate(180)" color="#456c98"/>
+    <rect x="-56" y="-57" width="112" height="112" rx="14" fill="#122941" stroke="#4da0d3"/>
+    <rect x="-42" y="-43" width="84" height="84" rx="8" fill="#0e1827" stroke="#93eaff"/>
+    <path d="M-25-9 0-22 25-9 0 4zM-25 0 0 13 25 0m-50 9L0 22 25 9" stroke="#88f1ef" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <g transform="matrix(.9 .415 -.80 .46 350 333)">
+    <use href="#od-plate" stroke="#359aea" stroke-opacity=".44" stroke-width="4" filter="url(#od-ray)"/>
+    <use href="#od-plate" stroke="#6aa3de" stroke-width="1.9" fill="url(#od-glass)"/>
+    <use href="#od-plate" fill="url(#od-grid)" opacity=".65"/>
+    <use href="#od-tracks" color="#61d5e6"/><use href="#od-tracks" transform="rotate(180)" color="#6bb6ff"/>
+    <rect x="-166" y="-125" width="332" height="250" rx="15" stroke="#5ac2f5" stroke-dasharray="2 6" stroke-width="3"/>
+  </g>
+  <g stroke="#64f7e8" opacity=".6" stroke-dasharray="4 6" stroke-width="1.2">
+    <path d="M302 119v133m292 2v137M106 236v133m292 2v137"/>
+  </g>
+  <g transform="matrix(.9 .415 -.80 .46 350 245)">
+    <use href="#od-plate" x="6" y="7" stroke="#437ba9" stroke-width="2" fill="#0b273c"/>
+    <use href="#od-plate" x="3" y="3.5" stroke="url(#od-edge)" stroke-width="1.2" fill="#1b4055"/>
+    <use href="#od-plate" fill="url(#od-slate)" fill-opacity=".9"/>
+    <use href="#od-plate" fill="url(#od-grid)"/>
+    <use href="#od-plate" fill="url(#od-glass)" stroke="url(#od-edge)" stroke-width="2.4"/>
+    <rect x="-181" y="-138" width="362" height="276" rx="21" fill="none" stroke="#a6dafa" stroke-opacity=".45"/>
+    <use href="#od-screw" x="-162" y="-122"/><use href="#od-screw" x="162" y="-122"/>
+    <use href="#od-screw" x="-162" y="122"/><use href="#od-screw" x="162" y="122"/>
+    <path d="M0-108V106M-159-17h315" stroke="#9dd8f8" stroke-dasharray="3 7" opacity=".5"/>
+    <rect x="-30" y="100" width="60" height="11" fill="url(#od-strip)"/>
+    <g class="contact f1" transform="translate(-89 51)" color="#64f8d8">
+      <circle r="75" fill="currentColor" opacity=".08" filter="url(#od-haze)"/>
+      <circle r="70" fill="#071422" stroke="currentColor" stroke-opacity=".27"/>
+      <circle r="64" fill="url(#od-radial)" stroke="currentColor" stroke-width="1.8" stroke-opacity=".8"/>
+      <circle r="59" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="4" stroke-dasharray="1 6" opacity=".75"/>
+      <g fill="none" stroke="currentColor" stroke-opacity=".4">
+        <circle r="50"/><path d="M-53 0H53M0-53V53"/>
+      </g>
+      <g class="od-depressed">
+        <circle r="21" stroke="currentColor" fill="currentColor" fill-opacity=".17" stroke-width="2"/>
+        <circle cx="24" cy="-18" r="25" fill="#071722" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="24" cy="-18" r="19" fill="currentColor"/>
+        <circle cx="24" cy="-18" r="8" fill="#eeffff"/>
+      </g>
+    </g>
+    <g class="contact f2" transform="translate(89 51)" color="#72abff">
+      <circle r="75" fill="currentColor" opacity=".08" filter="url(#od-haze)"/>
+      <circle r="70" fill="#071422" stroke="currentColor" stroke-opacity=".27"/>
+      <circle r="64" fill="url(#od-radial)" stroke="currentColor" stroke-width="1.8" stroke-opacity=".8"/>
+      <circle r="59" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="4" stroke-dasharray="1 6" opacity=".75"/>
+      <g fill="none" stroke="currentColor" stroke-opacity=".4">
+        <circle r="50"/><path d="M-53 0H53M0-53V53"/>
+      </g>
+      <g class="od-depressed">
+        <circle r="21" stroke="currentColor" fill="currentColor" fill-opacity=".17" stroke-width="2"/>
+        <circle cx="-18" cy="-18" r="25" fill="#071722" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="-18" cy="-18" r="19" fill="currentColor"/>
+        <circle cx="-18" cy="-18" r="8" fill="#eeffff"/>
+      </g>
+    </g>
+    <g class="contact f3" transform="translate(-89 -77)" color="#ffc174">
+      <circle r="50" fill="currentColor" opacity=".08" filter="url(#od-haze)"/>
+      <circle r="45" fill="#071422" stroke="currentColor" stroke-opacity=".27"/>
+      <circle r="39" fill="url(#od-radial)" stroke="currentColor" stroke-width="1.8" stroke-opacity=".8"/>
+      <circle r="34" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="4" stroke-dasharray="1 6" opacity=".75"/>
+      <g fill="none" stroke="currentColor" stroke-opacity=".4">
+        <circle r="25"/><path d="M-28 0H28M0-28V28"/>
+      </g>
+      <g class="od-depressed">
+        <circle r="21" stroke="currentColor" fill="currentColor" fill-opacity=".17" stroke-width="2"/>
+        <path d="M2-16-11 2H0L-3 16 12-3H1Z" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g class="contact f4" transform="translate(89 -77)" color="#d1a1ff">
+      <circle r="50" fill="currentColor" opacity=".08" filter="url(#od-haze)"/>
+      <circle r="45" fill="#071422" stroke="currentColor" stroke-opacity=".27"/>
+      <circle r="39" fill="url(#od-radial)" stroke="currentColor" stroke-width="1.8" stroke-opacity=".8"/>
+      <circle r="34" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="4" stroke-dasharray="1 6" opacity=".75"/>
+      <g fill="none" stroke="currentColor" stroke-opacity=".4">
+        <circle r="25"/><path d="M-28 0H28M0-28V28"/>
+      </g>
+      <g class="od-depressed">
+        <circle r="21" stroke="currentColor" fill="currentColor" fill-opacity=".17" stroke-width="2"/>
+        <path d="M-13-12-1 0-13 12M1-12 13 0 1 12" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+  <g color="#64f8d8" class="pin f1">
+    <path d="M265 233v-58" stroke="currentColor" stroke-dasharray="2 5" opacity=".75"/>
+    <g class="beam">
+      <path d="M255 233l7-58h6l7 58z" fill="currentColor" opacity=".38" filter="url(#od-ray)"/>
+      <ellipse cx="265" cy="233" rx="21" ry="10" fill="currentColor" opacity=".6" filter="url(#od-ray)"/>
+      <ellipse cx="265" cy="233" rx="9" ry="4.5" fill="#dffff9"/>
+    </g>
+    <g transform="translate(265 175)">
+      <circle r="18" opacity=".4" fill="currentColor" filter="url(#od-haze)"/>
+      <circle r="14" fill="#0a1824" stroke="currentColor" stroke-width="1.2"/>
+      <circle r="9" fill="currentColor" fill-opacity=".32" stroke="currentColor"/>
+      <circle class="orb" r="5.5" fill="currentColor"/>
+    </g>
+    <path d="M248 175 H195L125 160h-21" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+    <circle cx="103" cy="160" r="2.3" fill="currentColor"/>
+    <text x="95" y="164.5" text-anchor="end" font-family="Consolas,monospace" fill="currentColor" font-size="14" letter-spacing="1">F1 MOVE</text>
+  </g>
+  <g color="#72abff" class="pin f2">
+    <path d="M388 290v-58" stroke="currentColor" stroke-dasharray="2 5" opacity=".75"/>
+    <g class="beam">
+      <path d="M378 290l7-58h6l7 58z" fill="currentColor" opacity=".38" filter="url(#od-ray)"/>
+      <ellipse cx="388" cy="290" rx="21" ry="10" fill="currentColor" opacity=".6" filter="url(#od-ray)"/>
+      <ellipse cx="388" cy="290" rx="9" ry="4.5" fill="#dffff9"/>
+    </g>
+    <g transform="translate(388 232)">
+      <circle r="18" opacity=".4" fill="currentColor" filter="url(#od-haze)"/>
+      <circle r="14" fill="#0a1824" stroke="currentColor" stroke-width="1.2"/>
+      <circle r="9" fill="currentColor" fill-opacity=".32" stroke="currentColor"/>
+      <circle class="orb" r="5.5" fill="currentColor"/>
+    </g>
+    <path d="M405 232 H470L552 190h21" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+    <circle cx="574" cy="190" r="2.3" fill="currentColor"/>
+    <text x="582" y="194.5" text-anchor="start" font-family="Consolas,monospace" fill="currentColor" font-size="14" letter-spacing="1">F2 AIM</text>
+  </g>
+  <g color="#ffc174" class="pin f3">
+    <path d="M332 173v-74" stroke="currentColor" stroke-dasharray="2 5" opacity=".75"/>
+    <g class="beam">
+      <path d="M322 173l7-74h6l7 74z" fill="currentColor" opacity=".38" filter="url(#od-ray)"/>
+      <ellipse cx="332" cy="173" rx="21" ry="10" fill="currentColor" opacity=".6" filter="url(#od-ray)"/>
+      <ellipse cx="332" cy="173" rx="9" ry="4.5" fill="#dffff9"/>
+    </g>
+    <g transform="translate(332 99)">
+      <circle r="18" opacity=".4" fill="currentColor" filter="url(#od-haze)"/>
+      <circle r="14" fill="#0a1824" stroke="currentColor" stroke-width="1.2"/>
+      <circle r="9" fill="currentColor" fill-opacity=".32" stroke="currentColor"/>
+      <circle class="orb" r="5.5" fill="currentColor"/>
+    </g>
+    <path d="M315 99 H288L244 62h-21" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+    <circle cx="222" cy="62" r="2.3" fill="currentColor"/>
+    <text x="214" y="66.5" text-anchor="end" font-family="Consolas,monospace" fill="currentColor" font-size="14" letter-spacing="1">F3 HOLD</text>
+  </g>
+  <g color="#d1a1ff" class="pin f4">
+    <path d="M492 247v-74" stroke="currentColor" stroke-dasharray="2 5" opacity=".75"/>
+    <g class="beam">
+      <path d="M482 247l7-74h6l7 74z" fill="currentColor" opacity=".38" filter="url(#od-ray)"/>
+      <ellipse cx="492" cy="247" rx="21" ry="10" fill="currentColor" opacity=".6" filter="url(#od-ray)"/>
+      <ellipse cx="492" cy="247" rx="9" ry="4.5" fill="#dffff9"/>
+    </g>
+    <g transform="translate(492 173)">
+      <circle r="18" opacity=".4" fill="currentColor" filter="url(#od-haze)"/>
+      <circle r="14" fill="#0a1824" stroke="currentColor" stroke-width="1.2"/>
+      <circle r="9" fill="currentColor" fill-opacity=".32" stroke="currentColor"/>
+      <circle class="orb" r="5.5" fill="currentColor"/>
+    </g>
+    <path d="M509 173 H530L567 124h21" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+    <circle cx="589" cy="124" r="2.3" fill="currentColor"/>
+    <text x="597" y="128.5" text-anchor="start" font-family="Consolas,monospace" fill="currentColor" font-size="14" letter-spacing="1">F4 DASH</text>
+  </g>
+  <path d="M95 389v-9h9m500 34h9v-9M92 91v-9h9m500 0h9v9" stroke="#84b9db" opacity=".48"/>
+</svg>
+</svg>
