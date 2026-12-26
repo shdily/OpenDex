@@ -19,7 +19,8 @@ def launch(playwright):
     for name in ([override] if override else order):
         try:
             return playwright.chromium.launch(
-                headless=True, channel=None if name == "chromium" else name, timeout=12000
+                headless=True, channel=None if name == "chromium" else name, timeout=12000,
+                chromium_sandbox=True,
             ), name
         except Error as exc:
             reason = exc
@@ -33,11 +34,12 @@ class Surface:
         self.context = browser.new_context(
             viewport={"width": WIDTH, "height": HEIGHT}, has_touch=True,
             accept_downloads=False, service_workers="block", locale="zh-CN",
+            offline=True, permissions=[],
         )
         try:
             self.context.route("**/*", lambda route: route.abort())
             self.page = self.context.new_page()
-            self.page.set_default_timeout(3500)
+            self.page.set_default_timeout(1200)
             self.page.set_content((SCENES / f"{scene}.html").read_text(encoding="utf-8"))
             self.hands = Contacts(self.context.new_cdp_session(self.page), WIDTH, HEIGHT)
         except Exception:
@@ -45,7 +47,12 @@ class Surface:
             raise
 
     def snapshot(self):
-        return self.page.screenshot(type="jpeg", quality=84, timeout=3500)
+        return self.page.screenshot(type="jpeg", quality=82, timeout=1200)
+
+    def release(self, scene):
+        self.hands.cancel()
+        if scene == "touch" and self.page.evaluate("window.probe().count") != 0:
+            raise RuntimeError("应用没有确认触点清空")
 
     def close(self):
         try:

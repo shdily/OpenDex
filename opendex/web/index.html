@@ -25,7 +25,7 @@
   <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
 <header><div class="wrap bar">
-  <div class="brand"><img alt="" src="/logo.svg">OpenDex<span class="version">v0.1</span></div>
+  <div class="brand"><img alt="" src="/logo.svg">OpenDex<span class="version">0.2 α</span></div>
   <h1>后台工作台</h1>
   <div class="link"><i></i><span id="connection">正在连接</span></div>
   <button id="mini"><svg><use href="#popup"/></svg>打开小窗</button>
@@ -33,7 +33,7 @@
 <main class="wrap">
   <div class="line">
     <div class="voice">
-      <button type="button" id="talk" aria-pressed="false" title="点击启用本机中文语音，再次点击关闭"><svg><use href="#mic"/></svg><span id="micLabel">语音指挥</span></button>
+      <button type="button" id="talk" aria-pressed="false" title="按住说话，首次点击授权麦克风"><svg><use href="#mic"/></svg><span id="micLabel">按住说话</span></button>
       <form id="ask">
         <input id="utterance" autocomplete="off" maxlength="120" aria-label="输入任务指令" placeholder="试试「开始四指测试」「暂停一下」「现在到哪了」">
         <button aria-label="发送指令" title="发送指令"><svg><use href="#arrow"/></svg></button>
@@ -41,9 +41,15 @@
       <span id="micState">离线中文</span>
     </div>
     <nav aria-label="演示场景">
-      <button data-scene="desk" aria-pressed="true"><svg><use href="#keys"/></svg>键鼠输入</button>
-      <button data-scene="touch" aria-pressed="false"><svg><use href="#fingers"/></svg>四指控制</button>
+      <button data-scene="desk" aria-pressed="false"><svg><use href="#keys"/></svg>键鼠输入</button>
+      <button data-scene="touch" aria-pressed="true"><svg><use href="#fingers"/></svg>四指控制</button>
     </nav>
+  </div>
+  <div class="preferences">
+    <label><input type="checkbox" id="continuous">连续对话</label>
+    <label><input type="checkbox" id="audible">本地播报</label>
+    <span id="audioStatus">麦克风关闭 · 仅字幕</span>
+    <button id="agentAccess" type="button" hidden disabled>授权 Agent 一轮</button>
   </div>
   <div id="conversation" role="status" hidden><span id="heard"></span><span id="answer"></span></div>
   <div class="layout">
@@ -57,7 +63,7 @@
         <img id="frame" hidden alt="当前任务的浏览器画面">
       </div>
       <div class="panelbottom">
-        <svg><use href="#eye"/></svg>只读预览<span class="spacer"></span>
+        <svg><use href="#eye"/></svg><span id="ownership">只读预览</span><span class="spacer"></span>
         <span class="resolution">960 × 600</span>
         <button id="expand" title="全屏预览" aria-label="全屏预览"><svg><use href="#expand"/></svg></button>
       </div>
@@ -65,8 +71,8 @@
     <section class="task" aria-label="任务控制">
       <div class="intro">
         <div class="eyebrow">本地演示任务</div>
-        <h2 id="task">分派测试工单</h2>
-        <p id="description">在示例工单中填写复现记录、选择测试组，再检查保存结果。</p>
+        <h2 id="task">四指协作测试</h2>
+        <p id="description">同时移动与瞄准，只抬起第三指，检查另外三指的接触是否连续。</p>
       </div>
       <div class="tracking">
         <div class="trackline"><b>执行进度</b><span id="percent">0%</span></div>
@@ -74,6 +80,12 @@
         <ol id="steps"></ol>
       </div>
       <div class="bottom">
+        <div class="tools">
+          <button id="take" disabled>接管</button>
+          <button id="half" disabled>半速重测</button>
+          <button id="proof" disabled>回执</button>
+        </div>
+        <div id="history" hidden></div>
         <p id="detail" role="status">启动独立浏览器</p>
         <div class="actions">
           <button id="primary" disabled><svg><use href="#play"/></svg><span>启动任务</span></button>
@@ -82,7 +94,7 @@
       </div>
     </section>
   </div>
-  <footer><svg><use href="#shield"/></svg>键鼠只作用于独立浏览器。关闭预览后，任务继续在本机运行。</footer>
+  <footer><svg><use href="#shield"/></svg>仅操作内置页面。关闭只读预览后任务继续，关闭接管窗口则暂停。</footer>
   <div role="alert" id="error" hidden></div>
 </main>
 </body></html>

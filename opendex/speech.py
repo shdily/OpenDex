@@ -2,6 +2,7 @@
 import base64
 import io
 import json
+import os
 import queue
 import subprocess
 import sys
@@ -9,7 +10,7 @@ import threading
 import wave
 from pathlib import Path
 
-from .dialogue import VOCAB, recognize
+from .conversation import parse_text, windows_phrases
 
 
 class SpeechUnavailable(RuntimeError):
@@ -45,8 +46,13 @@ class Speech:
                 if self.process is None or self.process.poll() is not None:
                     self.close()
                     script = Path(__file__).with_name("speech.ps1").read_text(encoding="utf-8")
+                    # Never select a powershell.exe from the current directory.
+                    system_root = Path(os.environ.get("SystemRoot", "C:/Windows"))
+                    if not system_root.is_absolute():
+                        raise SpeechUnavailable("无法定位本地 Windows 语音服务")
+                    shell = system_root / "System32/WindowsPowerShell/v1.0/powershell.exe"
                     self.process = subprocess.Popen(
-                        ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+                        [str(shell), "-NoProfile", "-NonInteractive", "-Command", script],
                         stdout=subprocess.PIPE, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL,
                         creationflags=subprocess.CREATE_NO_WINDOW,
                     )
@@ -54,7 +60,7 @@ class Speech:
                     self.reader = threading.Thread(target=read_replies,
                                                    args=(self.process.stdout, self.responses), daemon=True)
                     self.reader.start()
-                    self._send(op="init", words=list(VOCAB))
+                    self._send(op="init", words=windows_phrases())
                 if op == "init":
                     return {"ready": True}
                 result = self._send(op=op, **payload)
@@ -71,7 +77,10 @@ class Speech:
 
     def transcribe(self, pcm):
         result = self.call("listen", pcm=base64.b64encode(pcm).decode())
-        return recognize(result["text"], result["confidence"])
+        text, score = result.get("text", ""), result.get("confidence")
+        if type(score) not in (int, float) or not .70 <= score <= 1:
+            return ""
+        return text if parse_text(text)["ok"] else ""
 
     def close(self):
         with self.lock:

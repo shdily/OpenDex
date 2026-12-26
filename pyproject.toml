@@ -4,11 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opendex-local"
-version = "0.1.0"
+version = "0.2.0a1"
 description = "Independent local browser sessions and multi-contact input for computer-use agents"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["playwright>=1.50,<2"]
+dependencies = []
+
+[project.optional-dependencies]
+desktop = ["playwright>=1.50,<2"]
+voice = ["vosk==0.3.45"]
 
 [project.scripts]
 opendex = "opendex.__main__:main"

@@ -1,12 +1,13 @@
-"""Loopback-only HTTP control plane for the two built-in scenarios."""
+"""Optional, authenticated loopback UI. No generic file server or target URL API."""
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import secrets
 from urllib.parse import parse_qs, urlsplit
 
-from .runtime import Conflict
-from .dialogue import reply
-from .speech import Speech, SpeechUnavailable
+from .control import Conflict, TOKEN
+from .offline_voice import OfflineVoice, VoiceUnavailable
+from .protocol import decode
 
 WEB = Path(__file__).parent / "web"
 ASSETS = {
@@ -22,10 +23,15 @@ ASSETS = {
 class LocalServer(ThreadingHTTPServer):
     def __init__(self, runtime, port=0):
         self.runtime = runtime
-        self.speech = Speech()
+        self.speech = OfflineVoice()
+        self.token = secrets.token_urlsafe(32)
         super().__init__(("127.0.0.1", port), Handler)
         self.host = f"127.0.0.1:{self.server_port}"
         self.origin = "http://" + self.host
+
+    @property
+    def entry(self):
+        return self.origin + "/#" + self.token
 
     def server_close(self):
         super().server_close()
@@ -33,86 +39,104 @@ class LocalServer(ThreadingHTTPServer):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def log_message(self, fmt, *args):
-        if args and str(args[0]).startswith("GET /api/state"):
-            return
-        super().log_message(fmt, *args)
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(5)
+
+    def log_message(self, *args):
+        # Request paths, capabilities and utterances never enter the access log.
+        pass
 
     def reply(self, status, body, mime="application/json"):
         if isinstance(body, dict):
-            body = json.dumps(body, ensure_ascii=False).encode()
-        self.send_response(status)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
-        self.send_header("Content-Security-Policy",
-                         "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; "
-                         "base-uri 'none'; object-src 'none'; form-action 'none'")
-        self.end_headers()
+            body = json.dumps(body, ensure_ascii=False, allow_nan=False).encode()
         try:
+            self.send_response(status)
+            self.send_header("Content-Type", mime + "; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+            self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+            self.send_header("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)")
+            self.send_header("Content-Security-Policy",
+                             "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; "
+                             "base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self'")
+            self.end_headers()
             self.wfile.write(body)
-        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
-            pass
+        except OSError:
+            self.close_connection = True
+
+    def _view(self):
+        view = self.headers.get("X-OpenDex-View", "")
+        supplied = self.headers.get("Authorization", "")
+        if (self.headers.get_all("Host") != [self.server.host] or
+                self.headers.get_all("X-OpenDex-View") != [view] or
+                self.headers.get_all("Authorization") != [supplied] or
+                not TOKEN.fullmatch(view) or not supplied.isascii() or
+                not secrets.compare_digest(supplied, "Bearer " + self.server.token)):
+            raise PermissionError
+        return view
 
     def do_GET(self):
-        if self.headers.get("Host") != self.server.host:
-            return self.reply(403, {"error": "Host rejected"})
-        url = urlsplit(self.path)
-        if url.path == "/api/state":
-            try:
-                after = int(parse_qs(url.query).get("after", [-1])[0])
-            except ValueError:
-                return self.reply(400, {"error": "Invalid frame"})
-            return self.reply(200, self.server.runtime.snapshot(after))
-        if url.path in ASSETS:
-            name, mime = ASSETS[url.path]
-            return self.reply(200, (WEB / name).read_bytes(), mime)
-        self.reply(404, {"error": "Not found"})
+        try:
+            if self.headers.get_all("Host") != [self.server.host]:
+                raise PermissionError
+            url = urlsplit(self.path)
+            if url.path == "/api/state":
+                view = self._view()
+                after = int(parse_qs(url.query, max_num_fields=2).get("after", [-1])[0])
+                return self.reply(200, self.server.runtime.snapshot(after, view=view, picture=True))
+            if url.path in ASSETS:
+                name, mime = ASSETS[url.path]
+                return self.reply(200, (WEB / name).read_bytes(), mime)
+            return self.reply(404, {"error": "NOT_FOUND"})
+        except PermissionError:
+            return self.reply(403, {"error": "ACCESS_DENIED"})
+        except (ValueError, OSError):
+            return self.reply(400, {"error": "BAD_REQUEST"})
 
     def do_POST(self):
-        if (self.headers.get("Host") != self.server.host or
-                self.headers.get("Origin") != self.server.origin):
-            return self.reply(403, {"error": "Origin rejected"})
-        if self.path not in {"/api/control", "/api/dialogue", "/api/voice/init",
-                             "/api/voice/hear", "/api/voice/speak"}:
-            return self.reply(404, {"error": "Not found"})
+        # Consume a bounded body before rejecting it. Never parse unauthorized content.
         try:
-            size = int(self.headers.get("Content-Length", "0"))
-            if self.path == "/api/voice/hear":
-                if (self.headers.get_content_type() != "application/octet-stream" or
-                        size % 2 or not 3200 <= size <= 224000):
-                    raise ValueError
-                text = self.server.speech.transcribe(self.rfile.read(size))
-                return self.reply(200, {"text": text})
-            if not 0 < size <= 1024 or self.headers.get_content_type() != "application/json":
+            self.close_connection = True
+            if (self.headers.get_all("Transfer-Encoding") or
+                    len(self.headers.get_all("Content-Length", [])) != 1 or
+                    len(self.headers.get_all("Content-Type", [])) != 1):
                 raise ValueError
-            body = json.loads(self.rfile.read(size))
-            if self.path == "/api/voice/init" and body == {}:
-                return self.reply(200, self.server.speech.call("init"))
-            if self.path == "/api/voice/speak":
-                if (not isinstance(body, dict) or not isinstance(body.get("text"), str)
-                        or not 1 <= len(body["text"]) <= 160):
+            size = int(self.headers["Content-Length"])
+            audio = self.path == "/api/voice/hear"
+            if not 0 < size <= (224000 if audio else 4096):
+                return self.reply(413, {"error": "INVALID_SIZE"})
+            raw = self.rfile.read(size)
+            if len(raw) != size:
+                raise ValueError
+            view = self._view()
+            if self.headers.get_all("Origin") != [self.server.origin]:
+                raise PermissionError
+            runtime = self.server.runtime
+            mime = self.headers.get_content_type()
+            if audio:
+                if mime != "application/octet-stream" or size % 2 or size < 3200:
                     raise ValueError
-                return self.reply(200, self.server.speech.call("speak", text=body["text"]))
-            if self.path == "/api/dialogue":
-                if (not isinstance(body, dict) or set(body) != {"text", "epoch"} or
-                        not isinstance(body["text"], str) or len(body["text"]) > 120
-                        or type(body["epoch"]) is not int):
-                    raise ValueError
-                return self.reply(200, reply(self.server.runtime, body["text"], body["epoch"]))
+                if runtime.snapshot(view=view)["mic"] != "mine":
+                    raise PermissionError
+                text, score = self.server.speech.hear(raw)
+                return self.reply(200, {"text": text, "confidence": score})
+            if mime != "application/json":
+                raise ValueError
+            data = decode(raw)
+            if self.path == "/api/voice/init" and data == {}:
+                return self.reply(200, {"engine": self.server.speech.warmup()})
             if self.path != "/api/control":
-                raise ValueError
-            if not isinstance(body, dict) or set(body) != {"action", "epoch"}:
-                raise ValueError
-            if body["action"] not in ("start", "pause", "resume", "stop", "desk", "touch"):
-                raise ValueError
-            self.server.runtime.command(body["action"], body["epoch"])
-        except SpeechUnavailable as exc:
-            return self.reply(503, {"error": str(exc)})
-        except (ValueError, TypeError):
-            return self.reply(400, {"error": "Invalid command"})
+                return self.reply(404, {"error": "NOT_FOUND"})
+            return self.reply(200, runtime.request(view, data))
+        except PermissionError:
+            return self.reply(403, {"error": "ACCESS_DENIED"})
+        except VoiceUnavailable:
+            return self.reply(503, {"error": "VOICE_UNAVAILABLE"})
         except Conflict as exc:
             return self.reply(409, {"error": str(exc)})
-        self.reply(200, {"ok": True})
+        except (TypeError, ValueError, RecursionError, OverflowError, OSError):
+            return self.reply(400, {"error": "BAD_REQUEST"})

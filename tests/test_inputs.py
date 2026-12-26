@@ -1,9 +1,14 @@
+import os
 import unittest
+
+if os.environ.get("OPENDEX_ENABLE_DEVICE_TESTS") != "1":
+    raise unittest.SkipTest("Browser integration requires explicit opt-in")
 
 from playwright.sync_api import sync_playwright
 
 from opendex.browser import Surface, launch
 from opendex.inputs import Contacts
+from opendex.motion import frames
 from opendex.tasks import NOTE, desk, touch
 
 
@@ -60,7 +65,7 @@ class BrowserTests(unittest.TestCase):
 
     def test_browser_receives_four_stable_ids(self):
         s = self.surface("touch")
-        self.assertEqual(len(list(touch(s))), 109)
+        self.assertEqual(len(list(touch(s))), len(list(frames())))
         self.assertEqual(s.page.evaluate("probe().count"), 0)
         self.assertEqual(s.page.evaluate("probe().maxCount"), 4)
 

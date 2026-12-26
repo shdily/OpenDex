@@ -155,3 +155,25 @@ h1{font-size:14px;color:#b7bbc4;letter-spacing:0;border-left:1px solid #35383e;p
 .compact .voice.live #micState{display:block}
 .compact #talk{min-height:32px}
 .compact #screen:fullscreen{max-height:none}
+.preferences,.preferences label,.tools{display:flex;align-items:center;gap:12px}
+.preferences{font-size:13px;color:#c1c7cf;flex-wrap:wrap;margin:-6px 0 18px}
+.preferences label{gap:6px;cursor:pointer}.preferences input{accent-color:var(--green);margin:0}
+#audioStatus{font-size:12px;color:var(--muted)}
+#agentAccess[hidden]{display:none}
+#agentAccess{font-size:13px;min-height:30px;color:var(--green);margin-left:auto}
+#agentAccess[data-granted=true]{color:var(--amber);border-color:#806238}
+.tools{gap:6px;margin:0 0 12px}
+.tools button{font-size:13px;flex:1;padding:0 8px}
+#history{font-size:13px;color:#c5cbd3;max-height:145px;overflow:auto;margin:0 0 12px}
+#history p{padding:7px;border-left:2px solid var(--green);margin:4px 0;background:#ffffff05}
+#screen.owned{outline:2px solid var(--green);outline-offset:-2px;cursor:crosshair;touch-action:none}
+#screen.owned img{touch-action:none;pointer-events:none}
+[data-phase=isolated] .status,[data-phase=isolated] #detail{color:#ffa59e}
+[data-phase=manual] .status{color:var(--green)}
+#talk{touch-action:none;user-select:none}
+.compact .preferences{margin:8px 12px;gap:9px;font-size:12px}
+.compact .tools{margin-bottom:6px}
+.compact #screen,.compact:has(#conversation:not([hidden])) #screen{max-height:calc(100dvh - 355px)}
+.compact #screen:fullscreen{max-height:none}
+@media(max-width:450px){.tools{flex-wrap:wrap}.preferences{gap:9px}}
+.compact:has(#conversation:not([hidden])) #screen:fullscreen{max-height:none}

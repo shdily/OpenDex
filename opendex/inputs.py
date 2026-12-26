@@ -9,6 +9,7 @@ class Contacts:
         self.cdp = cdp
         self.width, self.height = width, height
         self.active: dict[int, Point] = {}
+        self.uncertain = False
 
     def _send(self, event: str, points: dict[int, Point]):
         self.cdp.send("Input.dispatchTouchEvent", {
@@ -21,6 +22,8 @@ class Contacts:
 
     def apply(self, target: dict[int, Point]):
         """Validate the whole frame before emitting anything. One writer per page."""
+        if self.uncertain:
+            raise RuntimeError("上一帧结果未知，必须先取消")
         for i, (x, y) in target.items():
             if type(i) is not int or not 0 <= i < 10:
                 raise ValueError("Touch ID must be an integer from 0 through 9")
@@ -31,12 +34,15 @@ class Contacts:
         ended = {i: old[i] for i in old.keys() - target.keys()}
         moved = {i: p for i, p in target.items() if i in old and p != old[i]}
         started = {i: target[i] for i in target.keys() - old.keys()}
+        self.uncertain = True
         for kind, diff in (("touchEnd", ended), ("touchMove", moved), ("touchStart", started)):
             if diff:
                 self._send(kind, diff)
         self.active = dict(target)
+        self.uncertain = False
 
     def cancel(self):
-        if self.active:
+        if self.active or self.uncertain:
             self._send("touchCancel", {})
             self.active.clear()
+            self.uncertain = False

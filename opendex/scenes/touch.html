@@ -11,8 +11,9 @@ canvas{display:block}
 const c=document.querySelector('canvas'),g=c.getContext('2d');
 const pads=[[235,362,124,'移动','#71f7cf'],[725,362,124,'瞄准','#6dbaff'],
   [235,117,40,'蓄力','#ffba72'],[725,117,40,'闪避','#de95ff']];
-const active=new Map(),trails=pads.map(()=>[]);
+const active=new Map(),trails=pads.map(()=>[]),events=[];
 let maxCount=0,cancelled=0,untrusted=0;
+window.takeEvents=()=>events.splice(0);
 window.probe=()=>({ids:pads.map((_,i)=>[...active].find(([id,s])=>s.pad===i)?.[0]??null),
     maxCount,cancelled,untrusted,count:active.size});
 function path(x,y,r,fill,stroke,w=1){
@@ -70,6 +71,8 @@ for(const event of ['pointerdown','pointermove','pointerup','pointercancel']){
     if(e.pointerType!=='touch')return;
     if(!e.isTrusted)untrusted++;
     const x=e.clientX,y=e.clientY,id=e.pointerId;
+    events.push({type:event,id,at:performance.now(),trusted:e.isTrusted});
+    if(events.length>256)events.shift();
     if(event==='pointerdown'){
       const pad=pads.findIndex(([a,b,r])=>Math.hypot(a-x,b-y)<r);
       if(pad<0)return;

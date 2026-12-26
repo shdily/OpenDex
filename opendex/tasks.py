@@ -1,5 +1,5 @@
 """Two local policies with application-level receipts. No desktop APIs."""
-import math
+from .motion import STEP_MS, frames
 from dataclasses import dataclass
 
 STEPS = {
@@ -15,6 +15,8 @@ class Tick:
     progress: float
     detail: str
     delay: float = .1
+    due_ms: int | None = None
+    proof: dict | None = None
 
 
 def desk(surface):
@@ -47,40 +49,55 @@ def desk(surface):
     return "DX-128 已保存，三个字段核对通过"
 
 
-def touch(surface):
+def touch(surface, speed=1.0):
+    """Drive the browser. Only DOM pointer events can verify contact continuity."""
     page, hands = surface.page, surface.hands
-    stable = None
-    for n in range(108):
-        angle = n * .088
-        points = {
-            1: (235 + math.sin(angle) * 82, 362 - math.cos(angle) * 82),
-            2: (725 + math.cos(angle * 1.6) * 72, 362 + math.sin(angle * 2) * 70),
-        }
-        if 24 <= n < 60:
-            points[3] = (235, 117)
-        if 24 <= n < 94:
-            points[4] = (725, 117)
+    previous = {}
+    moved_after_release = set()
+    release = None
+    last_time = -1
+    for at, points in frames(speed):
         hands.apply(points)
-        sample = page.evaluate("window.probe()")
-        ids = sample["ids"]
-        mask = [i + 1 for i, cid in enumerate(ids) if cid is not None]
-        if mask != list(points) or sample["count"] != len(points):
-            raise RuntimeError("页面接收的触点组合不正确")
-        if stable is not None and any(
-            before is not None and after is not None and before != after
-            for before, after in zip(stable, ids)
-        ):
-            raise RuntimeError("持续按压期间触点 ID 发生变化")
-        stable = ids
-        step = 0 if n < 24 else 1 if n < 60 else 2 if n < 94 else 3
-        yield Tick(step, n * 96 / 108, f'{len(points)} 指按住 · ID ' + " / ".join(str(i) for i in ids if i), .082)
-    hands.apply({})
-    sample = page.evaluate("window.probe()")
-    if (sample["count"] or sample["maxCount"] != 4 or
-            sample["untrusted"] or sample["cancelled"]):
-        raise RuntimeError("四指接收或释放校验未通过")
-    yield Tick(3, 99, "触点已全部释放", .45)
-    return "四指接收通过，持续触点未中断，残留 0"
-
-
-POLICIES = {"desk": desk, "touch": touch}
+        packet = page.evaluate("() => ({...window.probe(), events:window.takeEvents()})")
+        current = {i+1: p for i, p in enumerate(packet["ids"]) if p is not None}
+        if (current.keys() != points.keys() or packet["count"] != len(current)
+                or len(set(current.values())) != len(current) or packet["cancelled"]
+                or packet["untrusted"]):
+            raise RuntimeError("应用实际触点不匹配")
+        if any(previous[k] != current[k] for k in current.keys() & previous.keys()):
+            raise RuntimeError("持续触点被替换")
+        downs, ups = [], []
+        for event in packet["events"]:
+            if not event["trusted"] or event["at"] < last_time:
+                raise RuntimeError("事件来源或顺序无效")
+            last_time = event["at"]
+            match event["type"]:
+                case "pointerdown":
+                    downs.append(event["id"])
+                case "pointerup":
+                    ups.append(event["id"])
+                case "pointermove":
+                    if release and at * speed < 1400:
+                        moved_after_release.add(event["id"])
+                case _:
+                    raise RuntimeError("触点意外取消")
+        if (sorted(ups) != sorted(previous[k] for k in previous.keys()-current.keys())
+                or sorted(downs) != sorted(current[k] for k in current.keys()-previous.keys())):
+            raise RuntimeError("发现短暂断触或事件缺失")
+        script_ms = at * speed
+        if script_ms == 1000:
+            release = {"source": "target.pointer_events", "released": previous[3],
+                       "retained": [current[k] for k in (1, 2, 4)], "at_ms": at,
+                       "game_state": "unobserved"}
+        proof = None
+        if script_ms == 1400:
+            if not release or not {current[1], current[2]}.issubset(moved_after_release):
+                raise RuntimeError("抬指后的移动证据不足")
+            proof = dict(release, summary="第三指释放，其他触点连续。未观测游戏速度。")
+        step = sum(script_ms >= threshold for threshold in (400, 1000, 1400))
+        previous = current
+        yield Tick(step, min(99, script_ms/16), f"{len(current)} 指按住 · {at} ms",
+                   delay=0, due_ms=at+STEP_MS if points else at, proof=proof)
+    if previous or not release or packet["maxCount"] != 4 or packet["count"]:
+        raise RuntimeError("触点结束证据不足")
+    return "第三指释放，其他触点连续。残留 0，未观测游戏速度。"

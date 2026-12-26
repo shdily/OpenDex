@@ -5,12 +5,16 @@ import sys
 import threading
 import unittest
 
+if os.environ.get("OPENDEX_ENABLE_DEVICE_TESTS") != "1":
+    raise unittest.SkipTest("Voice integration requires explicit opt-in")
+
 from playwright.sync_api import sync_playwright
 
 from opendex.browser import launch
 from opendex.dialogue import recognize, reply
 from opendex.runtime import Runtime
 from opendex.server import LocalServer
+from opendex.speech import Speech
 
 
 class DialogTests(unittest.TestCase):
@@ -60,7 +64,7 @@ class InterfaceTests(unittest.TestCase):
         self.ctx.add_init_script(FAKE_AUDIO)
         self.page = self.ctx.new_page()
         self.page.set_default_timeout(12000)
-        self.page.goto(self.server.origin)
+        self.page.goto(self.server.entry)
         self.page.locator("body[data-phase=ready] #frame").wait_for()
         self.assertFalse(self.page.evaluate("!!window.called"))
         self.assertTrue(self.page.evaluate("!!window.say"))
@@ -92,17 +96,20 @@ class InterfaceTests(unittest.TestCase):
         p = self.page
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
+        synth = Speech()
+        self.addCleanup(synth.close)
+        p.locator("#continuous").check()
         p.locator("#talk").click()
         p.locator("#micState", has_text="正在听").wait_for()
         self.assertEqual(p.evaluate("window.called"), 1)
 
         def say(words):
-            audio = self.server.speech.call("speak", text=words)
+            audio = synth.call("speak", text=words)
             p.evaluate("wav=>window.say(wav)", audio["wav"])
 
         say("开始四指测试")
         p.locator("body[data-phase=running] #task", has_text="四指").wait_for()
-        p.locator("#micState", has_text="回答中").wait_for()
+        p.locator("#micState", has_text="正在听").wait_for()
         say("暂停一下")
         p.locator("#micState", has_text="收音中").wait_for()
         p.locator("body[data-phase=paused]").wait_for()

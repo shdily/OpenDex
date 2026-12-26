@@ -3,9 +3,7 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 Add-Type -AssemblyName System.Speech
 $culture = [Globalization.CultureInfo]::GetCultureInfo('zh-CN')
-$voice = [System.Speech.Synthesis.SpeechSynthesizer]::new()
-$voice.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::NotSet, [System.Speech.Synthesis.VoiceAge]::NotSet, 0, $culture)
-$voice.Rate = 2
+$voice = $null
 $engine = [System.Speech.Recognition.SpeechRecognitionEngine]::new($culture)
 $format = [System.Speech.AudioFormat.SpeechAudioFormatInfo]::new(16000,16,1)
 try {
@@ -22,6 +20,11 @@ try {
                     $out = @{ready=$true}
                 }
                 'speak' {
+                    if ($null -eq $voice) {
+                        $voice = [System.Speech.Synthesis.SpeechSynthesizer]::new()
+                        $voice.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::NotSet, [System.Speech.Synthesis.VoiceAge]::NotSet, 0, $culture)
+                        $voice.Rate = 2
+                    }
                     $voice.SetOutputToAudioStream($mem, $format)
                     $voice.Speak([string]$req.text)
                     $voice.SetOutputToNull()
@@ -41,10 +44,14 @@ try {
             }
             [Console]::WriteLine((ConvertTo-Json -InputObject $out -Compress))
         } finally {
+            # Do not retain the previous utterance while waiting on stdin.
+            if ($null -ne $raw) { [Array]::Clear($raw, 0, $raw.Length) }
+            if ($mem.CanRead -and $mem.Length -gt 0) { [Array]::Clear($mem.GetBuffer(), 0, [int]$mem.Length) }
             $mem.Dispose()
+            $raw = $r = $req = $line = $out = $null
         }
     }
 } finally {
-    $voice.Dispose()
+    if ($null -ne $voice) { $voice.Dispose() }
     $engine.Dispose()
 }
