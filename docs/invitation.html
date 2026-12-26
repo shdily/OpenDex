@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="OpenDex 首批共建者邀请函。给 Agent 一个独立的操作环境，把鼠标留在你手里。">
+<title>OpenDex · 你用你的鼠标，Agent 用它的。</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f6ef;--ink:#112921;--moss:#52665b;--lime:#c4f979;--line:#ccd6ca;--night:#102820}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #db8721;outline-offset:5px}
+h1,h2,h3,p,figure,ul{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
+.wrap{width:min(1120px,89%);margin:auto}
+.mono,.index,.tag,.time,.key{font-family:"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+.mast,.brand,.cta,.row,.tag,.key,.end{display:flex;align-items:center}
+.mast,.row,.end{justify-content:space-between}
+.mast{height:84px;border-bottom:1px solid var(--line);gap:12px}
+.brand{font-weight:760;font-size:25px;letter-spacing:-1px;line-height:1;gap:9px}
+.brand svg{width:32px;height:32px}
+.mast>a{font-size:14px;font-weight:650;border-bottom:1px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center;padding:76px 0 84px}
+.tag{color:#346148;font-size:12px;letter-spacing:.07em;gap:10px;flex-wrap:wrap}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#357c52}
+h1{font-size:clamp(42px,4.65vw,65px);font-weight:780;line-height:1.23;margin:25px 0 22px}
+h1 em{font-style:normal;background:linear-gradient(transparent 72%,#c4f979 72%,#c4f979 96%,transparent 96%)}
+.lead{font-size:18px;line-height:1.88;color:#425d50;max-width:26em;text-wrap:pretty}
+.cta{gap:20px;margin-top:30px;flex-wrap:wrap;font-size:14px;font-weight:640}
+.cta a:first-child{color:var(--lime);background:var(--night);padding:11px 20px;border-radius:8px}
+.cta a:last-child{border-bottom:1px solid var(--ink)}
+.cta a:hover,.mast>a:hover{opacity:.78}
+.lab{--mint:#86edcf;--blue:#91beff;--orange:#ffbd77;--purple:#d7a7ff;background:#122522;color:#f5fbf3;padding:clamp(20px,2.4vw,34px);border-radius:22px;box-shadow:0 20px 42px -23px #12252270;min-width:0}
+.lab .row{font-size:13px;gap:8px;color:#bdd0c8}
+.lab .mono{letter-spacing:.04em;font-size:12px;color:var(--lime)}
+.lab h2{margin:24px 0 0;font-size:clamp(21px,2vw,29px);line-height:1.45}
+.lab .explain{font-size:14px;color:#aec6bc;margin-top:8px}
+.plot{margin:26px 0 20px;display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;row-gap:17px;position:relative}
+.grid{position:absolute;inset:0 0 35px 76px;border-right:1px solid #fff2;background:linear-gradient(to right,#fff2 1px,transparent 1px) 0 0/25% 100%}
+.grid:before{content:"";position:absolute;top:-3px;bottom:-6px;left:62.5%;border-left:1px dashed var(--orange)}
+.key{gap:8px;font-size:13px;white-space:nowrap;line-height:22px}
+.key b{font-size:14px}
+.key span{color:#eef7f2}
+.track{height:6px;border-radius:8px;background:#ffffff0b;position:relative}
+.track:before{content:"";position:absolute;inset:0 var(--end,0) 0 var(--start,0);border-radius:8px;background:currentColor}
+.release:after{content:"";position:absolute;background:var(--orange);border-radius:50%;width:10px;height:10px;border:2px solid #142722;box-shadow:0 0 0 1px var(--orange);top:50%;left:62.5%;transform:translate(-50%,-50%)}
+.c1{color:var(--mint)}.c2{color:var(--blue)}.c3{color:var(--orange)}.c4{color:var(--purple)}
+.time{grid-column:2;position:relative;height:21px;font-size:12px;color:#b0c4bc}
+.time span{position:absolute;top:0}
+.time span:nth-child(2){left:25%;transform:translateX(-50%)}
+.time span:nth-child(3){left:62.5%;transform:translateX(-50%);color:var(--orange);font-weight:bold}
+.time span:last-child{right:0}
+figcaption{border-top:1px solid #ffffff26;padding-top:17px;font-size:14px;color:#c7dad2}
+figcaption strong{color:#fff}
+.section{border-top:1px solid var(--line);padding:56px 0 68px}
+.index{font-size:12px;letter-spacing:.1em;color:var(--moss);margin-bottom:13px}
+.section h2,.join h2{font-size:clamp(29px,3.4vw,42px)}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:35px}
+.columns article{border-top:2px solid #86a491;padding-top:20px}
+h3{font-size:20px;margin-bottom:11px}
+.columns p,.intro{color:var(--moss);font-size:15.5px}
+.intro{margin:14px 0 0;max-width:47em}
+.roles{list-style:none;padding:0;margin-top:30px}
+.roles li{display:grid;grid-template-columns:minmax(155px,1fr) 2.8fr;gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.roles li:last-child{border-bottom:1px solid var(--line)}
+.roles strong{font-size:17px}.roles span{color:#3f584b}
+.join{padding:44px clamp(24px,5vw,66px);background:var(--night);color:#fff;border-radius:22px}
+.join .index{color:var(--lime)}
+.join p{color:#d0e0d5;margin:14px 0}
+.join blockquote{margin:23px 0 18px;padding:16px 19px;color:#ebf7df;border-left:3px solid var(--lime);background:#ffffff0b;font-size:17px;user-select:all}
+.join small{color:#a8c0b5;font-size:13px}
+.end{gap:28px;margin:32px 0 45px;font-size:13px;line-height:1.8;color:var(--moss)}
+.end .mono{flex-shrink:0}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;gap:34px;padding:49px 0 56px}
+.lead{max-width:36em}.lab{padding:30px}.lab h2{font-size:25px}
+.columns{grid-template-columns:1fr;gap:24px}.columns article{padding-top:15px}
+.section{padding:42px 0 50px}.end{display:block}.end p{margin-top:10px}
+}
+@media(max-width:570px){
+.mast{height:67px}.brand{font-size:22px}.brand svg{width:28px;height:28px}
+.hero{padding:38px 0 44px}h1{font-size:clamp(31px,9.6vw,47px);margin:19px 0}
+.lead{font-size:16px}.lab,.join{border-radius:16px}.lab{padding:22px 18px}
+.lab h2{font-size:22px;margin-top:18px}.lab .row,.lab .mono{font-size:11px}
+.plot{grid-template-columns:66px minmax(0,1fr)}.grid{left:66px}.key{font-size:12px;gap:6px}.time{font-size:11px}
+.roles li{grid-template-columns:1fr;gap:4px}.roles span{font-size:15px}
+.join{padding:28px 22px}.join blockquote{font-size:15px;padding:12px}
+}
+@media print{
+@page{margin:16mm}
+body{background:white;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.wrap{width:100%}.mast{height:50px}.mast>a,.cta{display:none}
+.hero{display:block;padding:28px 0}.lab{margin-top:24px;box-shadow:none}
+h1{font-size:33pt}h1 br{display:none}.lead{max-width:none}
+.section{padding:25px 0}.columns{gap:18px}.section h2,.join h2{font-size:23pt}
+article,.roles li,.lab,.join{break-inside:avoid}.join{padding:25px}
+h2,h3,.index{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="m20 3 17 9-17 9-17-9z" fill="currentColor"/><path d="m3 20 17 9 17-9M3 28l17 9 17-9" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>
+    OpenDex
+  </div>
+  <a href="#join">我想加入 ↘</a>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="tag">0.2 ALPHA　/　首批共建者邀请函</div>
+      <h1>你用你的<em>鼠标</em>，<br>Agent 用它的。</h1>
+      <p class="lead">你在编辑器里写代码，Agent 在自己的浏览器里填工单。进度留在小窗里，想知道结果就开口问，想接手就自己来。</p>
+      <div class="cta"><a href="#roles">挑一个问题一起做 ↓</a><a href="#features">了解功能</a></div>
+    </div>
+    <figure class="lab">
+      <div class="row"><span>四指操作 · 计划示意</span><span class="mono">1.0× / 1.6 SEC</span></div>
+      <h2>松开第三指的一瞬间，<br>左摇杆断过吗？</h2>
+      <p class="explain">每条线表示一根手指应该保持接触的时间。</p>
+      <div class="plot" role="img" aria-label="移动与瞄准从零持续到一点六秒，蓄力与闪避从零点四秒加入，分别在第一秒和一点四秒松开。">
+        <div class="grid"></div>
+        <div class="key c1"><b>01</b><span>移动</span></div><div class="track c1"></div>
+        <div class="key c2"><b>02</b><span>瞄准</span></div><div class="track c2"></div>
+        <div class="key c3"><b>03</b><span>蓄力</span></div><div class="track c3 release" style="--start:25%;--end:37.5%"></div>
+        <div class="key c4"><b>04</b><span>闪避</span></div><div class="track c4" style="--start:25%;--end:12.5%"></div>
+        <div class="time"><span>0</span><span>0.4</span><span>1.0</span><span>1.6 s</span></div>
+      </div>
+      <figcaption><strong>截图可能漏掉一次断触。</strong> OpenDex 逐条核对页面收到的指针事件。要知道角色有没有跟着停步，还需要游戏引擎给出那一帧的速度。</figcaption>
+    </figure>
+  </section>
+  <section class="section" id="features">
+    <div class="index">01　/　已经写进源码</div>
+    <h2>把一轮操作交给 Agent。</h2>
+    <div class="columns">
+      <article><h3>给它一个独立页面</h3><p>任务在独立浏览器中执行。示例工单点完保存，还要读回优先级、复现记录和测试组，才能报告完成。</p></article>
+      <article><h3>随时可以插话</h3><p>用文字或离线中文短句追问「现在到哪了」。打断播报时任务继续，明确说「暂停任务」才会请求释放输入。</p></article>
+      <article><h3>由你决定谁来操作</h3><p>在面板上选一个场景，给接入的 Agent 授权一轮。你可以在小窗里接管，交还后任务保持暂停。</p></article>
+    </div>
+  </section>
+  <section class="section" id="roles">
+    <div class="index">02　/　寻找搭档</div>
+    <h2>你最想先解决哪一个问题？</h2>
+    <p class="intro">选一个你碰到过的细节就好。三句口语、一张小窗草图或一份事件说明，都可以帮我们把第一版做得更好。</p>
+    <ul class="roles">
+      <li><strong>语音与交互</strong><span>「停一下」「先别停」「停了还能继续吗」分别该怎么处理？带来三句你平时真的会说的话。</span></li>
+      <li><strong>Agent 工具</strong><span>用户刚刚接管，上一条指令却迟到了。给你熟悉的框架写一个能在这里停下来的接入示例。</span></li>
+      <li><strong>游戏与移动端</strong><span>触点没断，角色却停了一帧。用你熟悉的引擎说明怎么把手指、摇杆值和角色速度对齐。</span></li>
+      <li><strong>桌面与体验设计</strong><span>正在用中文输入法选词时，小窗能不能安静地更新？描述你希望它保留的光标、焦点和输入状态。</span></li>
+    </ul>
+  </section>
+  <section class="join" id="join">
+    <div class="index">03　/　加入 OpenDex</div>
+    <h2>从你拿回鼠标的那一刻讲起。</h2>
+    <p>直接回复把这份邀请发给你的人。可以选中下面这句话，换成你自己的经历。</p>
+    <blockquote>我平时用 ____。上次 Agent 在 ____ 时打断了我。我希望它能 ____，我愿意一起做 ____。</blockquote>
+    <small>只讲场景就够了。请隐去私有链接、账号、录音和真实业务数据。</small>
+  </section>
+</main>
+<footer class="end">
+  <span class="mono">OpenDex　/　0.2.0a1</span>
+  <p>项目正在筹备开源。当前源码包括两个内置页面、中文短句、Python 接口和 Android、iOS 应用内输入库。此版尚未编译或实测，未接入任意桌面软件或手机远程控制。</p>
+</footer>
+</div>
+</body>
+</html>
