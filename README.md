@@ -1,6 +1,19 @@
 [![OpenDex · 你用你的鼠标，Agent 用它的。四个独立触点分别负责移动、瞄准、蓄力和闪避。](docs/cover.svg)](docs/invitation.html)
 
 # OpenDex
+## English overview
+
+OpenDex is an early MIT-licensed local input prototype for computer-use agents. It explores isolated browser tasks, multi-touch plans and human oversight.
+
+![Offline OpenDex workbench showing a four-pointer plan](docs/offline-workbench.png)
+
+Offline illustration at 1.00s: three contacts remain after one lifts. It is not a real-device validation. Version 0.2.0a1 has been statically reviewed; builds, runtime behavior and platform compatibility remain unverified.
+
+To try the offline illustration, download the repository and open `opendex/web/index.html` in a browser. It does not connect to the service, record audio or generate task receipts.
+
+[Feature guide](docs/features.md) | [Usage](docs/usage.md) | [Contributing](CONTRIBUTING.md) (guides in Chinese)
+
+## 中文介绍
 
 你正准备在编辑器里点「重命名」，Agent 也正准备点表单上的「保存」。如果你们共用一个光标，谁该先松手？
 
